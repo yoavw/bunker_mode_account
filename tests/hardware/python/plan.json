@@ -1,0 +1,4251 @@
+{
+ "schema": "bunker-hw-plan/v2",
+ "testPaths": {
+  "test.hardened": {
+   "id": "test.hardened",
+   "path": [
+    2147483692,
+    2147483708,
+    2147492536,
+    2147483649,
+    2147483648,
+    2147483648,
+    2147483648
+   ],
+   "shape": "m/44'/60'/8888'/chain'/acct'/role'/key'"
+  },
+  "test.family8": {
+   "id": "test.family8",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483648,
+    2147492536,
+    2147483649,
+    2147483648,
+    2147483648,
+    2147483648
+   ],
+   "shape": "m/44'/60'/family'/8888'/chain'/index'/role'/key'"
+  },
+  "test.strict": {
+   "id": "test.strict",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483748,
+    1,
+    999901
+   ],
+   "shape": "m/44'/60'/100'/1/999901"
+  }
+ },
+ "catalogue": [
+  {
+   "id": "base.metamask",
+   "group": "baseline",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483648,
+    0,
+    0
+   ],
+   "note": "MetaMask/Trezor Suite account 1",
+   "realWalletPath": true
+  },
+  {
+   "id": "base.metamask1",
+   "group": "baseline",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483648,
+    0,
+    1
+   ],
+   "note": "second address",
+   "realWalletPath": true
+  },
+  {
+   "id": "base.ledgerlive",
+   "group": "baseline",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483649,
+    0,
+    0
+   ],
+   "note": "Ledger Live / Trezor Suite account 2",
+   "realWalletPath": true
+  },
+  {
+   "id": "base.change1",
+   "group": "baseline",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483648,
+    1,
+    0
+   ],
+   "note": "BIP-44 change=1 (unused for ETH by most wallets)",
+   "realWalletPath": true
+  },
+  {
+   "id": "base.legacyLL",
+   "group": "baseline",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483648,
+    0
+   ],
+   "note": "Ledger Live legacy shape m/44'/60'/0'/a (a unhardened)",
+   "realWalletPath": true
+  },
+  {
+   "id": "high.9999",
+   "group": "high-account",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    0,
+    0
+   ],
+   "note": "proposal: emergency key",
+   "realWalletPath": false
+  },
+  {
+   "id": "high.10000",
+   "group": "high-account",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493648,
+    0,
+    0
+   ],
+   "note": "proposal: first rotating key",
+   "realWalletPath": false
+  },
+  {
+   "id": "high.10001",
+   "group": "high-account",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493649,
+    0,
+    0
+   ],
+   "note": "proposal: second rotating key",
+   "realWalletPath": false
+  },
+  {
+   "id": "high.100",
+   "group": "high-account",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483748,
+    0,
+    0
+   ],
+   "note": "Trezor default account range upper bound (inclusive)",
+   "realWalletPath": false
+  },
+  {
+   "id": "high.101",
+   "group": "high-account",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483749,
+    0,
+    0
+   ],
+   "note": "first account outside Trezor default range",
+   "realWalletPath": false
+  },
+  {
+   "id": "prop.chain1",
+   "group": "proposal-literal",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    1,
+    0
+   ],
+   "note": "proposal text m/44'/60'/9999'/<chainId>/0, chainId=1 UNHARDENED",
+   "realWalletPath": false
+  },
+  {
+   "id": "prop.sepolia",
+   "group": "proposal-literal",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    11155111,
+    0
+   ],
+   "note": "proposal, sepolia",
+   "realWalletPath": false
+  },
+  {
+   "id": "prop.maxNonHardened",
+   "group": "proposal-literal",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483647,
+    0
+   ],
+   "note": "largest non-hardened chain component",
+   "realWalletPath": false
+  },
+  {
+   "id": "sep.depth6",
+   "group": "chain-account-separation",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483649,
+    2147483648,
+    2147483648
+   ],
+   "note": "SPEC candidate m/44'/60'/9999'/chainDomain'/accountIndex'/keyIndex'",
+   "realWalletPath": false
+  },
+  {
+   "id": "sep.depth6.k1",
+   "group": "chain-account-separation",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483649,
+    2147483648,
+    2147483649
+   ],
+   "note": "keyIndex 1",
+   "realWalletPath": false
+  },
+  {
+   "id": "sep.depth6.a1",
+   "group": "chain-account-separation",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483649,
+    2147483649,
+    2147483648
+   ],
+   "note": "accountIndex 1",
+   "realWalletPath": false
+  },
+  {
+   "id": "sep.depth6.sepolia",
+   "group": "chain-account-separation",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2158638759,
+    2147483648,
+    2147483648
+   ],
+   "note": "chainDomain 11155111",
+   "realWalletPath": false
+  },
+  {
+   "id": "sep.depth6.maxIdx",
+   "group": "chain-account-separation",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    4294967295,
+    4294967295,
+    4294967295
+   ],
+   "note": "all of chain/account/key = 2^31-1 hardened",
+   "realWalletPath": false
+  },
+  {
+   "id": "sep.depth5",
+   "group": "chain-account-separation",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483649,
+    2147483648
+   ],
+   "note": "depth 5: chain hardened + index hardened, no account",
+   "realWalletPath": false
+  },
+  {
+   "id": "sep.depth7.role",
+   "group": "chain-account-separation",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483649,
+    2147483648,
+    2147483649,
+    2147483648
+   ],
+   "note": "candidate m/44'/60'/9999'/chain'/acct'/role'/key' (role 1 = rotating)",
+   "realWalletPath": false
+  },
+  {
+   "id": "sep.depth7.role0",
+   "group": "chain-account-separation",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483649,
+    2147483648,
+    2147483648,
+    2147483648
+   ],
+   "note": "same, role 0 = emergency",
+   "realWalletPath": false
+  },
+  {
+   "id": "sep.chainSplit",
+   "group": "chain-account-separation",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483650,
+    2147483649,
+    2147483648,
+    2147483649,
+    2147483648
+   ],
+   "note": "large chainId split into hi31/lo31 (chainId 0x1_0000_0001 = hi 2, lo 1), depth 8",
+   "realWalletPath": false
+  },
+  {
+   "id": "sep.depth6.hard-mixed",
+   "group": "chain-account-separation",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483649,
+    2147483648,
+    0
+   ],
+   "note": "hardened chain/account, UNHARDENED key index",
+   "realWalletPath": false
+  },
+  {
+   "id": "hard.std",
+   "group": "fully-hardened",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483648,
+    2147483648,
+    2147483648
+   ],
+   "note": "standard depth, change+index hardened",
+   "realWalletPath": false
+  },
+  {
+   "id": "hard.9999",
+   "group": "fully-hardened",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483648,
+    2147483648
+   ],
+   "note": "high account, change+index hardened",
+   "realWalletPath": false
+  },
+  {
+   "id": "hard.depth6",
+   "group": "fully-hardened",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483648,
+    2147483648,
+    2147483648
+   ],
+   "note": "depth 6 fully hardened",
+   "realWalletPath": false
+  },
+  {
+   "id": "strict.a100c1",
+   "group": "strict-schema-shaped",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483748,
+    1,
+    0
+   ],
+   "note": "in-schema, account 100, change 1",
+   "realWalletPath": false
+  },
+  {
+   "id": "strict.a100c1.hi",
+   "group": "strict-schema-shaped",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483748,
+    1,
+    999900
+   ],
+   "note": "in-schema, high address index",
+   "realWalletPath": false
+  },
+  {
+   "id": "strict.idx1M",
+   "group": "strict-schema-shaped",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483748,
+    1,
+    1000000
+   ],
+   "note": "last in-schema address index (inclusive)",
+   "realWalletPath": false
+  },
+  {
+   "id": "strict.idx1M1",
+   "group": "strict-schema-shaped",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483748,
+    1,
+    1000001
+   ],
+   "note": "first out-of-schema address index",
+   "realWalletPath": false
+  },
+  {
+   "id": "strict.idxMax",
+   "group": "strict-schema-shaped",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483748,
+    1,
+    2147483647
+   ],
+   "note": "max non-hardened index",
+   "realWalletPath": false
+  },
+  {
+   "id": "depth.3",
+   "group": "depth-and-range",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647
+   ],
+   "note": "depth 3",
+   "realWalletPath": false
+  },
+  {
+   "id": "depth.4",
+   "group": "depth-and-range",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483648
+   ],
+   "note": "depth 4",
+   "realWalletPath": false
+  },
+  {
+   "id": "depth.7",
+   "group": "depth-and-range",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648
+   ],
+   "note": "depth 7",
+   "realWalletPath": false
+  },
+  {
+   "id": "depth.8",
+   "group": "depth-and-range",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648
+   ],
+   "note": "depth 8",
+   "realWalletPath": false
+  },
+  {
+   "id": "depth.10",
+   "group": "depth-and-range",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648
+   ],
+   "note": "depth 10 (Ledger MAX_BIP32_PATH)",
+   "realWalletPath": false
+  },
+  {
+   "id": "depth.11",
+   "group": "depth-and-range",
+   "path": [
+    2147483692,
+    2147483708,
+    2147493647,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648
+   ],
+   "note": "depth 11 (expected rejected by Ledger)",
+   "realWalletPath": false
+  },
+  {
+   "id": "range.acct.max",
+   "group": "depth-and-range",
+   "path": [
+    2147483692,
+    2147483708,
+    4294967295,
+    0,
+    0
+   ],
+   "note": "account = 2^31-1 hardened",
+   "realWalletPath": false
+  },
+  {
+   "id": "range.acct.0",
+   "group": "depth-and-range",
+   "path": [
+    2147483692,
+    2147483708,
+    2147483648
+   ],
+   "note": "depth 3, account only",
+   "realWalletPath": false
+  }
+ ],
+ "messages": {
+  "personal.digest32": {
+   "mode": "personal",
+   "label": "32-byte digest as raw bytes",
+   "digest": "0x15740fc0b9eb9d3f6c08cf67b3f7d45a6c312d2b9240e8a542e319ff6a91ad11",
+   "hex": "0x34ea6d828b754c2de39a977ee00cd062d797c98966d1183b5102ac0aebbcbac1"
+  },
+  "typed.rotation": {
+   "mode": "typed",
+   "label": "EIP-712 BunkerRotation{userOpHash,nextSigner}",
+   "digest": "0xf9756a69f111928d08cb7befac24d108c6dc69545a4689313b29af2bef9f45d4",
+   "typedData": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "BunkerRotation": [
+      {
+       "name": "userOpHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "nextSigner",
+       "type": "address"
+      }
+     ]
+    },
+    "primaryType": "BunkerRotation",
+    "domain": {
+     "name": "BunkerModeAccount",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x000000000000000000000000000000000000dead"
+    },
+    "message": {
+     "userOpHash": "0x34ea6d828b754c2de39a977ee00cd062d797c98966d1183b5102ac0aebbcbac1",
+     "nextSigner": "0x0000000000000000000000000000000000b0b0b0"
+    }
+   },
+   "domainSeparator": "0x28d3abad4aa5761a2b9c9b327f6a9c9470ac405a9c213081f790a336b3be2ab7",
+   "messageHash": "0xee0afd39de48b5773cd0c2c1a75e2087f8df11df276b2b3b0bfdc2761c1df06b"
+  },
+  "typedhash.rotation": {
+   "mode": "typedhash",
+   "label": "EIP-712 BunkerRotation{userOpHash,nextSigner}",
+   "digest": "0xf9756a69f111928d08cb7befac24d108c6dc69545a4689313b29af2bef9f45d4",
+   "typedData": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "BunkerRotation": [
+      {
+       "name": "userOpHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "nextSigner",
+       "type": "address"
+      }
+     ]
+    },
+    "primaryType": "BunkerRotation",
+    "domain": {
+     "name": "BunkerModeAccount",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x000000000000000000000000000000000000dead"
+    },
+    "message": {
+     "userOpHash": "0x34ea6d828b754c2de39a977ee00cd062d797c98966d1183b5102ac0aebbcbac1",
+     "nextSigner": "0x0000000000000000000000000000000000b0b0b0"
+    }
+   },
+   "domainSeparator": "0x28d3abad4aa5761a2b9c9b327f6a9c9470ac405a9c213081f790a336b3be2ab7",
+   "messageHash": "0xee0afd39de48b5773cd0c2c1a75e2087f8df11df276b2b3b0bfdc2761c1df06b"
+  },
+  "personal.rot52": {
+   "mode": "personal",
+   "label": "52 raw bytes: nextSigner||userOpHash",
+   "digest": "0x97042b8cb229dccec76c25e377572da182401a7ef3304a06d96af2a9416f3c19",
+   "hex": "0x0000000000000000000000000000000000b0b0b034ea6d828b754c2de39a977ee00cd062d797c98966d1183b5102ac0aebbcbac1"
+  },
+  "personal.text": {
+   "mode": "personal",
+   "label": "ASCII text",
+   "digest": "0xcc2708e3c40d37a2ffa93c67eae88bec1a1e2436c2de69660b8d29e17f0f916d",
+   "hex": "0x42756e6b6572204d6f646520686172647761726520646961676e6f73746963732e2053796e746865746963206d6573736167652c206e6f2066756e64732e20446f204e4f5420617070726f766520696620796f7520646964206e6f74207374617274207468697320746573742e"
+  },
+  "typed.userop.100": {
+   "mode": "typed",
+   "label": "EIP-712 BunkerUserOp, callData=100B",
+   "digest": "0x54c156346b71cbf7fd9bb2d85be8559a5956f77e3deff25b08b339840bbaa391",
+   "typedData": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "BunkerUserOp": [
+      {
+       "name": "sender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "initCode",
+       "type": "bytes"
+      },
+      {
+       "name": "callData",
+       "type": "bytes"
+      },
+      {
+       "name": "accountGasLimits",
+       "type": "bytes32"
+      },
+      {
+       "name": "preVerificationGas",
+       "type": "uint256"
+      },
+      {
+       "name": "gasFees",
+       "type": "bytes32"
+      },
+      {
+       "name": "paymasterAndData",
+       "type": "bytes"
+      },
+      {
+       "name": "entryPoint",
+       "type": "address"
+      },
+      {
+       "name": "nextSigner",
+       "type": "address"
+      }
+     ]
+    },
+    "primaryType": "BunkerUserOp",
+    "domain": {
+     "name": "BunkerModeAccount",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x000000000000000000000000000000000000dead"
+    },
+    "message": {
+     "sender": "0x000000000000000000000000000000000000dead",
+     "nonce": "7",
+     "initCode": "0x",
+     "callData": "0x030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8",
+     "accountGasLimits": "0x5fe7f977e71dba2ea1a68e21057beebb9be2ac30c6410aa38d4f3fbe41dcffd2",
+     "preVerificationGas": "50000",
+     "gasFees": "0xf2ee15ea639b73fa3db9b34a245bdfa015c260c598b211bf05a1ecc4b3e3b4f2",
+     "paymasterAndData": "0x",
+     "entryPoint": "0x433709009b8330fda32311df1c2afa402ed8d009",
+     "nextSigner": "0x0000000000000000000000000000000000b0b0b0"
+    }
+   },
+   "domainSeparator": "0x28d3abad4aa5761a2b9c9b327f6a9c9470ac405a9c213081f790a336b3be2ab7",
+   "messageHash": "0x0effaba1d4e12b5e80af4d662f32da7aa7389777bebf2c64c0942bfa59364028"
+  },
+  "typed.userop.1k": {
+   "mode": "typed",
+   "label": "EIP-712 BunkerUserOp, callData=1024B",
+   "digest": "0x869fae7c4df8606ced84cf188cbca3599ee45c415da23fab752e1a6b8d54da16",
+   "typedData": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "BunkerUserOp": [
+      {
+       "name": "sender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "initCode",
+       "type": "bytes"
+      },
+      {
+       "name": "callData",
+       "type": "bytes"
+      },
+      {
+       "name": "accountGasLimits",
+       "type": "bytes32"
+      },
+      {
+       "name": "preVerificationGas",
+       "type": "uint256"
+      },
+      {
+       "name": "gasFees",
+       "type": "bytes32"
+      },
+      {
+       "name": "paymasterAndData",
+       "type": "bytes"
+      },
+      {
+       "name": "entryPoint",
+       "type": "address"
+      },
+      {
+       "name": "nextSigner",
+       "type": "address"
+      }
+     ]
+    },
+    "primaryType": "BunkerUserOp",
+    "domain": {
+     "name": "BunkerModeAccount",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x000000000000000000000000000000000000dead"
+    },
+    "message": {
+     "sender": "0x000000000000000000000000000000000000dead",
+     "nonce": "7",
+     "initCode": "0x",
+     "callData": "0x030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc",
+     "accountGasLimits": "0x5fe7f977e71dba2ea1a68e21057beebb9be2ac30c6410aa38d4f3fbe41dcffd2",
+     "preVerificationGas": "50000",
+     "gasFees": "0xf2ee15ea639b73fa3db9b34a245bdfa015c260c598b211bf05a1ecc4b3e3b4f2",
+     "paymasterAndData": "0x",
+     "entryPoint": "0x433709009b8330fda32311df1c2afa402ed8d009",
+     "nextSigner": "0x0000000000000000000000000000000000b0b0b0"
+    }
+   },
+   "domainSeparator": "0x28d3abad4aa5761a2b9c9b327f6a9c9470ac405a9c213081f790a336b3be2ab7",
+   "messageHash": "0x4c68a6e374f47d93c76324498d4177d9372a73ca793cd27ec4342bf955d98aa9"
+  },
+  "typed.userop.4k": {
+   "mode": "typed",
+   "label": "EIP-712 BunkerUserOp, callData=4096B",
+   "digest": "0x16952d452e6f4b11735704bc051321d2b1843c24c361cdfad55a3f4e94d80519",
+   "typedData": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "BunkerUserOp": [
+      {
+       "name": "sender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "initCode",
+       "type": "bytes"
+      },
+      {
+       "name": "callData",
+       "type": "bytes"
+      },
+      {
+       "name": "accountGasLimits",
+       "type": "bytes32"
+      },
+      {
+       "name": "preVerificationGas",
+       "type": "uint256"
+      },
+      {
+       "name": "gasFees",
+       "type": "bytes32"
+      },
+      {
+       "name": "paymasterAndData",
+       "type": "bytes"
+      },
+      {
+       "name": "entryPoint",
+       "type": "address"
+      },
+      {
+       "name": "nextSigner",
+       "type": "address"
+      }
+     ]
+    },
+    "primaryType": "BunkerUserOp",
+    "domain": {
+     "name": "BunkerModeAccount",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x000000000000000000000000000000000000dead"
+    },
+    "message": {
+     "sender": "0x000000000000000000000000000000000000dead",
+     "nonce": "7",
+     "initCode": "0x",
+     "callData": "0x030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc",
+     "accountGasLimits": "0x5fe7f977e71dba2ea1a68e21057beebb9be2ac30c6410aa38d4f3fbe41dcffd2",
+     "preVerificationGas": "50000",
+     "gasFees": "0xf2ee15ea639b73fa3db9b34a245bdfa015c260c598b211bf05a1ecc4b3e3b4f2",
+     "paymasterAndData": "0x",
+     "entryPoint": "0x433709009b8330fda32311df1c2afa402ed8d009",
+     "nextSigner": "0x0000000000000000000000000000000000b0b0b0"
+    }
+   },
+   "domainSeparator": "0x28d3abad4aa5761a2b9c9b327f6a9c9470ac405a9c213081f790a336b3be2ab7",
+   "messageHash": "0x43d7fbd9c1f38aea139675934841fbf17d96815513dc4f70d72061caedd90b10"
+  },
+  "typed.userop.16k": {
+   "mode": "typed",
+   "label": "EIP-712 BunkerUserOp, callData=16384B",
+   "digest": "0x69fcdc47e03f0a09fdad69be444b8915b959a0a163738a273905c86843a2e14c",
+   "typedData": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "BunkerUserOp": [
+      {
+       "name": "sender",
+       "type": "address"
+      },
+      {
+       "name": "nonce",
+       "type": "uint256"
+      },
+      {
+       "name": "initCode",
+       "type": "bytes"
+      },
+      {
+       "name": "callData",
+       "type": "bytes"
+      },
+      {
+       "name": "accountGasLimits",
+       "type": "bytes32"
+      },
+      {
+       "name": "preVerificationGas",
+       "type": "uint256"
+      },
+      {
+       "name": "gasFees",
+       "type": "bytes32"
+      },
+      {
+       "name": "paymasterAndData",
+       "type": "bytes"
+      },
+      {
+       "name": "entryPoint",
+       "type": "address"
+      },
+      {
+       "name": "nextSigner",
+       "type": "address"
+      }
+     ]
+    },
+    "primaryType": "BunkerUserOp",
+    "domain": {
+     "name": "BunkerModeAccount",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x000000000000000000000000000000000000dead"
+    },
+    "message": {
+     "sender": "0x000000000000000000000000000000000000dead",
+     "nonce": "7",
+     "initCode": "0x",
+     "callData": "0x030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc",
+     "accountGasLimits": "0x5fe7f977e71dba2ea1a68e21057beebb9be2ac30c6410aa38d4f3fbe41dcffd2",
+     "preVerificationGas": "50000",
+     "gasFees": "0xf2ee15ea639b73fa3db9b34a245bdfa015c260c598b211bf05a1ecc4b3e3b4f2",
+     "paymasterAndData": "0x",
+     "entryPoint": "0x433709009b8330fda32311df1c2afa402ed8d009",
+     "nextSigner": "0x0000000000000000000000000000000000b0b0b0"
+    }
+   },
+   "domainSeparator": "0x28d3abad4aa5761a2b9c9b327f6a9c9470ac405a9c213081f790a336b3be2ab7",
+   "messageHash": "0x046c4fd59deb4d099ea647f9dd3c5d7b08e050e63b20a032faa7c5faa2d43bb7"
+  },
+  "canon.lf": {
+   "mode": "personal",
+   "label": "canonical readable message v1 (normal op)",
+   "digest": "0x02d78960288ff618584268af2b25057051602c60ba59264025ba6553826316de",
+   "hex": "0x42756e6b6572204d6f64652076313a20617070726f766520557365724f7065726174696f6e0a4163636f756e743a203078303030303030303030303030303030303030303030303030303030303030303030303030646561640a436861696e3a2031313135353131310a4e657874207369676e65723a203078303030303030303030303030303030303030303030303030303030303030303030306230623062300a557365724f7020686173683a20307833346561366438323862373534633264653339613937376565303063643036326437393763393839363664313138336235313032616330616562626362616331",
+   "text": "Bunker Mode v1: approve UserOperation\nAccount: 0x000000000000000000000000000000000000dead\nChain: 11155111\nNext signer: 0x0000000000000000000000000000000000b0b0b0\nUserOp hash: 0x34ea6d828b754c2de39a977ee00cd062d797c98966d1183b5102ac0aebbcbac1"
+  },
+  "canon.recovery": {
+   "mode": "personal",
+   "label": "canonical readable message v1, recovery with 2 retired signers",
+   "digest": "0xa682250ad4fe5cc642492de8a9fdb177995d6cf8f8885c7c25df0d5fd07e666d",
+   "hex": "0x42756e6b6572204d6f64652076313a20617070726f766520557365724f7065726174696f6e20616e6420524554495245207369676e6572730a4163636f756e743a203078303030303030303030303030303030303030303030303030303030303030303030303030646561640a436861696e3a2031313135353131310a4e657874207369676e65723a203078303030303030303030303030303030303030303030303030303030303030303030306230623062300a5265746972653a203078303030303030303030303030303030303030303030303030303030303030303030303030646561640a5265746972653a203078303030303030303030303030303030303030303030303030303030303030303063306666656530300a557365724f7020686173683a20307833346561366438323862373534633264653339613937376565303063643036326437393763393839363664313138336235313032616330616562626362616331",
+   "text": "Bunker Mode v1: approve UserOperation and RETIRE signers\nAccount: 0x000000000000000000000000000000000000dead\nChain: 11155111\nNext signer: 0x0000000000000000000000000000000000b0b0b0\nRetire: 0x000000000000000000000000000000000000dead\nRetire: 0x00000000000000000000000000000000c0ffee00\nUserOp hash: 0x34ea6d828b754c2de39a977ee00cd062d797c98966d1183b5102ac0aebbcbac1"
+  },
+  "rot.personal": {
+   "mode": "personal",
+   "label": "52 raw bytes: nextSigner||userOpHash",
+   "digest": "0x97042b8cb229dccec76c25e377572da182401a7ef3304a06d96af2a9416f3c19",
+   "hex": "0x0000000000000000000000000000000000b0b0b034ea6d828b754c2de39a977ee00cd062d797c98966d1183b5102ac0aebbcbac1"
+  },
+  "rot.personalText": {
+   "mode": "personal",
+   "label": "ASCII text",
+   "digest": "0xcc2708e3c40d37a2ffa93c67eae88bec1a1e2436c2de69660b8d29e17f0f916d",
+   "hex": "0x42756e6b6572204d6f646520686172647761726520646961676e6f73746963732e2053796e746865746963206d6573736167652c206e6f2066756e64732e20446f204e4f5420617070726f766520696620796f7520646964206e6f74207374617274207468697320746573742e"
+  },
+  "rot.typed": {
+   "mode": "typed",
+   "label": "EIP-712 BunkerRotation{userOpHash,nextSigner}",
+   "digest": "0xf9756a69f111928d08cb7befac24d108c6dc69545a4689313b29af2bef9f45d4",
+   "typedData": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "BunkerRotation": [
+      {
+       "name": "userOpHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "nextSigner",
+       "type": "address"
+      }
+     ]
+    },
+    "primaryType": "BunkerRotation",
+    "domain": {
+     "name": "BunkerModeAccount",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x000000000000000000000000000000000000dead"
+    },
+    "message": {
+     "userOpHash": "0x34ea6d828b754c2de39a977ee00cd062d797c98966d1183b5102ac0aebbcbac1",
+     "nextSigner": "0x0000000000000000000000000000000000b0b0b0"
+    }
+   },
+   "domainSeparator": "0x28d3abad4aa5761a2b9c9b327f6a9c9470ac405a9c213081f790a336b3be2ab7",
+   "messageHash": "0xee0afd39de48b5773cd0c2c1a75e2087f8df11df276b2b3b0bfdc2761c1df06b"
+  },
+  "rot.typedHashed": {
+   "mode": "typedhash",
+   "label": "EIP-712 BunkerRotation{userOpHash,nextSigner}",
+   "digest": "0xf9756a69f111928d08cb7befac24d108c6dc69545a4689313b29af2bef9f45d4",
+   "typedData": {
+    "types": {
+     "EIP712Domain": [
+      {
+       "name": "name",
+       "type": "string"
+      },
+      {
+       "name": "version",
+       "type": "string"
+      },
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "verifyingContract",
+       "type": "address"
+      }
+     ],
+     "BunkerRotation": [
+      {
+       "name": "userOpHash",
+       "type": "bytes32"
+      },
+      {
+       "name": "nextSigner",
+       "type": "address"
+      }
+     ]
+    },
+    "primaryType": "BunkerRotation",
+    "domain": {
+     "name": "BunkerModeAccount",
+     "version": "1",
+     "chainId": 1,
+     "verifyingContract": "0x000000000000000000000000000000000000dead"
+    },
+    "message": {
+     "userOpHash": "0x34ea6d828b754c2de39a977ee00cd062d797c98966d1183b5102ac0aebbcbac1",
+     "nextSigner": "0x0000000000000000000000000000000000b0b0b0"
+    }
+   },
+   "domainSeparator": "0x28d3abad4aa5761a2b9c9b327f6a9c9470ac405a9c213081f790a336b3be2ab7",
+   "messageHash": "0xee0afd39de48b5773cd0c2c1a75e2087f8df11df276b2b3b0bfdc2761c1df06b"
+  }
+ },
+ "suites": {
+  "quick": [
+   {
+    "kind": "derive",
+    "id": "derive.base.metamask",
+    "group": "baseline",
+    "title": "derive m/44'/60'/0'/0/0",
+    "entryId": "base.metamask",
+    "entry": {
+     "id": "base.metamask",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      0,
+      0
+     ],
+     "note": "MetaMask/Trezor Suite account 1",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.9999",
+    "group": "high-account",
+    "title": "derive m/44'/60'/9999'/0/0",
+    "entryId": "high.9999",
+    "entry": {
+     "id": "high.9999",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      0,
+      0
+     ],
+     "note": "proposal: emergency key",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.10000",
+    "group": "high-account",
+    "title": "derive m/44'/60'/10000'/0/0",
+    "entryId": "high.10000",
+    "entry": {
+     "id": "high.10000",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493648,
+      0,
+      0
+     ],
+     "note": "proposal: first rotating key",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.prop.chain1",
+    "group": "proposal-literal",
+    "title": "derive m/44'/60'/9999'/1/0",
+    "entryId": "prop.chain1",
+    "entry": {
+     "id": "prop.chain1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      1,
+      0
+     ],
+     "note": "proposal text m/44'/60'/9999'/<chainId>/0, chainId=1 UNHARDENED",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/0'",
+    "entryId": "sep.depth6",
+    "entry": {
+     "id": "sep.depth6",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483648
+     ],
+     "note": "SPEC candidate m/44'/60'/9999'/chainDomain'/accountIndex'/keyIndex'",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.hard.depth6",
+    "group": "fully-hardened",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'",
+    "entryId": "hard.depth6",
+    "entry": {
+     "id": "hard.depth6",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 6 fully hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.a100c1.hi",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/999900",
+    "entryId": "strict.a100c1.hi",
+    "entry": {
+     "id": "strict.a100c1.hi",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      999900
+     ],
+     "note": "in-schema, high address index",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.11",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'/0'/0'/0'/0'/0'",
+    "entryId": "depth.11",
+    "entry": {
+     "id": "depth.11",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 11 (expected rejected by Ledger)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "distinct",
+    "id": "derive.distinctness",
+    "group": "integrity",
+    "title": "all derived paths yield distinct addresses"
+   },
+   {
+    "kind": "determinism",
+    "id": "derive.determinism",
+    "group": "integrity",
+    "title": "same path derives same address twice",
+    "path": [
+     2147483692,
+     2147483708,
+     2147483748,
+     1,
+     999901
+    ]
+   },
+   {
+    "kind": "latency",
+    "id": "latency.derive",
+    "group": "latency",
+    "title": "address derivation latency",
+    "path": [
+     2147483692,
+     2147483708,
+     2147483748,
+     1,
+     999901
+    ],
+    "n": 5
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.personal.digest32",
+    "group": "signing",
+    "title": "personal.digest32 @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "personal",
+    "msgId": "personal.digest32"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typed.rotation",
+    "group": "signing",
+    "title": "typed.rotation @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typed",
+    "msgId": "typed.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typedhash.rotation",
+    "group": "signing",
+    "title": "typedhash.rotation @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typedhash",
+    "msgId": "typedhash.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.digest32",
+    "group": "signing",
+    "title": "personal.digest32 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.digest32"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.rotation",
+    "group": "signing",
+    "title": "typed.rotation @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typedhash.rotation",
+    "group": "signing",
+    "title": "typedhash.rotation @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typedhash",
+    "msgId": "typedhash.rotation"
+   },
+   {
+    "kind": "rotation",
+    "id": "rotation.sim",
+    "group": "rotation-simulation",
+    "title": "representative key rotation: derive next, then each signing format once (timings and automatic prompt capture only; no questions)",
+    "testPathId": "test.strict"
+   }
+  ],
+  "standard": [
+   {
+    "kind": "derive",
+    "id": "derive.base.metamask",
+    "group": "baseline",
+    "title": "derive m/44'/60'/0'/0/0",
+    "entryId": "base.metamask",
+    "entry": {
+     "id": "base.metamask",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      0,
+      0
+     ],
+     "note": "MetaMask/Trezor Suite account 1",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.base.metamask1",
+    "group": "baseline",
+    "title": "derive m/44'/60'/0'/0/1",
+    "entryId": "base.metamask1",
+    "entry": {
+     "id": "base.metamask1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      0,
+      1
+     ],
+     "note": "second address",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.base.ledgerlive",
+    "group": "baseline",
+    "title": "derive m/44'/60'/1'/0/0",
+    "entryId": "base.ledgerlive",
+    "entry": {
+     "id": "base.ledgerlive",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483649,
+      0,
+      0
+     ],
+     "note": "Ledger Live / Trezor Suite account 2",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.base.change1",
+    "group": "baseline",
+    "title": "derive m/44'/60'/0'/1/0",
+    "entryId": "base.change1",
+    "entry": {
+     "id": "base.change1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      1,
+      0
+     ],
+     "note": "BIP-44 change=1 (unused for ETH by most wallets)",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.base.legacyLL",
+    "group": "baseline",
+    "title": "derive m/44'/60'/0'/0",
+    "entryId": "base.legacyLL",
+    "entry": {
+     "id": "base.legacyLL",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      0
+     ],
+     "note": "Ledger Live legacy shape m/44'/60'/0'/a (a unhardened)",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.9999",
+    "group": "high-account",
+    "title": "derive m/44'/60'/9999'/0/0",
+    "entryId": "high.9999",
+    "entry": {
+     "id": "high.9999",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      0,
+      0
+     ],
+     "note": "proposal: emergency key",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.10000",
+    "group": "high-account",
+    "title": "derive m/44'/60'/10000'/0/0",
+    "entryId": "high.10000",
+    "entry": {
+     "id": "high.10000",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493648,
+      0,
+      0
+     ],
+     "note": "proposal: first rotating key",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.10001",
+    "group": "high-account",
+    "title": "derive m/44'/60'/10001'/0/0",
+    "entryId": "high.10001",
+    "entry": {
+     "id": "high.10001",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493649,
+      0,
+      0
+     ],
+     "note": "proposal: second rotating key",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.100",
+    "group": "high-account",
+    "title": "derive m/44'/60'/100'/0/0",
+    "entryId": "high.100",
+    "entry": {
+     "id": "high.100",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      0,
+      0
+     ],
+     "note": "Trezor default account range upper bound (inclusive)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.101",
+    "group": "high-account",
+    "title": "derive m/44'/60'/101'/0/0",
+    "entryId": "high.101",
+    "entry": {
+     "id": "high.101",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483749,
+      0,
+      0
+     ],
+     "note": "first account outside Trezor default range",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.prop.chain1",
+    "group": "proposal-literal",
+    "title": "derive m/44'/60'/9999'/1/0",
+    "entryId": "prop.chain1",
+    "entry": {
+     "id": "prop.chain1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      1,
+      0
+     ],
+     "note": "proposal text m/44'/60'/9999'/<chainId>/0, chainId=1 UNHARDENED",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.prop.sepolia",
+    "group": "proposal-literal",
+    "title": "derive m/44'/60'/9999'/11155111/0",
+    "entryId": "prop.sepolia",
+    "entry": {
+     "id": "prop.sepolia",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      11155111,
+      0
+     ],
+     "note": "proposal, sepolia",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.prop.maxNonHardened",
+    "group": "proposal-literal",
+    "title": "derive m/44'/60'/9999'/2147483647/0",
+    "entryId": "prop.maxNonHardened",
+    "entry": {
+     "id": "prop.maxNonHardened",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483647,
+      0
+     ],
+     "note": "largest non-hardened chain component",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/0'",
+    "entryId": "sep.depth6",
+    "entry": {
+     "id": "sep.depth6",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483648
+     ],
+     "note": "SPEC candidate m/44'/60'/9999'/chainDomain'/accountIndex'/keyIndex'",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6.k1",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/1'",
+    "entryId": "sep.depth6.k1",
+    "entry": {
+     "id": "sep.depth6.k1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483649
+     ],
+     "note": "keyIndex 1",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6.a1",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/1'/0'",
+    "entryId": "sep.depth6.a1",
+    "entry": {
+     "id": "sep.depth6.a1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483649,
+      2147483648
+     ],
+     "note": "accountIndex 1",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6.sepolia",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/11155111'/0'/0'",
+    "entryId": "sep.depth6.sepolia",
+    "entry": {
+     "id": "sep.depth6.sepolia",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2158638759,
+      2147483648,
+      2147483648
+     ],
+     "note": "chainDomain 11155111",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6.maxIdx",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/2147483647'/2147483647'/2147483647'",
+    "entryId": "sep.depth6.maxIdx",
+    "entry": {
+     "id": "sep.depth6.maxIdx",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      4294967295,
+      4294967295,
+      4294967295
+     ],
+     "note": "all of chain/account/key = 2^31-1 hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth5",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'",
+    "entryId": "sep.depth5",
+    "entry": {
+     "id": "sep.depth5",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648
+     ],
+     "note": "depth 5: chain hardened + index hardened, no account",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth7.role",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/1'/0'",
+    "entryId": "sep.depth7.role",
+    "entry": {
+     "id": "sep.depth7.role",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483649,
+      2147483648
+     ],
+     "note": "candidate m/44'/60'/9999'/chain'/acct'/role'/key' (role 1 = rotating)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth7.role0",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/0'/0'",
+    "entryId": "sep.depth7.role0",
+    "entry": {
+     "id": "sep.depth7.role0",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "same, role 0 = emergency",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.chainSplit",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/2'/1'/0'/1'/0'",
+    "entryId": "sep.chainSplit",
+    "entry": {
+     "id": "sep.chainSplit",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483650,
+      2147483649,
+      2147483648,
+      2147483649,
+      2147483648
+     ],
+     "note": "large chainId split into hi31/lo31 (chainId 0x1_0000_0001 = hi 2, lo 1), depth 8",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6.hard-mixed",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/0",
+    "entryId": "sep.depth6.hard-mixed",
+    "entry": {
+     "id": "sep.depth6.hard-mixed",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      0
+     ],
+     "note": "hardened chain/account, UNHARDENED key index",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.hard.std",
+    "group": "fully-hardened",
+    "title": "derive m/44'/60'/0'/0'/0'",
+    "entryId": "hard.std",
+    "entry": {
+     "id": "hard.std",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "standard depth, change+index hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.hard.9999",
+    "group": "fully-hardened",
+    "title": "derive m/44'/60'/9999'/0'/0'",
+    "entryId": "hard.9999",
+    "entry": {
+     "id": "hard.9999",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648
+     ],
+     "note": "high account, change+index hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.hard.depth6",
+    "group": "fully-hardened",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'",
+    "entryId": "hard.depth6",
+    "entry": {
+     "id": "hard.depth6",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 6 fully hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.a100c1",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/0",
+    "entryId": "strict.a100c1",
+    "entry": {
+     "id": "strict.a100c1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      0
+     ],
+     "note": "in-schema, account 100, change 1",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.a100c1.hi",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/999900",
+    "entryId": "strict.a100c1.hi",
+    "entry": {
+     "id": "strict.a100c1.hi",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      999900
+     ],
+     "note": "in-schema, high address index",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.idx1M",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/1000000",
+    "entryId": "strict.idx1M",
+    "entry": {
+     "id": "strict.idx1M",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      1000000
+     ],
+     "note": "last in-schema address index (inclusive)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.idx1M1",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/1000001",
+    "entryId": "strict.idx1M1",
+    "entry": {
+     "id": "strict.idx1M1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      1000001
+     ],
+     "note": "first out-of-schema address index",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.idxMax",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/2147483647",
+    "entryId": "strict.idxMax",
+    "entry": {
+     "id": "strict.idxMax",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      2147483647
+     ],
+     "note": "max non-hardened index",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.3",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'",
+    "entryId": "depth.3",
+    "entry": {
+     "id": "depth.3",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647
+     ],
+     "note": "depth 3",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.4",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'",
+    "entryId": "depth.4",
+    "entry": {
+     "id": "depth.4",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648
+     ],
+     "note": "depth 4",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.7",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'/0'",
+    "entryId": "depth.7",
+    "entry": {
+     "id": "depth.7",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 7",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.8",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'/0'/0'",
+    "entryId": "depth.8",
+    "entry": {
+     "id": "depth.8",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 8",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.10",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'/0'/0'/0'/0'",
+    "entryId": "depth.10",
+    "entry": {
+     "id": "depth.10",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 10 (Ledger MAX_BIP32_PATH)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.11",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'/0'/0'/0'/0'/0'",
+    "entryId": "depth.11",
+    "entry": {
+     "id": "depth.11",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 11 (expected rejected by Ledger)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.range.acct.max",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/2147483647'/0/0",
+    "entryId": "range.acct.max",
+    "entry": {
+     "id": "range.acct.max",
+     "path": [
+      2147483692,
+      2147483708,
+      4294967295,
+      0,
+      0
+     ],
+     "note": "account = 2^31-1 hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.range.acct.0",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/0'",
+    "entryId": "range.acct.0",
+    "entry": {
+     "id": "range.acct.0",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648
+     ],
+     "note": "depth 3, account only",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "distinct",
+    "id": "derive.distinctness",
+    "group": "integrity",
+    "title": "all derived paths yield distinct addresses"
+   },
+   {
+    "kind": "determinism",
+    "id": "derive.determinism",
+    "group": "integrity",
+    "title": "same path derives same address twice",
+    "path": [
+     2147483692,
+     2147483708,
+     2147483748,
+     1,
+     999901
+    ]
+   },
+   {
+    "kind": "latency",
+    "id": "latency.derive",
+    "group": "latency",
+    "title": "address derivation latency",
+    "path": [
+     2147483692,
+     2147483708,
+     2147483748,
+     1,
+     999901
+    ],
+    "n": 5
+   },
+   {
+    "kind": "scan",
+    "id": "latency.scan20",
+    "group": "latency",
+    "title": "sequential derivation of 20 consecutive rotation-key addresses",
+    "base": [
+     2147483692,
+     2147483708,
+     2147492536,
+     2147483649,
+     2147483648,
+     2147483648,
+     2147483648
+    ],
+    "n": 20
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.personal.digest32",
+    "group": "signing",
+    "title": "personal.digest32 @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "personal",
+    "msgId": "personal.digest32"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.personal.rot52",
+    "group": "signing",
+    "title": "personal.rot52 @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "personal",
+    "msgId": "personal.rot52"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.personal.text",
+    "group": "signing",
+    "title": "personal.text @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "personal",
+    "msgId": "personal.text"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typed.rotation",
+    "group": "signing",
+    "title": "typed.rotation @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typed",
+    "msgId": "typed.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typed.userop.100",
+    "group": "signing",
+    "title": "typed.userop.100 @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typed",
+    "msgId": "typed.userop.100"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typed.userop.1k",
+    "group": "signing",
+    "title": "typed.userop.1k @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typed",
+    "msgId": "typed.userop.1k"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typedhash.rotation",
+    "group": "signing",
+    "title": "typedhash.rotation @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typedhash",
+    "msgId": "typedhash.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.digest32",
+    "group": "signing",
+    "title": "personal.digest32 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.digest32"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.rot52",
+    "group": "signing",
+    "title": "personal.rot52 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.rot52"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.text",
+    "group": "signing",
+    "title": "personal.text @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.text"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.rotation",
+    "group": "signing",
+    "title": "typed.rotation @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.userop.100",
+    "group": "signing",
+    "title": "typed.userop.100 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.userop.100"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.userop.1k",
+    "group": "signing",
+    "title": "typed.userop.1k @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.userop.1k"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typedhash.rotation",
+    "group": "signing",
+    "title": "typedhash.rotation @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typedhash",
+    "msgId": "typedhash.rotation"
+   },
+   {
+    "kind": "rotation",
+    "id": "rotation.sim",
+    "group": "rotation-simulation",
+    "title": "representative key rotation: derive next, then each signing format once (timings and automatic prompt capture only; no questions)",
+    "testPathId": "test.strict"
+   },
+   {
+    "kind": "rotation",
+    "id": "rotation.sim.hardened",
+    "group": "rotation-simulation",
+    "title": "representative key rotation on full-hardened test path",
+    "needsRelaxed": true,
+    "testPathId": "test.hardened"
+   }
+  ],
+  "full": [
+   {
+    "kind": "derive",
+    "id": "derive.base.metamask",
+    "group": "baseline",
+    "title": "derive m/44'/60'/0'/0/0",
+    "entryId": "base.metamask",
+    "entry": {
+     "id": "base.metamask",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      0,
+      0
+     ],
+     "note": "MetaMask/Trezor Suite account 1",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.base.metamask1",
+    "group": "baseline",
+    "title": "derive m/44'/60'/0'/0/1",
+    "entryId": "base.metamask1",
+    "entry": {
+     "id": "base.metamask1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      0,
+      1
+     ],
+     "note": "second address",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.base.ledgerlive",
+    "group": "baseline",
+    "title": "derive m/44'/60'/1'/0/0",
+    "entryId": "base.ledgerlive",
+    "entry": {
+     "id": "base.ledgerlive",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483649,
+      0,
+      0
+     ],
+     "note": "Ledger Live / Trezor Suite account 2",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.base.change1",
+    "group": "baseline",
+    "title": "derive m/44'/60'/0'/1/0",
+    "entryId": "base.change1",
+    "entry": {
+     "id": "base.change1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      1,
+      0
+     ],
+     "note": "BIP-44 change=1 (unused for ETH by most wallets)",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.base.legacyLL",
+    "group": "baseline",
+    "title": "derive m/44'/60'/0'/0",
+    "entryId": "base.legacyLL",
+    "entry": {
+     "id": "base.legacyLL",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      0
+     ],
+     "note": "Ledger Live legacy shape m/44'/60'/0'/a (a unhardened)",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.9999",
+    "group": "high-account",
+    "title": "derive m/44'/60'/9999'/0/0",
+    "entryId": "high.9999",
+    "entry": {
+     "id": "high.9999",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      0,
+      0
+     ],
+     "note": "proposal: emergency key",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.10000",
+    "group": "high-account",
+    "title": "derive m/44'/60'/10000'/0/0",
+    "entryId": "high.10000",
+    "entry": {
+     "id": "high.10000",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493648,
+      0,
+      0
+     ],
+     "note": "proposal: first rotating key",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.10001",
+    "group": "high-account",
+    "title": "derive m/44'/60'/10001'/0/0",
+    "entryId": "high.10001",
+    "entry": {
+     "id": "high.10001",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493649,
+      0,
+      0
+     ],
+     "note": "proposal: second rotating key",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.100",
+    "group": "high-account",
+    "title": "derive m/44'/60'/100'/0/0",
+    "entryId": "high.100",
+    "entry": {
+     "id": "high.100",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      0,
+      0
+     ],
+     "note": "Trezor default account range upper bound (inclusive)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.101",
+    "group": "high-account",
+    "title": "derive m/44'/60'/101'/0/0",
+    "entryId": "high.101",
+    "entry": {
+     "id": "high.101",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483749,
+      0,
+      0
+     ],
+     "note": "first account outside Trezor default range",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.prop.chain1",
+    "group": "proposal-literal",
+    "title": "derive m/44'/60'/9999'/1/0",
+    "entryId": "prop.chain1",
+    "entry": {
+     "id": "prop.chain1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      1,
+      0
+     ],
+     "note": "proposal text m/44'/60'/9999'/<chainId>/0, chainId=1 UNHARDENED",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.prop.sepolia",
+    "group": "proposal-literal",
+    "title": "derive m/44'/60'/9999'/11155111/0",
+    "entryId": "prop.sepolia",
+    "entry": {
+     "id": "prop.sepolia",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      11155111,
+      0
+     ],
+     "note": "proposal, sepolia",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.prop.maxNonHardened",
+    "group": "proposal-literal",
+    "title": "derive m/44'/60'/9999'/2147483647/0",
+    "entryId": "prop.maxNonHardened",
+    "entry": {
+     "id": "prop.maxNonHardened",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483647,
+      0
+     ],
+     "note": "largest non-hardened chain component",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/0'",
+    "entryId": "sep.depth6",
+    "entry": {
+     "id": "sep.depth6",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483648
+     ],
+     "note": "SPEC candidate m/44'/60'/9999'/chainDomain'/accountIndex'/keyIndex'",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6.k1",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/1'",
+    "entryId": "sep.depth6.k1",
+    "entry": {
+     "id": "sep.depth6.k1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483649
+     ],
+     "note": "keyIndex 1",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6.a1",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/1'/0'",
+    "entryId": "sep.depth6.a1",
+    "entry": {
+     "id": "sep.depth6.a1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483649,
+      2147483648
+     ],
+     "note": "accountIndex 1",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6.sepolia",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/11155111'/0'/0'",
+    "entryId": "sep.depth6.sepolia",
+    "entry": {
+     "id": "sep.depth6.sepolia",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2158638759,
+      2147483648,
+      2147483648
+     ],
+     "note": "chainDomain 11155111",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6.maxIdx",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/2147483647'/2147483647'/2147483647'",
+    "entryId": "sep.depth6.maxIdx",
+    "entry": {
+     "id": "sep.depth6.maxIdx",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      4294967295,
+      4294967295,
+      4294967295
+     ],
+     "note": "all of chain/account/key = 2^31-1 hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth5",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'",
+    "entryId": "sep.depth5",
+    "entry": {
+     "id": "sep.depth5",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648
+     ],
+     "note": "depth 5: chain hardened + index hardened, no account",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth7.role",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/1'/0'",
+    "entryId": "sep.depth7.role",
+    "entry": {
+     "id": "sep.depth7.role",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483649,
+      2147483648
+     ],
+     "note": "candidate m/44'/60'/9999'/chain'/acct'/role'/key' (role 1 = rotating)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth7.role0",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/0'/0'",
+    "entryId": "sep.depth7.role0",
+    "entry": {
+     "id": "sep.depth7.role0",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "same, role 0 = emergency",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.chainSplit",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/2'/1'/0'/1'/0'",
+    "entryId": "sep.chainSplit",
+    "entry": {
+     "id": "sep.chainSplit",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483650,
+      2147483649,
+      2147483648,
+      2147483649,
+      2147483648
+     ],
+     "note": "large chainId split into hi31/lo31 (chainId 0x1_0000_0001 = hi 2, lo 1), depth 8",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6.hard-mixed",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/0",
+    "entryId": "sep.depth6.hard-mixed",
+    "entry": {
+     "id": "sep.depth6.hard-mixed",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      0
+     ],
+     "note": "hardened chain/account, UNHARDENED key index",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.hard.std",
+    "group": "fully-hardened",
+    "title": "derive m/44'/60'/0'/0'/0'",
+    "entryId": "hard.std",
+    "entry": {
+     "id": "hard.std",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "standard depth, change+index hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.hard.9999",
+    "group": "fully-hardened",
+    "title": "derive m/44'/60'/9999'/0'/0'",
+    "entryId": "hard.9999",
+    "entry": {
+     "id": "hard.9999",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648
+     ],
+     "note": "high account, change+index hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.hard.depth6",
+    "group": "fully-hardened",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'",
+    "entryId": "hard.depth6",
+    "entry": {
+     "id": "hard.depth6",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 6 fully hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.a100c1",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/0",
+    "entryId": "strict.a100c1",
+    "entry": {
+     "id": "strict.a100c1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      0
+     ],
+     "note": "in-schema, account 100, change 1",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.a100c1.hi",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/999900",
+    "entryId": "strict.a100c1.hi",
+    "entry": {
+     "id": "strict.a100c1.hi",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      999900
+     ],
+     "note": "in-schema, high address index",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.idx1M",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/1000000",
+    "entryId": "strict.idx1M",
+    "entry": {
+     "id": "strict.idx1M",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      1000000
+     ],
+     "note": "last in-schema address index (inclusive)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.idx1M1",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/1000001",
+    "entryId": "strict.idx1M1",
+    "entry": {
+     "id": "strict.idx1M1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      1000001
+     ],
+     "note": "first out-of-schema address index",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.idxMax",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/2147483647",
+    "entryId": "strict.idxMax",
+    "entry": {
+     "id": "strict.idxMax",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      2147483647
+     ],
+     "note": "max non-hardened index",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.3",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'",
+    "entryId": "depth.3",
+    "entry": {
+     "id": "depth.3",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647
+     ],
+     "note": "depth 3",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.4",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'",
+    "entryId": "depth.4",
+    "entry": {
+     "id": "depth.4",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648
+     ],
+     "note": "depth 4",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.7",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'/0'",
+    "entryId": "depth.7",
+    "entry": {
+     "id": "depth.7",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 7",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.8",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'/0'/0'",
+    "entryId": "depth.8",
+    "entry": {
+     "id": "depth.8",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 8",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.10",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'/0'/0'/0'/0'",
+    "entryId": "depth.10",
+    "entry": {
+     "id": "depth.10",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 10 (Ledger MAX_BIP32_PATH)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.11",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'/0'/0'/0'/0'/0'",
+    "entryId": "depth.11",
+    "entry": {
+     "id": "depth.11",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 11 (expected rejected by Ledger)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.range.acct.max",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/2147483647'/0/0",
+    "entryId": "range.acct.max",
+    "entry": {
+     "id": "range.acct.max",
+     "path": [
+      2147483692,
+      2147483708,
+      4294967295,
+      0,
+      0
+     ],
+     "note": "account = 2^31-1 hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.range.acct.0",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/0'",
+    "entryId": "range.acct.0",
+    "entry": {
+     "id": "range.acct.0",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648
+     ],
+     "note": "depth 3, account only",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "distinct",
+    "id": "derive.distinctness",
+    "group": "integrity",
+    "title": "all derived paths yield distinct addresses"
+   },
+   {
+    "kind": "determinism",
+    "id": "derive.determinism",
+    "group": "integrity",
+    "title": "same path derives same address twice",
+    "path": [
+     2147483692,
+     2147483708,
+     2147483748,
+     1,
+     999901
+    ]
+   },
+   {
+    "kind": "latency",
+    "id": "latency.derive",
+    "group": "latency",
+    "title": "address derivation latency",
+    "path": [
+     2147483692,
+     2147483708,
+     2147483748,
+     1,
+     999901
+    ],
+    "n": 10
+   },
+   {
+    "kind": "scan",
+    "id": "latency.scan20",
+    "group": "latency",
+    "title": "sequential derivation of 20 consecutive rotation-key addresses",
+    "base": [
+     2147483692,
+     2147483708,
+     2147492536,
+     2147483649,
+     2147483648,
+     2147483648,
+     2147483648
+    ],
+    "n": 50
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.personal.digest32",
+    "group": "signing",
+    "title": "personal.digest32 @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "personal",
+    "msgId": "personal.digest32"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.personal.rot52",
+    "group": "signing",
+    "title": "personal.rot52 @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "personal",
+    "msgId": "personal.rot52"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.personal.text",
+    "group": "signing",
+    "title": "personal.text @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "personal",
+    "msgId": "personal.text"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typed.rotation",
+    "group": "signing",
+    "title": "typed.rotation @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typed",
+    "msgId": "typed.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typed.userop.100",
+    "group": "signing",
+    "title": "typed.userop.100 @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typed",
+    "msgId": "typed.userop.100"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typed.userop.1k",
+    "group": "signing",
+    "title": "typed.userop.1k @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typed",
+    "msgId": "typed.userop.1k"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typedhash.rotation",
+    "group": "signing",
+    "title": "typedhash.rotation @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typedhash",
+    "msgId": "typedhash.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typed.userop.4k",
+    "group": "signing",
+    "title": "typed.userop.4k @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typed",
+    "msgId": "typed.userop.4k"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typed.userop.16k",
+    "group": "signing",
+    "title": "typed.userop.16k @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typed",
+    "msgId": "typed.userop.16k"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.digest32",
+    "group": "signing",
+    "title": "personal.digest32 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.digest32"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.rot52",
+    "group": "signing",
+    "title": "personal.rot52 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.rot52"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.text",
+    "group": "signing",
+    "title": "personal.text @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.text"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.rotation",
+    "group": "signing",
+    "title": "typed.rotation @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.userop.100",
+    "group": "signing",
+    "title": "typed.userop.100 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.userop.100"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.userop.1k",
+    "group": "signing",
+    "title": "typed.userop.1k @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.userop.1k"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typedhash.rotation",
+    "group": "signing",
+    "title": "typedhash.rotation @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typedhash",
+    "msgId": "typedhash.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.userop.4k",
+    "group": "signing",
+    "title": "typed.userop.4k @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.userop.4k"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.userop.16k",
+    "group": "signing",
+    "title": "typed.userop.16k @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.userop.16k"
+   },
+   {
+    "kind": "rotation",
+    "id": "rotation.sim",
+    "group": "rotation-simulation",
+    "title": "representative key rotation: derive next, then each signing format once (timings and automatic prompt capture only; no questions)",
+    "testPathId": "test.strict"
+   },
+   {
+    "kind": "rotation",
+    "id": "rotation.sim.hardened",
+    "group": "rotation-simulation",
+    "title": "representative key rotation on full-hardened test path",
+    "needsRelaxed": true,
+    "testPathId": "test.hardened"
+   }
+  ],
+  "safety": [
+   {
+    "kind": "derive",
+    "id": "derive.base.metamask",
+    "group": "baseline",
+    "title": "derive m/44'/60'/0'/0/0",
+    "entryId": "base.metamask",
+    "entry": {
+     "id": "base.metamask",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      0,
+      0
+     ],
+     "note": "MetaMask/Trezor Suite account 1",
+     "realWalletPath": true
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.high.9999",
+    "group": "high-account",
+    "title": "derive m/44'/60'/9999'/0/0",
+    "entryId": "high.9999",
+    "entry": {
+     "id": "high.9999",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      0,
+      0
+     ],
+     "note": "proposal: emergency key",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.prop.chain1",
+    "group": "proposal-literal",
+    "title": "derive m/44'/60'/9999'/1/0",
+    "entryId": "prop.chain1",
+    "entry": {
+     "id": "prop.chain1",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      1,
+      0
+     ],
+     "note": "proposal text m/44'/60'/9999'/<chainId>/0, chainId=1 UNHARDENED",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth6",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/0'",
+    "entryId": "sep.depth6",
+    "entry": {
+     "id": "sep.depth6",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483648
+     ],
+     "note": "SPEC candidate m/44'/60'/9999'/chainDomain'/accountIndex'/keyIndex'",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth7.role",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/1'/0'",
+    "entryId": "sep.depth7.role",
+    "entry": {
+     "id": "sep.depth7.role",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483649,
+      2147483648
+     ],
+     "note": "candidate m/44'/60'/9999'/chain'/acct'/role'/key' (role 1 = rotating)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.sep.depth7.role0",
+    "group": "chain-account-separation",
+    "title": "derive m/44'/60'/9999'/1'/0'/0'/0'",
+    "entryId": "sep.depth7.role0",
+    "entry": {
+     "id": "sep.depth7.role0",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483649,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "same, role 0 = emergency",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.hard.depth6",
+    "group": "fully-hardened",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'",
+    "entryId": "hard.depth6",
+    "entry": {
+     "id": "hard.depth6",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 6 fully hardened",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.strict.a100c1.hi",
+    "group": "strict-schema-shaped",
+    "title": "derive m/44'/60'/100'/1/999900",
+    "entryId": "strict.a100c1.hi",
+    "entry": {
+     "id": "strict.a100c1.hi",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483748,
+      1,
+      999900
+     ],
+     "note": "in-schema, high address index",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "derive",
+    "id": "derive.depth.10",
+    "group": "depth-and-range",
+    "title": "derive m/44'/60'/9999'/0'/0'/0'/0'/0'/0'/0'",
+    "entryId": "depth.10",
+    "entry": {
+     "id": "depth.10",
+     "path": [
+      2147483692,
+      2147483708,
+      2147493647,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "depth 10 (Ledger MAX_BIP32_PATH)",
+     "realWalletPath": false
+    }
+   },
+   {
+    "kind": "distinct",
+    "id": "derive.distinctness",
+    "group": "integrity",
+    "title": "all derived paths yield distinct addresses"
+   },
+   {
+    "kind": "determinism",
+    "id": "derive.determinism",
+    "group": "integrity",
+    "title": "same path derives same address twice",
+    "path": [
+     2147483692,
+     2147483708,
+     2147483748,
+     1,
+     999901
+    ]
+   },
+   {
+    "kind": "latency",
+    "id": "latency.derive",
+    "group": "latency",
+    "title": "address derivation latency",
+    "path": [
+     2147483692,
+     2147483708,
+     2147483748,
+     1,
+     999901
+    ],
+    "n": 3
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.personal.digest32",
+    "group": "signing",
+    "title": "personal.digest32 @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "personal",
+    "msgId": "personal.digest32"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.personal.rot52",
+    "group": "signing",
+    "title": "personal.rot52 @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "personal",
+    "msgId": "personal.rot52"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.personal.text",
+    "group": "signing",
+    "title": "personal.text @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "personal",
+    "msgId": "personal.text"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typed.rotation",
+    "group": "signing",
+    "title": "typed.rotation @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typed",
+    "msgId": "typed.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.strict.typedhash.rotation",
+    "group": "signing",
+    "title": "typedhash.rotation @ m/44'/60'/100'/1/999901",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "testPathId": "test.strict",
+    "mode": "typedhash",
+    "msgId": "typedhash.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.digest32",
+    "group": "signing",
+    "title": "personal.digest32 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.digest32"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.rot52",
+    "group": "signing",
+    "title": "personal.rot52 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.rot52"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.text",
+    "group": "signing",
+    "title": "personal.text @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.text"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.rotation",
+    "group": "signing",
+    "title": "typed.rotation @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typedhash.rotation",
+    "group": "signing",
+    "title": "typedhash.rotation @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typedhash",
+    "msgId": "typedhash.rotation"
+   },
+   {
+    "kind": "rotation",
+    "id": "rotation.sim.hardened",
+    "group": "rotation-simulation",
+    "title": "representative key rotation on full-hardened test path",
+    "needsRelaxed": true,
+    "testPathId": "test.hardened"
+   }
+  ],
+  "focus": [
+   {
+    "kind": "derive",
+    "id": "derive.focus.hardened",
+    "group": "focus",
+    "title": "derive m/44'/60'/8888'/1'/0'/0'/0' (the test key used by every focused test)",
+    "entryId": "focus.hardened",
+    "entry": {
+     "id": "focus.hardened",
+     "path": [
+      2147483692,
+      2147483708,
+      2147492536,
+      2147483649,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "focus: address of the hardened test key",
+     "realWalletPath": false
+    },
+    "observe": [
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.canon.lf",
+    "group": "canonical",
+    "title": "canon.lf @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "families": [
+     "ledger",
+     "trezor"
+    ],
+    "observe": [
+     "display",
+     "newlines",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "canon.lf"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.canon.recovery",
+    "group": "canonical",
+    "title": "canon.recovery @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "families": [
+     "ledger",
+     "trezor"
+    ],
+    "observe": [
+     "display",
+     "newlines",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "canon.recovery"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.text",
+    "group": "signing",
+    "title": "personal.text @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "families": [
+     "ledger"
+    ],
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.text"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.digest32",
+    "group": "signing",
+    "title": "personal.digest32 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "families": [
+     "ledger"
+    ],
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.digest32"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.personal.rot52",
+    "group": "signing",
+    "title": "personal.rot52 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "families": [
+     "ledger"
+    ],
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "personal",
+    "msgId": "personal.rot52"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typedhash.rotation",
+    "group": "signing",
+    "title": "typedhash.rotation @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "families": [
+     "ledger"
+    ],
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typedhash",
+    "msgId": "typedhash.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.rotation",
+    "group": "signing",
+    "title": "typed.rotation @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "families": [
+     "trezor"
+    ],
+    "observe": [
+     "display",
+     "screens",
+     "confirmations",
+     "fields"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.rotation"
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.hardened.typed.userop.100",
+    "group": "signing",
+    "title": "typed.userop.100 @ m/44'/60'/8888'/chain'/acct'/role'/key'",
+    "families": [
+     "trezor"
+    ],
+    "observe": [
+     "display",
+     "screens",
+     "confirmations",
+     "fields"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.hardened",
+    "mode": "typed",
+    "msgId": "typed.userop.100"
+   }
+  ],
+  "transition": [
+   {
+    "kind": "precondition",
+    "id": "transition.precondition",
+    "group": "safety-transition",
+    "title": "device must be in Strict mode (otherwise the transition cannot be tested and nothing is changed)",
+    "families": [
+     "trezor"
+    ]
+   },
+   {
+    "kind": "derive",
+    "id": "transition.relaxed.derive",
+    "group": "safety-transition",
+    "title": "derive m/44'/60'/8888'/1'/0'/0'/0' while temporary Prompt mode is active",
+    "entryId": "transition.hardened",
+    "entry": {
+     "id": "transition.hardened",
+     "path": [
+      2147483692,
+      2147483708,
+      2147492536,
+      2147483649,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "D6 transition: nonstandard path inside relaxed session",
+     "realWalletPath": false
+    },
+    "families": [
+     "trezor"
+    ],
+    "observe": [
+     "screens",
+     "confirmations"
+    ],
+    "phase": "inside",
+    "needsRelaxed": true
+   },
+   {
+    "kind": "strict-check",
+    "id": "transition.after.strict",
+    "group": "safety-transition",
+    "title": "after restore, m/44'/60'/8888'/1'/0'/0'/0' must be refused again (Strict is back)",
+    "families": [
+     "trezor"
+    ],
+    "phase": "after",
+    "path": [
+     2147483692,
+     2147483708,
+     2147492536,
+     2147483649,
+     2147483648,
+     2147483648,
+     2147483648
+    ]
+   }
+  ],
+  "path8": [
+   {
+    "kind": "derive",
+    "id": "derive.path8",
+    "group": "path8",
+    "title": "derive m/44'/60'/0'/8888'/1'/0'/0'/0'",
+    "entryId": "path8",
+    "entry": {
+     "id": "path8",
+     "path": [
+      2147483692,
+      2147483708,
+      2147483648,
+      2147492536,
+      2147483649,
+      2147483648,
+      2147483648,
+      2147483648
+     ],
+     "note": "spec v2 shape, test slot 8888",
+     "realWalletPath": false
+    },
+    "observe": [
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true
+   },
+   {
+    "kind": "sign",
+    "id": "sign.test.family8.personal.digest32",
+    "group": "path8",
+    "title": "personal.digest32 @ m/44'/60'/family'/8888'/chain'/index'/role'/key'",
+    "observe": [
+     "display",
+     "screens",
+     "confirmations"
+    ],
+    "needsRelaxed": true,
+    "testPathId": "test.family8",
+    "mode": "personal",
+    "msgId": "personal.digest32"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+Bunker Mode hardware diagnostics, tool v0.2.0
+Result type : physical-device
+Family      : ledger   Transport: node-hid (USB HID)   Env: node v22.22.1 linux
+Suite       : path8
+Device      : {"model":"nanoS","productName":"Ledger Nano S","appName":"Ethereum","appVersion":"1.16.0","blindSigningEnabled":false,"ethAppConfigVersion":"1.16.0","firmware":"not exposed while an app is open; supply --firmware from Ledger Live > My Ledger"}
+Status      : {"pass":4}
+Outcomes    : {"ok":3,"signed_and_verified":1}
+
+== Derivation path acceptance (derive only, no signing) ==
+  accepted_silently                  m/44'/60'/0'/8888'/1'/0'/0'/0'
+
+== Signing (test namespace only; signature verified locally) ==
+  pass           signed_and_verified                  sign.test.family8.personal.digest32  cond={"blindSigning":"off"}  [display=hex-message screens=7 confirmations=7]
+
+This report contains no seeds, keys, xpubs, public keys, raw signatures or real addresses.

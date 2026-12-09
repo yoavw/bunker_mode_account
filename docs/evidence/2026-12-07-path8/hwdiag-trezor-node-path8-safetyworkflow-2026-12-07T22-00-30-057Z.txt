@@ -1,0 +1,16 @@
+Bunker Mode hardware diagnostics, tool v0.2.0
+Result type : physical-device
+Family      : trezor   Transport: @bunker/signer-trezor (transport-common + protobuf) over node-usb   Env: node v22.22.1 linux
+Suite       : path8
+Device      : {"model":"T2T1","vendor":"trezor.io","firmware":"2.8.1","safetyChecks":"Strict","pinProtection":true,"passphraseProtection":true,"unlocked":true,"bootloaderMode":false,"initialized":true,"safetyWorkflowRequested":true}
+Status      : {"pass":5}
+Outcomes    : {"ok":4,"signed_and_verified":1}
+Safety flow : {"initialLevel":"Strict","changed":true,"restored":true,"finalLevel":"Strict","buttonRequests":{"applyPrompt":["ProtectCall"],"restore":["ProtectCall"]}}
+
+== Derivation path acceptance (derive only, no signing) ==
+  accepted_with_device_warning       m/44'/60'/0'/8888'/1'/0'/0'/0'  prompts=PassphraseEntry,UnknownDerivationPath
+
+== Signing (test namespace only; signature verified locally) ==
+  pass           signed_and_verified                  sign.test.family8.personal.digest32  cond={"safetyChecks":"PromptTemporarily"}  [display=hex-message screens=3 confirmations=3]
+
+This report contains no seeds, keys, xpubs, public keys, raw signatures or real addresses.

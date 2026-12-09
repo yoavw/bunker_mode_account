@@ -1,0 +1,31 @@
+{
+  "name": "@bunker/wallet",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Bunker Mode wallet library: operation preparation and estimation (no signer, no real signature), signing with an exposure journal, bundler and direct submission, key discovery, submission EOA. ERC-4337 only; imports no native extension.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./dist/src/index.js",
+    "./estimate": "./dist/src/estimate/index.js",
+    "./node": "./dist/src/node.js"
+  },
+  "dependencies": {
+    "@bunker/core": "0.0.1",
+    "viem": "2.58.10",
+    "@scure/bip39": "1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.0",
+    "typescript": "5.9.3",
+    "fake-indexeddb": "6.0.1"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "tsc -p . && node --test dist/test/*.test.js"
+  }
+}

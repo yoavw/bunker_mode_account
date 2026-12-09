@@ -1,0 +1,20 @@
+Bunker Mode hardware diagnostics, tool v0.2.0
+Result type : physical-device
+Family      : trezor   Transport: @bunker/signer-trezor (transport-common + protobuf) over node-usb   Env: node v22.22.1 linux
+Suite       : path8
+Device      : {"model":"T2T1","vendor":"trezor.io","firmware":"2.8.1","safetyChecks":"Strict","pinProtection":true,"passphraseProtection":true,"unlocked":true,"bootloaderMode":false,"initialized":true,"safetyWorkflowRequested":true}
+Status      : {"pass":2,"fail":1,"not_executable":2}
+Outcomes    : {"ok":2,"device_error":1,"not_run":2}
+Safety flow : {"aborted":"safety_declined"}
+
+== Signing (test namespace only; signature verified locally) ==
+  not_executable not_run                              sign.test.family8.personal.digest32
+
+== Not executed (2) ==
+  derive.path8: safety workflow: safety_declined
+  sign.test.family8.personal.digest32: safety workflow: safety_declined
+
+== Failures (device communication / refusal / error) (1) ==
+  safety.workflow: [unknown] safety_declined user declined to relax safety checks; nothing was changed
+
+This report contains no seeds, keys, xpubs, public keys, raw signatures or real addresses.

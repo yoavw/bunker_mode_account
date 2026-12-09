@@ -1,0 +1,11 @@
+PASS K1 two contexts preparing at once with the same replacement: at most one operation is recorded for it, the other fails (conflict or reservation), both journals agree
+PASS K2 another context appended after the fresh read: the signing intent is refused (compare-and-append), the device is never asked, nothing signed
+PASS K2b retrying after the conflict re-reads the journal and signs once
+PASS K2c an operation that already has a signature is not signed again (fresh view)
+PASS K3 a journal backend that does not confirm strict durability gets no device request and no intent
+PASS K4 the device answered but op.signed cannot be saved: SignaturePersistError carries the signature for an emergency copy only, the device was asked ONCE, nothing is disclosed, the key stays possibly exposed and the operation unresolved
+PASS K4b only an explicit new signing call asks the device again, and the history keeps the first attempt as an unresolved one (no silent retry happened in between)
+PASS K5 two contexts submitting directly at once: one outer transaction is sent, the other is refused (LockBusy); both journals show exactly one
+PASS K5b a later retransmission does not create a second outer transaction (already included, or the existing one is reported); the nonce is not consumed twice
+
+9 PASS, 0 FAIL

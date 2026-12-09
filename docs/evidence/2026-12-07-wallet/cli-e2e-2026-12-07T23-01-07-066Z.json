@@ -1,0 +1,103 @@
+{
+  "when": "2026-12-07T23:01:07.067Z",
+  "impl": "0x5d42ebdbba61412295d7b0302d6f50ac449ddb4f",
+  "factory": "0xdde78e6202518ff4936b5302cc2891ec180e8bff",
+  "account": "0xE04dE2b08098B6ECA8F00b3D4a4f4F2Dc5b68de3",
+  "results": [
+    {
+      "id": "C1",
+      "title": "init writes the configuration and states the derivation namespace",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C1b",
+      "title": "init refuses a missing gas schedule (no default)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C2",
+      "title": "eoa create: random independent key, warning about unencrypted storage and small balances",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C3",
+      "title": "deploy: keys derived on the signer, account created, both keys read back active",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C4",
+      "title": "deposit from the submission EOA",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C5",
+      "title": "status (cache only, no device) shows the account, deposit and the cached active keys",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C6",
+      "title": "send through the bundler: review shown, signed, accepted, INCLUDED, retirement observed",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C7",
+      "title": "send directly (no bundler): handleOps from the submission EOA, INCLUDED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C8",
+      "title": "send --no-wait leaves a signed operation in the journal",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C9",
+      "title": "ops lists operations; the journal retains every signed operation",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C10",
+      "title": "keys add: review flags SECURITY addKeys; included",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C11",
+      "title": "retiring a key the account does not know is flagged by the key-outcome check or prepared with a SECURITY line",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C15",
+      "title": "a signed operation whose submission failed is kept as unresolved (signature assumed disclosed) and the CLI says how to resend without a new signature",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C16",
+      "title": "replace: fee-only replacement (same nonce, same replacement key, same calls), shows the changed fees, INCLUDED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C17",
+      "title": "the superseded signed variant is not resent once its nonce is consumed / its signer retired (no device involved)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C18",
+      "title": "a settled operation is no longer replaceable",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C12",
+      "title": "eoa show: balance advice without a fixed ETH figure",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C13",
+      "title": "eoa sweep is a dry run unless --execute",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C14",
+      "title": "reconcile reports unresolved operations from the journal",
+      "verdict": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+PASS C1 init writes the configuration and states the derivation namespace
+PASS C1b init refuses a missing gas schedule (no default)
+PASS C2 eoa create: random independent key, warning about unencrypted storage and small balances
+PASS C3 deploy: keys derived on the signer, account created, both keys read back active
+PASS C4 deposit from the submission EOA
+PASS C5 status (cache only, no device) shows the account, deposit and the cached active keys
+PASS C6 send through the bundler: review shown, signed, accepted, INCLUDED, retirement observed
+PASS C7 send directly (no bundler): handleOps from the submission EOA, INCLUDED
+PASS C8 send --no-wait leaves a signed operation in the journal
+PASS C9 ops lists operations; the journal retains every signed operation
+PASS C10 keys add: review flags SECURITY addKeys; included
+PASS C11 retiring a key the account does not know is flagged by the key-outcome check or prepared with a SECURITY line
+PASS C15 a signed operation whose submission failed is kept as unresolved (signature assumed disclosed) and the CLI says how to resend without a new signature
+PASS C16 replace: fee-only replacement (same nonce, same replacement key, same calls), shows the changed fees, INCLUDED
+PASS C17 the superseded signed variant is not resent once its nonce is consumed / its signer retired (no device involved)
+PASS C18 a settled operation is no longer replaceable
+PASS C19 direct submission requested on a schedule without a validated outer-gas bound: refused BEFORE the device is asked; nothing is signed
+PASS C20 with an explicit outer gas limit the direct path is READY and used (no bundler involved: the bundler URL is not contacted for submission)
+PASS C21 bundler-only operation proceeds when the direct fallback is unavailable (no submission EOA) and says so
+PASS C22 --require-fallback with no usable fallback stops BEFORE signing
+PASS C22b stale local records (the account was advanced elsewhere): the operation refuses before signing and points to `keys list --rederive`
+PASS C22c `keys list --rederive` finds the active keys beyond the skipped index and records their paths
+PASS C23 send --export writes an unsigned operation (no signature field) for the independent verifier and prints the verifier command
+PASS C24 the CLI export is accepted by the independent verifier (hash computed independently, replacement key shown)
+PASS C25 a definitive rejection on the device: "no signature was produced", the key is NOT recorded as exposed
+PASS C25b the definitive rejection released its replacement reservation (nothing could have been signed)
+PASS C26 a disconnection during signing is an UNKNOWN outcome: the key is recorded as POSSIBLY EXPOSED and the operation as signing_unresolved
+PASS C26b for the unknown outcome the CLI says no signature is in the journal, does not claim the key signed, does not suggest `bunker submit`, and keeps the reservation
+PASS C12 eoa show: balance advice without a fixed ETH figure
+PASS C13 eoa sweep is a dry run unless --execute
+PASS C28 CLI sweep to the bunker proxy (reserve mode): CONFIRMED native, verified, the account balance rose, the EOA kept its reserve
+PASS C29 CLI sweep --drain: DRAIN mode named in the preview, CONFIRMED, the EOA ends with only unused fee headroom
+PASS C30 sweep to a recipient that rejects ETH: planning says it cannot be planned, the run is INCOMPLETE, no "sweep complete", exit status non-zero
+PASS C31 eoa delete with a balance recommends --drain --execute (not the reserve-keeping sweep) and the unlisted-assets / fee-headroom warning
+PASS C32 keys list uses the user-facing terminology (no retired_final/finalized; confirmation level named) and shows only OUTSTANDING reservations by default, all with --verbose
+PASS C14 reconcile reports unresolved operations from the journal
+
+36 PASS, 0 FAIL

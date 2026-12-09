@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Bunker Mode operation verifier (offline)</title>
+<style>body{font:14px system-ui,sans-serif;max-width:60rem;margin:1.5rem auto;padding:0 1rem}textarea,input{width:100%;font:12px ui-monospace,monospace;box-sizing:border-box}label{display:block;margin:.6rem 0 .2rem;font-weight:600}pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap;word-break:break-all}button{margin-top:.8rem;padding:.5rem 1.2rem}.note{color:#555}</style></head>
+<body>
+<h1>Bunker Mode operation verifier</h1>
+<p class="note">Offline: this page cannot make network requests (Content-Security-Policy) and stores nothing. It computes the ERC-4337 userOpHash with two independent implementations and shows what a hardware wallet will <em>not</em> show you. It does not replace your judgement: obtain the expected replacement address from a source independent of the wallet that built the operation.</p>
+<label for="op">Operation: bundler JSON, packed JSON, or handleOps calldata (0x…)</label><textarea id="op" rows="10"></textarea>
+<label for="chain">Chain id</label><input id="chain" inputmode="numeric">
+<label for="ep">EntryPoint (default v0.9.0 0x4337…D009)</label><input id="ep">
+<label for="signer">Expected signer (optional)</label><input id="signer">
+<label for="next">Expected replacement signer (strongly recommended)</label><input id="next">
+<label for="list">Expected-address list (optional): paste the JSON exported by <code>bunker-recover export-addresses</code>. A match only shows the replacement equals an entry of the list YOU pasted; it does not prove the list is authentic or independent, so obtain it independently of the wallet</label><textarea id="list" rows="5"></textarea>
+<label for="idx">Index of the operation within handleOps calldata</label><input id="idx" value="0">
+<button id="run">Verify</button>
+<pre id="out"></pre>
+<script>/*BUNDLE*/</script>
+</body></html>

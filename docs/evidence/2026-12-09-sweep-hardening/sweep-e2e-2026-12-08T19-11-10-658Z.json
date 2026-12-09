@@ -1,0 +1,139 @@
+{
+  "results": [
+    {
+      "id": "S0",
+      "title": "a native transfer to the bunker proxy needs more than 21,000 gas (estimated 26192)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S1a",
+      "title": "plan: native gas limit comes from an estimate against the proxy (> 21,000) and the remaining balance is at least the reserve",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S1b",
+      "title": "executed: confirmed, complete, verified by balance change",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S1c",
+      "title": "the proxy received exactly the planned amount; the EOA kept at least the reserve",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S1d",
+      "title": "a second run sends nothing (retry-safe: recomputed from the current balance)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S2",
+      "title": "drain: confirmed; the EOA retains only the unused fee headroom (11890000347410 wei, bound 37740000528360)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S3a",
+      "title": "a reverted native transfer (21,000 gas to the proxy) is reported as REVERTED with the hash, never as sent/mined",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S3b",
+      "title": "the value did not move; the remaining balance is reported",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S4a",
+      "title": "plan lists every asset with an estimated gas limit",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S4b",
+      "title": "all steps confirmed, complete, nothing remaining on the EOA; the proxy holds the ERC-20",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S5a",
+      "title": "partial success is explicit: the ERC-20 REVERTED, the NFTs confirmed, the DRAIN of native was withheld, and the ERC-20 is listed as remaining",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S5b",
+      "title": "retry re-plans from the current state: only the ERC-20 is attempted, no NFT is re-sent",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S5c",
+      "title": "the retry completes (ERC-20 and then the native drain)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S6",
+      "title": "receipt success but the token did not move: reported not_effective, listed as remaining, sweep incomplete",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S7",
+      "title": "recipient rejects plain transfers: structured outcome estimation_failed, nothing sent, step estimation_failed, result INCOMPLETE (a legitimate no-op would be complete)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S7b",
+      "title": "legitimate no-ops are distinguished: an empty EOA is no_balance and the sweep is complete; a balance below the reserve is below_reserve",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S8",
+      "title": "transport failure on send: UNKNOWN (not \"not sent\"), uncertain, NO further transaction is attempted (one send call only), later steps and native are skipped, incomplete",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S9a",
+      "title": "token estimation REVERTS at planning (kind reverts) while the native estimation succeeds",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S9b",
+      "title": "DRAIN is withheld because of the planning-time failure; the sweep is incomplete and the token is listed as remaining",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S9c",
+      "title": "in reserve mode the native part proceeds but the sweep is still INCOMPLETE because of the unplanned token",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S9d",
+      "title": "an estimation RPC failure is kind estimation_unavailable (nothing established), not a revert",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S10a",
+      "title": "exact receipt: the amount received by the destination is reported",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S10b",
+      "title": "partial receipt is PARTIAL with the amounts, mentions fee-on-transfer/rebasing, and the sweep is incomplete",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S10c",
+      "title": "the destination received nothing although the receipt succeeded: not_effective",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S10d",
+      "title": "destination balance unreadable after the transfer: UNVERIFIED (not \"failed\"), summary still produced, incomplete",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S11",
+      "title": "historical balance reads fail after the transfer was mined: native step UNVERIFIED with a hash, the transfer itself did happen, result incomplete, remaining balance still reported",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S12",
+      "title": "an earlier pending transaction of the EOA: the sweep refuses to start, sends nothing, is uncertain/incomplete",
+      "verdict": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "when": "2026-12-08T19:14:03.061Z",
+  "impl": "0x0c626fc4a447b01554518550e30600136864640b",
+  "factory": "0xa21ddc1f17df41589bc6a5209292aed2df61cc94",
+  "account": "0x5123c955229B5E00F6837c889e8b8D22061329D5",
+  "results": [
+    {
+      "id": "R1",
+      "title": "scan rebuilds the account address from seed + factory + the salt convention alone (no database) and lists the active keys",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R2",
+      "title": "retire: dedicated operation signed by the emergency key, replacement from a fresh index with a gap, submitted directly, included",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R3",
+      "title": "retirement is confirmed by authoritative keys() reads, observed and finalized (depth heuristic, labelled) reported separately",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R4",
+      "title": "verify (no device, no wallet): the compromised key is retired, the emergency key that signed is retired too (rotated), states read from the chain",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R5",
+      "title": "a second recovery with a fresh state directory (no journal): the emergency key rotated in R2 is found by the scan; retiring an already retired key (2 -> 2) is idempotent; the next replacement comes from a higher fresh index",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R6a",
+      "title": "the full scan writes an address-only cache (no secrets) and reports its derivation count",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R6b",
+      "title": "targeted retire (--account, hint, explicit next index, cache): 0 device derivation(s) instead of 14 for the full scan; says it is NOT exhaustive; everything still re-checked and verified",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R6c",
+      "title": "with hints the replacement index must be explicit: the tool refuses to guess which indices are unused (nothing signed)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R7",
+      "title": "a WRONG cache is untrusted: the on-chain state of the bogus address shows no active emergency key, so the tool refuses before anything is signed",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R9",
+      "title": "--retire-active-others after a TARGETED (hinted) scan is refused before anything is derived or signed, unless acknowledged",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R8",
+      "title": "execution fails (call gas too small) but validation succeeded: reported precisely as REVERTED with the emergency key ROTATED, the authenticating key retired and the replacement active, the target NOT retired",
+      "verdict": "PASS"
+    }
+  ]
+}

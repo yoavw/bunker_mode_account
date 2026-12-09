@@ -1,0 +1,26 @@
+PASS K1 two contexts preparing at once with the same replacement: at most one operation is recorded for it, the other fails (conflict or reservation), both journals agree
+PASS K2 another context appended after the fresh read: the signing intent is refused (compare-and-append), the device is never asked, nothing signed
+PASS K2b retrying after the conflict re-reads the journal and signs once
+PASS K2c an operation that already has a signature is not signed again (fresh view)
+PASS K2d an unrelated write by another context between the fresh read and the intent: the first round fails with nothing written (device not asked), the retry re-reads and signs exactly once
+PASS K2e a conflicting write that changes the decision (a signature for this operation was stored by another context) is NOT retried into a second signature: the retry's preflight refuses it and the device is never asked
+PASS K3 a journal backend that does not confirm strict durability gets no device request and no intent
+PASS K4 the device answered but op.signed cannot be saved: SignaturePersistError carries the signature for an emergency copy only, the device was asked ONCE, nothing is disclosed, the key stays possibly exposed and the operation unresolved
+PASS K4b only an explicit new signing call asks the device again, and the history keeps the first attempt as an unresolved one (no silent retry happened in between)
+PASS K5 two contexts submitting directly at once: one outer transaction is sent, the other is refused (LockBusy); both journals show exactly one
+PASS K5b a later retransmission does not create a second outer transaction (already included, or the existing one is reported); the nonce is not consumed twice
+PASS K6a the outer transaction cannot be persisted: it is NOT sent, the journal holds no outer transaction, and a later attempt creates exactly one
+PASS K6b crash after persisting, before sending: the journal holds the exact raw bytes; a new sendDirect creates NOTHING new; retransmitDirect (no EOA key, no device) sends the identical transaction and it is mined with the recorded hash
+PASS K6c the RPC accepted it but the answer was lost: restart finds the recorded bytes, does not create another transaction (it is mined or reported), nonce consumed once
+PASS K6d accepted but the result was never recorded: the attempt has bytes and no result; after a restart nothing new is created and the identical transaction is what exists on chain
+PASS K7 transport failure = UNKNOWN outcome: recorded as such; a second sendDirect does not build a different transaction; retransmitting the identical bytes then works
+PASS K8 a gas limit above the block gas limit is REFUSED by the RPC (kind rejected): no automatic new transaction; explicit same-nonce replacement is the way forward and reuses the nonce
+PASS K9 an in-flight outer transaction recorded in the journal but invisible to the RPC blocks BOTH a handleOps for another operation and a deposit (EoaNonceBlocked); nothing is sent over it
+PASS K9b an older-format attempt (hash and fees but no serialized bytes) cannot be retransmitted and says so; reconcile or replacement is offered
+PASS K10 two contexts depositing with the same EOA at once: one proceeds, the other is refused by the shared lock (LockBusy)
+PASS K10b the transaction bytes are journalled before sending; a later transaction takes the next nonce; both are in the journal
+PASS K10c retransmitting a mined EOA transaction from its stored bytes is a no-op (validated against the journal: hash, sender, chain, nonce, destination)
+PASS K10d stored bytes that do not match the recorded destination, chain or sender are refused (the journal is not an arbitrary broadcast mechanism)
+
+23 PASS, 0 FAIL
+exit 0

@@ -1,0 +1,23 @@
+== Operation ==
+sender            0xAABE30235e750c3E7a5cA25D814A575C19835B24
+nonce             12 (lane 0, sequence 12)
+gas               verification 120000, call 75255, preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei, priority 1 gwei; worst-case cost 0.000251807003525298
+
+== Four different values (do not confuse them) ==
+(a) canonical userOpHash (EIP-712, EntryPoint v0.9)   0x4d444ca24931bde754421f46ddae7eafc41f6f702bb3df894c604bc3b7bd740f
+      domain separator 0xa26f5da094bfa72a796159111dd9952e5e72774987daab60609bd4e63ecaef79
+      struct hash      0x291cfd681c6807a6c78a2ae069c5ab806433cedd75cdacbbad5495caa7b09aa4
+      two independent computations AGREE
+(b) message handed to personal_sign (what a hardware wallet displays: 32 raw bytes, NOT the operation)  0x4d444ca24931bde754421f46ddae7eafc41f6f702bb3df894c604bc3b7bd740f
+(c) resulting EIP-191 digest that is actually signed for v 31/32   0x97f6d84d9259a7773a188a7e6bafd9ba233634d4cf7abccff3a770f88ea3fcdd
+(d) recovered signer   0x8910E4CBaeF2de6AF366ad7A7783CaC77f71EDE4  [personal (v 31/32: ECDSA over the EIP-191 wrapping of the 32 hash bytes)]
+
+== Execution ==
+REPLACEMENT SIGNING KEY  0xbCCbf1C05f96B26D460ca21bc88d93B56B135FD9
+call 0  send 0.0001 native to 0x000000000000000000000000000000000000cafE
+
+== Findings ==
+CRITICAL REPLACEMENT SIGNING KEY: 0xbCCbf1C05f96B26D460ca21bc88d93B56B135FD9 will become the active key and the authenticating key will be retired. Confirm this address independently.
+WARNING  no --expected-next supplied: the replacement signer was not checked against an independently obtained address
+INFO     call 0: native transfer of 0.0001 to 0x000000000000000000000000000000000000cafE

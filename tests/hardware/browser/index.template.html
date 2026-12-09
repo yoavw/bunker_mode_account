@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bunker Mode hardware diagnostics (browser)</title>
+<style>body{font:14px system-ui;max-width:900px;margin:2em auto;padding:0 1em}pre{background:#111;color:#ddd;padding:1em;overflow:auto;max-height:340px}.warn{background:#fff3cd;padding:.8em;border:1px solid #e0c060}label{display:block;margin:.4em 0}button{margin:.2em}</style></head>
+<body>
+<h1>Bunker Mode hardware diagnostics, browser</h1>
+<div class="warn"><b>Test tool only.</b> It never broadcasts transactions and needs no funds. It asks your device to sign <i>synthetic</i> messages. Read each device screen. <span id="paths"></span>. Never use those test keys as a bunker authority. Your regular wallet paths are only derived, never signed with.<br>
+Trezor: talks to the device directly over WebUSB with locally bundled MIT code; no Trezor Suite, Bridge or hosted code is involved. Close Trezor Suite and other tabs that hold the device. Trezor safety checks are only observed, unless you tick the safety-workflow box and consent.</div>
+<label>Device / transport
+<select id="device"><option value="ledger-webhid">Ledger via WebHID</option><option value="ledger-webusb">Ledger via WebUSB</option><option value="trezor-direct">Trezor via WebUSB (direct, no Trezor Connect/Suite)</option></select></label>
+<label>Suite <select id="suite"><option>quick</option><option>standard</option><option>full</option><option>safety</option><option selected>focus</option><option>transition</option></select> <small>focus = only the unresolved D2 questions; transition = only the Trezor Strict&rarr;Prompt&rarr;Strict test</small></label>
+<label>Only (ids, groups or prefix*, comma separated; empty = all) <input id="only" size="50"></label>
+<label>Skip <input id="skip" size="50"></label>
+<label>Resume from an earlier JSON report (established results are not repeated) <input type="file" id="resume" accept=".json"></label>
+<label><input type="checkbox" id="safetyWf"> Trezor only: test the temporary safety-check (Prompt mode) workflow with restore. Use suite 'focus', 'safety' or 'transition'. Asks for your consent first; never PromptAlways. Needed for any nonstandard path on a Strict Trezor.</label>
+<label><input type="checkbox" id="askOn" checked> Announce each test before it runs and ask for my observations right after it (untick = automatic capture only)</label>
+<label>Model (optional; the detected device is authoritative) <input id="model" placeholder="e.g. Nano X"></label>
+<label>Firmware (optional) <input id="fw"></label>
+<label>Ethereum app version / Trezor note (optional) <input id="app"></label>
+<label>Notes (no secrets/addresses) <input id="notes" size="50"></label>
+<button id="run">Run diagnostics</button>
+<div id="ask" hidden class="warn"><pre id="askText" style="max-height:260px;background:#fff8e1;color:#222"></pre><div id="askForm"></div></div>
+<pre id="log"></pre>
+<div id="out" hidden><a id="dlJson">Download JSON report</a> | <a id="dlTxt">Download text summary</a><pre id="summary"></pre></div>
+<script>/*BUNDLE*/</script>
+</body></html>

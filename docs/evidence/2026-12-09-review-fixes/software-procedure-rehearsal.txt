@@ -1,0 +1,1811 @@
+
+##### E2
+$ npm run build
+(cd contracts && forge build)
+
+
+> build
+> npm run build -w @bunker/core && npm run build -w @bunker/signer-trezor && npm run build -w @bunker/wallet && npm run build -w @bunker/verifier && npm run build -w @bunker/cli && npm run build -w @bunker/recovery
+
+
+> @bunker/core@0.0.1 build
+> tsc -p .
+
+
+> @bunker/signer-trezor@0.0.1 build
+> tsc -p .
+
+
+> @bunker/wallet@0.0.1 build
+> tsc -p .
+
+
+> @bunker/verifier@0.0.1 build
+> tsc -p .
+
+
+> @bunker/cli@0.0.1 build
+> tsc -p .
+
+
+> @bunker/recovery@0.0.1 build
+> tsc -p .
+
+No files changed, compilation skipped
+NOTE: no mnemonic yet for profile 'rehearsal': run  node tests/wallet/gen-mnemonic.mjs rehearsal  then source this file again
+
+(exit 0)
+
+##### E4
+$ bash tests/wallet/dev-setup.sh
+
+deployer code length: 69
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+SimpleBunkerModeAccount (implementation) 0xf4750F7648b0F66F157a83A8132404d923AAfd3d  code 8332 bytes, 224 immutable bytes masked: MATCH
+BunkerAccountFactory               0x90f30dce29975014AB1D548ebA1f4823B12f1B90  code 1910 bytes, 96 immutable bytes masked: MATCH
+code hashes: implementation 0xb65dfec1a981bd7b33c3d811a0e165a74ed0b890a7320613dedfcd4b8e3e3fa0  factory 0x319b2fff29f42d73f3f6a554522c2595610977200d9b15edc2e24221785aa408
+{
+  "implementation": "0xf4750F7648b0F66F157a83A8132404d923AAfd3d",
+  "factory": "0x90f30dce29975014AB1D548ebA1f4823B12f1B90",
+  "reverter": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+  "token": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+  "nft": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+  "multi": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+  "chainId": 1337,
+  "savedTo": ".bunker-dev/*.txt"
+}
+NOTE: no mnemonic yet for profile 'rehearsal': run  node tests/wallet/gen-mnemonic.mjs rehearsal  then source this file again
+
+(exit 0)
+
+##### E4b
+$ node tests/wallet/dev-tools.mjs chain
+
+chain id 1337  block 55  block-1 0x560856d7765c389bd1ada972f1e7103e74fd9646ab214a107b24960dc2701c55
+EntryPoint v0.9.0 code: present
+CREATE2 deployer: present
+factory 0x90f30dce29975014AB1D548ebA1f4823B12f1B90: code present (chain state survived)
+reverter: 0xdc64a140aa3e981100a9beca4e685f962f0cf6c9 present
+token: 0x5fc8d32690cc91d4c39d9d3abcbd16989f875707 present
+nft: 0x0165878a594ca255338adfa4d48449f69242eb8f present
+multi: 0xa513e6e4b8f2a923d98304ec87f64353c4d5c853 present
+NOTE: no mnemonic yet for profile 'rehearsal': run  node tests/wallet/gen-mnemonic.mjs rehearsal  then source this file again
+
+(exit 0)
+
+##### S1
+$ node tests/wallet/dev-tools.mjs chain
+
+chain id 1337  block 55  block-1 0x560856d7765c389bd1ada972f1e7103e74fd9646ab214a107b24960dc2701c55
+EntryPoint v0.9.0 code: present
+CREATE2 deployer: present
+factory 0x90f30dce29975014AB1D548ebA1f4823B12f1B90: code present (chain state survived)
+reverter: 0xdc64a140aa3e981100a9beca4e685f962f0cf6c9 present
+token: 0x5fc8d32690cc91d4c39d9d3abcbd16989f875707 present
+nft: 0x0165878a594ca255338adfa4d48449f69242eb8f present
+multi: 0xa513e6e4b8f2a923d98304ec87f64353c4d5c853 present
+NOTE: no mnemonic yet for profile 'rehearsal': run  node tests/wallet/gen-mnemonic.mjs rehearsal  then source this file again
+
+(exit 0)
+
+##### S2a
+$ node tests/wallet/gen-mnemonic.mjs         # first time: creates the mnemonic; later runs keep it
+
+new disposable mnemonic written to <repo>/.bunker-dev/sw-rehearsal.mnemonic (mode 0600, not printed)
+NOTE: no mnemonic yet for profile 'rehearsal': run  node tests/wallet/gen-mnemonic.mjs rehearsal  then source this file again
+
+(exit 0)
+
+##### S2b
+$ source tests/wallet/sw-env.sh rehearsal              # run this in every terminal you use for the test
+
+profile=rehearsal  state=<repo>/.bunker-dev/sw-rehearsal  factory=0x90f30dce29975014AB1D548ebA1f4823B12f1B90  mnemonic=present  account=<not deployed>
+
+(exit 0)
+
+##### S3a
+$ bunker init --rpc $RPC --chain-id $CHAIN_ID --schedule prague --factory $FACTORY \
+  --bundler $BUNDLER --priority-fee-gwei 1 --finality-depth 1 --signer software
+
+configuration written to <repo>/.bunker-dev/sw-rehearsal/config.json
+derivation: m/44'/60'/0'/9999'/1337'/0'/role'/key'   (role 0 = emergency, 1 = rotating; 9999' is a proposed, unregistered identifier)
+next: `bunker eoa create`, fund it with a small amount, then `bunker deploy`
+
+(exit 0)
+
+##### S3b
+$ bunker eoa create --unattended-plaintext   # random independent key that only pays outer gas; unencrypted file: dev chain only
+
+submission EOA 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360  (independent random key; NOT derived from any bunker seed)
+It is an ordinary software-key EOA for paying outer transaction gas only. It has NO authority over the account. Fund a small operational balance only; never send assets or large amounts to it.
+WARNING: the key will be stored UNENCRYPTED (mode 0600) so that unattended fallback works without a passphrase. Anyone who can read this file controls the EOA's balance. Keep that balance small.
+
+(exit 0)
+
+##### S3c
+$ devtools fund "$(bunker eoa address)" 1    # fund the submission EOA (it pays the outer transactions of direct submission)
+
+sent 1 ETH to 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 in 0x37e09ea73a2d85b4bcf1f4184e8f2be6329403ea20c2911ea84ef59ec66d36f7
+
+(exit 0)
+
+##### S3d
+$ bunker deploy                              # type yes
+
+rotating key  0xeE175Ec87e406Da5F433E41B38E376b7050E951c  m/44'/60'/0'/9999'/1337'/0'/1'/0'
+emergency key 0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  m/44'/60'/0'/9999'/1337'/0'/0'/0'
+account       0x8E43e4ef90274479C010401435f48bab7A4B6d33  (factory 0x90f30dce29975014AB1D548ebA1f4823B12f1B90)
+Deploy the account with these two keys? (type "yes"): deployed 0x8E43e4ef90274479C010401435f48bab7A4B6d33 in 0xc4bdcd39c4ac38984994c06804ba7942692bb109dc8e8fff461e086d3323566a; both keys read back as active (observed at the chain tip, not finalized)
+Funding: the account has TWO separate funding destinations.
+  - the EntryPoint DEPOSIT pays the gas of operations: `bunker deposit --amount ETH` (from the submission EOA)
+  - the account's own BALANCE is what its calls can spend (send ETH to the account address directly); the EntryPoint can also draw a missing prefund from it
+  `bunker status` shows both.
+  [device summary for this command: 2 address derivation(s), 0 signature request(s)]
+
+(exit 0)
+
+##### S3e
+$ source tests/wallet/sw-env.sh rehearsal              # re-run so $ACCOUNT and $EOA are set now that they exist
+echo "account=$ACCOUNT  submission EOA=$EOA"
+
+profile=rehearsal  state=<repo>/.bunker-dev/sw-rehearsal  factory=0x90f30dce29975014AB1D548ebA1f4823B12f1B90  mnemonic=present  account=0x8E43e4ef90274479C010401435f48bab7A4B6d33
+account=0x8E43e4ef90274479C010401435f48bab7A4B6d33  submission EOA=0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360
+
+(exit 0)
+
+##### S3f
+$ devtools fund $ACCOUNT 0.05                # the ACCOUNT's own spendable ETH (for the value transfers below)
+
+sent 0.05 ETH to 0x8E43e4ef90274479C010401435f48bab7A4B6d33 in 0xf7ab002ff8632f1024f64b0648f7433d1387363649a943373db6ab71bb4f7894
+
+(exit 0)
+
+##### S3g
+$ bunker deposit --amount 0.5                # EOA -> the account's EntryPoint deposit; it pays UserOperation gas and is NOT spendable by calls; type yes
+
+deposit 0.5 from the submission EOA 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 to the account's EntryPoint deposit
+Proceed? (type "yes"): deposited in 0xbc6e508f38f401480e8d846c3ae706f6768f20e939bd7eeb749ca044674f59d6
+
+(exit 0)
+
+##### S3h
+$ devtools balances $ACCOUNT $EOA            # read straight from the chain
+
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+  native balance (spendable by its calls) 0.05
+  EntryPoint deposit (pays UserOperation gas) 0.5
+submission EOA 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360
+  native balance 0.499999980596679284
+
+(exit 0)
+
+##### S4
+$ bunker status
+
+chain 1337  rpc http://127.0.0.1:8545  bundler http://127.0.0.1:3000  schedule ethereum-prague-eip2929-eip2200-eip3529
+derivation family 0, bunker account index 0
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33  deployed
+EntryPoint deposit 0.5, native balance 0.05, nonce(lane 0) 0
+  normal    key m/44'/60'/0'/9999'/1337'/0'/1'/0'  0xeE175Ec87e406Da5F433E41B38E376b7050E951c  ACTIVE
+  EMERGENCY key m/44'/60'/0'/9999'/1337'/0'/0'/0'  0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  ACTIVE
+submission EOA 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 (plaintext) balance 0.499999980596679284
+
+Key exposure (four different situations):
+  none recorded
+
+(exit 0)
+
+##### S4b
+$ bunker keys list                           # read-only: no signer is contacted; states are authoritative keys() reads, path/address associations are local records (labelled)
+
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+mode: READ-ONLY, no hardware contacted. Key states below are authoritative on-chain keys() reads; path↔address associations are LOCAL RECORDS (not re-verified) unless stated
+  EMERGENCY  m/44'/60'/0'/9999'/1337'/0'/0'/0'  0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  ACTIVE   [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/0'  0xeE175Ec87e406Da5F433E41B38E376b7050E951c  ACTIVE   [association: locally recorded, NOT re-verified now]
+1 active normal key(s) and 1 active emergency key(s) with a known derivation path. This is NOT an exhaustive discovery: only paths known locally were examined.
+
+(exit 0)
+
+##### S4c
+$ devtools keystate $ACCOUNT "$(keyaddr normal 0)"
+
+keys(0xeE175Ec87e406Da5F433E41B38E376b7050E951c) = 1 (ACTIVE)   implementation 0xf4750F7648b0F66F157a83A8132404d923AAfd3d
+
+(exit 0)
+
+##### S5a
+$ bunker send --to $SINK --value 0.0001      # read the review, type yes
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 0   (raw 0)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0xf00296567d8ba9ee7b004fdd7c985e8fdc03098fb33194f03f36e3dffdbdd103   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x217ea21edefef5771790a7f51163d17fc594cf321588bd4ecf5bb5e713acfd64   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0xeE175Ec87e406Da5F433E41B38E376b7050E951c  m/44'/60'/0'/9999'/1337'/0'/1'/0'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  m/44'/60'/0'/9999'/1337'/0'/1'/1'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56540
+fees              maxFeePerGas 1.000002942 gwei (base fee now 0.000001471), priority 1 gwei
+estimated fee     about 0.000219044322213724 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.00025179574078089 native = the most this operation can authorise (prefund requirement); the account can pay 0.55 (sufficient)
+funding           EntryPoint deposit 0.5 pays the gas; the account's own balance 0.05 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373083, worst-case cost 0.000373084097610186, submission EOA balance 0.499999980596679284)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/0'): look at the device now
+signed: 0xf00296567d8ba9ee7b004fdd7c985e8fdc03098fb33194f03f36e3dffdbdd103 (persisted before submission)
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0xf00296567d8ba9ee7b004fdd7c985e8fdc03098fb33194f03f36e3dffdbdd103
+INCLUDED in block 102, enclosing transaction 0x02694ae4b98069a75ffa5a0b124fe950a4f37bc95f98192b51a34dbffb897fde
+  application execution: SUCCEEDED
+  actual cost: 150700 gas, 0.0001507001941016 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S5b
+$ devtools keystate $ACCOUNT "$(keyaddr normal 0)"          # the old key: 2 = retired, permanently
+
+keys(0xeE175Ec87e406Da5F433E41B38E376b7050E951c) = 2 (RETIRED (permanent))   implementation 0xf4750F7648b0F66F157a83A8132404d923AAfd3d
+
+(exit 0)
+
+##### S5c
+$ devtools keystate $ACCOUNT "$(keyaddr normal 1)"          # the new key: 1 = active
+
+keys(0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F) = 1 (ACTIVE)   implementation 0xf4750F7648b0F66F157a83A8132404d923AAfd3d
+
+(exit 0)
+
+##### S5d
+$ docker stop bunker-rundler                 # the bundler is now down
+
+bunker-rundler
+
+(exit 0)
+
+##### S5e
+$ devtools balances $ACCOUNT $EOA            # note the numbers: before
+bunker send --to $SINK --value 0.0001 --via direct      # type yes
+devtools balances $ACCOUNT $EOA            # after
+
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+  native balance (spendable by its calls) 0.0499
+  EntryPoint deposit (pays UserOperation gas) 0.4998492998058984
+submission EOA 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360
+  native balance 0.499999980596679284
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 1   (raw 1)
+submission        directly: handleOps sent by the submission EOA; no bundler is contacted (not even for estimation)
+userOpHash        0x20c09d7c3b4919694acd57fadc18a592087f4c8d8a3f99de5a9de094629c41a4   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x50dd96619e62d1e5070db8e091e45f02404ffd95d28b0254986ff031f2894b0f   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  m/44'/60'/0'/9999'/1337'/0'/1'/1'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x7d0711831A2714Fc35aB8d5469AAcdB344279712  m/44'/60'/0'/9999'/1337'/0'/1'/2'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.00000021 gwei (base fee now 0.000000105), priority 1 gwei
+estimated fee     about 0.00021905602300088 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.00025180705287947 native = the most this operation can authorise (prefund requirement); the account can pay 0.5497492998058984 (sufficient)
+funding           EntryPoint deposit 0.4998492998058984 pays the gas; the account's own balance 0.0499 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.00037309607835016, submission EOA balance 0.499999980596679284)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/1'): look at the device now
+signed: 0x20c09d7c3b4919694acd57fadc18a592087f4c8d8a3f99de5a9de094629c41a4 (persisted before submission)
+handleOps sent by the submission EOA: 0xfe72ac818b5dec13a8b2593e04a6d7f53e23d8911cfc78625ba3fae53c204598 (gas limit 373096)
+UserOperation  0x20c09d7c3b4919694acd57fadc18a592087f4c8d8a3f99de5a9de094629c41a4
+INCLUDED in block 122, enclosing transaction 0xfe72ac818b5dec13a8b2593e04a6d7f53e23d8911cfc78625ba3fae53c204598
+  application execution: SUCCEEDED
+  actual cost: 133635 gas, 0.00013363501229442 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+  native balance (spendable by its calls) 0.0498
+  EntryPoint deposit (pays UserOperation gas) 0.49971566479360398
+submission EOA 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360
+  native balance 0.5000191035984386
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S5f
+$ docker start bunker-rundler                # bring the bundler back
+until curl -s localhost:3000/health | grep -q ok; do sleep 1; done; echo bundler ready
+
+bunker-rundler
+bundler ready
+
+(exit 0)
+
+##### S5g
+$ bunker ops
+
+0xf00296567d8ba9ee7b004fdd7c985e8fdc03098fb33194f03f36e3dffdbdd103  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 0
+    signer 0xeE175Ec87e406Da5F433E41B38E376b7050E951c → next 0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F   [accepted by a bundler: the signature has been disclosed]
+    included block 102 tx 0x02694ae4b98069a75ffa5a0b124fe950a4f37bc95f98192b51a34dbffb897fde, cost 0.0001507001941016
+0x20c09d7c3b4919694acd57fadc18a592087f4c8d8a3f99de5a9de094629c41a4  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 1
+    signer 0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F → next 0x7d0711831A2714Fc35aB8d5469AAcdB344279712   [sent on-chain by the submission EOA: the signature is public]
+    included block 122 tx 0xfe72ac818b5dec13a8b2593e04a6d7f53e23d8911cfc78625ba3fae53c204598, cost 0.00013363501229442
+
+Key exposure (four different situations):
+  RETIREMENT CONFIRMED (confirmation-depth HEURISTIC, not protocol finality) [2]
+    0xeE175Ec87e406Da5F433E41B38E376b7050E951c  (depth heuristic)
+    0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  (depth heuristic)
+
+(exit 0)
+
+##### S6a
+$ bunker keys add --key next                 # type yes
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 2   (raw 2)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x624ac2beb1ab092581b997182bf770241716de1769dbe41fd1e92cac7d150aec   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0xdde3f32e45e40982cb6bd832c1a1f55774d6c31e378da27f08a7ad355c56b2c7   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x7d0711831A2714Fc35aB8d5469AAcdB344279712  m/44'/60'/0'/9999'/1337'/0'/1'/2'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  m/44'/60'/0'/9999'/1337'/0'/1'/3'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            SECURITY: addKeys → authorises 1 new signing key(s):
+                    0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  m/44'/60'/0'/9999'/1337'/0'/1'/4'  [derived live on the device in this command: role 1, normal]
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 96009 (state-override-simulation), preVerification 57532
+fees              maxFeePerGas 1.000000076 gwei (base fee now 0.000000038), priority 1 gwei
+estimated fee     about 0.000236001008968038 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000273541020789116 native = the most this operation can authorise (prefund requirement); the account can pay 0.54951566479360398 (sufficient)
+funding           EntryPoint deposit 0.49971566479360398 pays the gas; the account's own balance 0.0498 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 396262, worst-case cost 0.000396262030115912, submission EOA balance 0.5000191035984386)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/2'): look at the device now
+signed: 0x624ac2beb1ab092581b997182bf770241716de1769dbe41fd1e92cac7d150aec (persisted before submission)
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0x624ac2beb1ab092581b997182bf770241716de1769dbe41fd1e92cac7d150aec
+INCLUDED in block 130, enclosing transaction 0x5490f45f8e10cc4324b533d639c244ed30ef8627bcc4ad746e69544005380291
+  application execution: SUCCEEDED
+  actual cost: 150742 gas, 0.000150742005125228 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+  [device summary for this command: 2 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S6b
+$ bunker keys list
+
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+mode: READ-ONLY, no hardware contacted. Key states below are authoritative on-chain keys() reads; path↔address associations are LOCAL RECORDS (not re-verified) unless stated
+  EMERGENCY  m/44'/60'/0'/9999'/1337'/0'/0'/0'  0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  ACTIVE   [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/0'  0xeE175Ec87e406Da5F433E41B38E376b7050E951c  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/1'  0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/2'  0x7d0711831A2714Fc35aB8d5469AAcdB344279712  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/3'  0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  ACTIVE   [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/4'  0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  ACTIVE   [association: locally recorded, NOT re-verified now]
+(3 historical reservation(s) hidden: keys already active or retired, or whose operation was rejected/abandoned; --verbose lists them)
+2 active normal key(s) and 1 active emergency key(s) with a known derivation path. This is NOT an exhaustive discovery: only paths known locally were examined.
+
+(exit 0)
+
+##### S6c
+$ set -- $(activeidx normal); echo "active normal key indices: $1 $2"
+bunker send --to $SINK --value 0.0001 --lane 0 --signer-key $1 --no-submit      # type yes
+
+active normal key indices: 3 4
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 3   (raw 3)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x98c311f8c0f63771409492e56ddb3081d7472ffa5f4a69589af0363f3124a1a7   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0xec17d552adedb41211b904a48a8c0c98f62a88fcb08717acda7387dc1b999516   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  m/44'/60'/0'/9999'/1337'/0'/1'/3'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x5e923C7A519aFaeb86078B814d6e1e5852849E2e  m/44'/60'/0'/9999'/1337'/0'/1'/5'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.000000034 gwei (base fee now 0.000000017), priority 1 gwei
+estimated fee     about 0.000219056003723952 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000251807008561438 native = the most this operation can authorise (prefund requirement); the account can pay 0.549364922788478752 (sufficient)
+funding           EntryPoint deposit 0.499564922788478752 pays the gas; the account's own balance 0.0498 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.000373096012685264, submission EOA balance 0.5000191035984386)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/3'): look at the device now
+signed: 0x98c311f8c0f63771409492e56ddb3081d7472ffa5f4a69589af0363f3124a1a7 (persisted before submission)
+NOT submitted (--no-submit). The signed operation is in the journal; submit it later with `bunker submit 0x98c311f8c0f63771409492e56ddb3081d7472ffa5f4a69589af0363f3124a1a7` (no new signature). Until it is retired, key 0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035 is EXPOSED.
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S6d
+$ set -- $(activeidx normal)
+bunker send --to $SINK --value 0.0002 --lane 1 --signer-key $2 --no-submit      # type yes
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 1, sequence 0   (raw 18446744073709551616)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0xd4c5f07fb85771b0068a092b0eac389502de13b3740af4e2f20b99321bd0e721   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x7fef92ca2efabc286453461f9ea22c65b21f8ef72962ae43156c7fd6857878f8   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  m/44'/60'/0'/9999'/1337'/0'/1'/4'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1  m/44'/60'/0'/9999'/1337'/0'/1'/6'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0002 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.00000003 gwei (base fee now 0.000000015), priority 1 gwei
+estimated fee     about 0.00021905600328584 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.00025180700755421 native = the most this operation can authorise (prefund requirement); the account can pay 0.549364922788478752 (sufficient)
+funding           EntryPoint deposit 0.499564922788478752 pays the gas; the account's own balance 0.0498 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.00037309601119288, submission EOA balance 0.5000191035984386)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/4'): look at the device now
+signed: 0xd4c5f07fb85771b0068a092b0eac389502de13b3740af4e2f20b99321bd0e721 (persisted before submission)
+NOT submitted (--no-submit). The signed operation is in the journal; submit it later with `bunker submit 0xd4c5f07fb85771b0068a092b0eac389502de13b3740af4e2f20b99321bd0e721` (no new signature). Until it is retired, key 0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0 is EXPOSED.
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S6e
+$ bunker ops
+
+0xf00296567d8ba9ee7b004fdd7c985e8fdc03098fb33194f03f36e3dffdbdd103  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 0
+    signer 0xeE175Ec87e406Da5F433E41B38E376b7050E951c → next 0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F   [accepted by a bundler: the signature has been disclosed]
+    included block 102 tx 0x02694ae4b98069a75ffa5a0b124fe950a4f37bc95f98192b51a34dbffb897fde, cost 0.0001507001941016
+0x20c09d7c3b4919694acd57fadc18a592087f4c8d8a3f99de5a9de094629c41a4  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 1
+    signer 0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F → next 0x7d0711831A2714Fc35aB8d5469AAcdB344279712   [sent on-chain by the submission EOA: the signature is public]
+    included block 122 tx 0xfe72ac818b5dec13a8b2593e04a6d7f53e23d8911cfc78625ba3fae53c204598, cost 0.00013363501229442
+0x624ac2beb1ab092581b997182bf770241716de1769dbe41fd1e92cac7d150aec  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 2
+    signer 0x7d0711831A2714Fc35aB8d5469AAcdB344279712 → next 0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035   [accepted by a bundler: the signature has been disclosed]
+    included block 130 tx 0x5490f45f8e10cc4324b533d639c244ed30ef8627bcc4ad746e69544005380291, cost 0.000150742005125228
+0x98c311f8c0f63771409492e56ddb3081d7472ffa5f4a69589af0363f3124a1a7  signed  lane 0 seq 3
+    signer 0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035 → next 0x5e923C7A519aFaeb86078B814d6e1e5852849E2e   [signature stored locally only, never submitted anywhere (it is still treated as exposed for signing purposes)]
+0xd4c5f07fb85771b0068a092b0eac389502de13b3740af4e2f20b99321bd0e721  signed  lane 1 seq 0
+    signer 0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0 → next 0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1   [signature stored locally only, never submitted anywhere (it is still treated as exposed for signing purposes)]
+
+UNRESOLVED operations (2): 0x98c311f8…24a1a7 signed; 0xd4c5f07f…d0e721 signed
+
+Key exposure (four different situations):
+  EXPOSED, still active (a signature exists in the journal; assume it can be used) [2]
+    0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  operations 0x98c311f8…24a1a7
+    0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  operations 0xd4c5f07f…d0e721
+  RETIREMENT CONFIRMED (confirmation-depth HEURISTIC, not protocol finality) [3]
+    0xeE175Ec87e406Da5F433E41B38E376b7050E951c  (depth heuristic)
+    0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  (depth heuristic)
+    0x7d0711831A2714Fc35aB8d5469AAcdB344279712  (depth heuristic)
+
+(exit 0)
+
+##### S6f
+$ bunker submit "$(signedhashes | head -1)"      # no device is involved: the signature already exists
+
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0x98c311f8c0f63771409492e56ddb3081d7472ffa5f4a69589af0363f3124a1a7
+INCLUDED in block 141, enclosing transaction 0xfbd1ef528e802e8c95e06e75fdcc903a9cb4ac48a228942451662752bfd6aa12
+  application execution: SUCCEEDED
+  actual cost: 133635 gas, 0.000133635001469985 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+
+(exit 0)
+
+##### S6g
+$ bunker submit "$(signedhashes | head -1)"
+
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0xd4c5f07fb85771b0068a092b0eac389502de13b3740af4e2f20b99321bd0e721
+INCLUDED in block 147, enclosing transaction 0x03c3848e5be969a67a5652412bf56fe18a427468369510a199f1bcb80e91955d
+  application execution: SUCCEEDED
+  actual cost: 150735 gas, 0.000150735001055145 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+
+(exit 0)
+
+##### S6h
+$ bunker keys list; bunker ops | tail -8
+
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+mode: READ-ONLY, no hardware contacted. Key states below are authoritative on-chain keys() reads; path↔address associations are LOCAL RECORDS (not re-verified) unless stated
+  EMERGENCY  m/44'/60'/0'/9999'/1337'/0'/0'/0'  0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  ACTIVE   [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/0'  0xeE175Ec87e406Da5F433E41B38E376b7050E951c  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/1'  0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/2'  0x7d0711831A2714Fc35aB8d5469AAcdB344279712  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/3'  0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/4'  0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/5'  0x5e923C7A519aFaeb86078B814d6e1e5852849E2e  ACTIVE   [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/6'  0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1  ACTIVE   [association: locally recorded, NOT re-verified now]
+(5 historical reservation(s) hidden: keys already active or retired, or whose operation was rejected/abandoned; --verbose lists them)
+2 active normal key(s) and 1 active emergency key(s) with a known derivation path. This is NOT an exhaustive discovery: only paths known locally were examined.
+
+Key exposure (four different situations):
+  RETIREMENT CONFIRMED (confirmation-depth HEURISTIC, not protocol finality) [5]
+    0xeE175Ec87e406Da5F433E41B38E376b7050E951c  (depth heuristic)
+    0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  (depth heuristic)
+    0x7d0711831A2714Fc35aB8d5469AAcdB344279712  (depth heuristic)
+    0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  (depth heuristic)
+    0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  (depth heuristic)
+
+(exit 0)
+
+##### S6i
+$ KIDXB=$(activeidx normal | tail -1); KEYB=$(keyaddr normal $KIDXB); echo "retiring normal key $KIDXB = $KEYB"
+bunker keys retire --address $KEYB         # type yes
+
+retiring normal key 6 = 0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 4   (raw 4)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x5a71d86b57698de7c06c8f944bcd885aa4d426dac001e490b859f294b2c163a5   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x6fc15d7e888219076d32b54fec2189cdbcd419b494f329227534e085eb0b22f1   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x5e923C7A519aFaeb86078B814d6e1e5852849E2e  m/44'/60'/0'/9999'/1337'/0'/1'/5'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291  m/44'/60'/0'/9999'/1337'/0'/1'/7'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            SECURITY: retireKeys → permanently retires 1 key(s):
+                    0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1  m/44'/60'/0'/9999'/1337'/0'/1'/6'  [locally recorded association; NOT re-derived in this command: role 1, normal]
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 71957 (state-override-simulation), preVerification 57532
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000217499001522493 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000249489003492846 native = the most this operation can authorise (prefund requirement); the account can pay 0.548780552785953622 (sufficient)
+funding           EntryPoint deposit 0.499280552785953622 pays the gas; the account's own balance 0.0495 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 370606, worst-case cost 0.000370606005188484, submission EOA balance 0.5000191035984386)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/5'): look at the device now
+signed: 0x5a71d86b57698de7c06c8f944bcd885aa4d426dac001e490b859f294b2c163a5 (persisted before submission)
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0x5a71d86b57698de7c06c8f944bcd885aa4d426dac001e490b859f294b2c163a5
+INCLUDED in block 155, enclosing transaction 0x5747b31ecd9adfa091dac42acc7c873c3d10df0c65f19648d96ddd26933a8c10
+  application execution: SUCCEEDED
+  actual cost: 133174 gas, 0.000133174000932218 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S6j
+$ devtools keystate $ACCOUNT $KEYB           # on-chain: state 2
+
+keys(0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1) = 2 (RETIRED (permanent))   implementation 0xf4750F7648b0F66F157a83A8132404d923AAfd3d
+
+(exit 0)
+
+##### S6k
+$ echo "re-authorising key index $KIDXB"
+bunker keys add --key $KIDXB                # type yes
+
+re-authorising key index 6
+  [device summary for this command: 2 address derivation(s), 0 signature request(s)]
+error: operation not prepared:
+ - call 0: addKeys(0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1) would revert: key is in state 2
+
+(exit 1)
+
+##### S7a
+$ bunker send --to $REVERTER --data "$(devtools sig 'boom()')" --call-gas 200000      # type yes
+
+
+!!! THE APPLICATION CALL REVERTS IN SIMULATION !!!
+!!! reason: Execution reverted for an unknown reason. (simulated without the post-rotation key states)
+!!! If this operation is included, validation still succeeds: the signing key is RETIRED and the replacement ACTIVATED, fees are charged,
+!!! and the intended application action does NOT happen. Sign only if that is acceptable.
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 5   (raw 5)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x5c9bdbcfc7e329019d42520063fb62c3f30a579ab7e69f746f7e306c050d8437   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x2a2378c3e707f6b24beae9d0badb374a50c94278015b3113f7a39b2dbe9151f1   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291  m/44'/60'/0'/9999'/1337'/0'/1'/7'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x4C7a8db652970D880fe62bEcA51e7Cf85e216158  m/44'/60'/0'/9999'/1337'/0'/1'/8'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            call to 0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9, 4 bytes of data, selector 0xa169ce09
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: REVERTS (see the warning above)
+gas limits        verification 120000, call 200000 (inner-calls), preVerification 56884
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+MAXIMUM fee       0.000376884005276376 native = the most this operation can authorise (prefund requirement); the account can pay 0.548647378785021404 (sufficient)
+funding           EntryPoint deposit 0.499147378785021404 pays the gas; the account's own balance 0.0495 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+warning           THE APPLICATION CALL REVERTS IN SIMULATION (Execution reverted for an unknown reason. (simulated without the post-rotation key states)).
+warning           bundler estimate unavailable (bundler estimate failed: execution reverted); using the local conservative values
+
+direct submission: READY (outer gas limit 506506, worst-case cost 0.000506506007091084, submission EOA balance 0.5000191035984386)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/7'): look at the device now
+signed: 0x5c9bdbcfc7e329019d42520063fb62c3f30a579ab7e69f746f7e306c050d8437 (persisted before submission)
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0x5c9bdbcfc7e329019d42520063fb62c3f30a579ab7e69f746f7e306c050d8437
+INCLUDED in block 163, enclosing transaction 0x046395e4938428a456c1ec69c2f731e0ca125da0e87301ee93887b11884c8a32
+  application execution: REVERTED: the intended action did NOT happen (validation and the rotation still persisted)
+  actual cost: 143229 gas, 0.000143229001002603 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S7b
+$ devtools keystate $ACCOUNT "$(lastsigner)"
+
+keys(0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291) = 2 (RETIRED (permanent))   implementation 0xf4750F7648b0F66F157a83A8132404d923AAfd3d
+
+(exit 0)
+
+##### S7c
+$ bunker send --to $SINK --value 0.0001      # type yes: a normal operation with the new key
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 6   (raw 6)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0xddd42688d46a89423be2bb689666a8d11e3327918fc60ba91783dfd60f24223b   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x5f1bfa18a3391fce7f8fe856e4208dc099efd6b4be940b4810e020ee04e2927d   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x4C7a8db652970D880fe62bEcA51e7Cf85e216158  m/44'/60'/0'/9999'/1337'/0'/1'/8'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e  m/44'/60'/0'/9999'/1337'/0'/1'/9'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000219056001533392 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000251807003525298 native = the most this operation can authorise (prefund requirement); the account can pay 0.548504149784018801 (sufficient)
+funding           EntryPoint deposit 0.499004149784018801 pays the gas; the account's own balance 0.0495 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.000373096005223344, submission EOA balance 0.5000191035984386)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/8'): look at the device now
+signed: 0xddd42688d46a89423be2bb689666a8d11e3327918fc60ba91783dfd60f24223b (persisted before submission)
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0xddd42688d46a89423be2bb689666a8d11e3327918fc60ba91783dfd60f24223b
+INCLUDED in block 170, enclosing transaction 0xb6f39c522c4fc2e3522969ce731a6df7f331c0f21404d73570ae3d3c5aa57f52
+  application execution: SUCCEEDED
+  actual cost: 133612 gas, 0.000133612000935284 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S8a
+$ bunker send --to $SINK --value 0.0001 --no-submit      # type yes: signed, not delivered
+HASH=$(lasthash); echo $HASH
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 7   (raw 7)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x6d4cc2f925195cb207bdee3895178647e4f25c62d4588d090958c6a883c08547   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0xae0195ef3ff7f1abca9f2411caf59d38b9a0d3af636cdfe6b22412ad6d940ecc   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e  m/44'/60'/0'/9999'/1337'/0'/1'/9'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9  m/44'/60'/0'/9999'/1337'/0'/1'/10'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000219056001533392 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000251807003525298 native = the most this operation can authorise (prefund requirement); the account can pay 0.548270537783083517 (sufficient)
+funding           EntryPoint deposit 0.498870537783083517 pays the gas; the account's own balance 0.0494 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.000373096005223344, submission EOA balance 0.5000191035984386)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/9'): look at the device now
+signed: 0x6d4cc2f925195cb207bdee3895178647e4f25c62d4588d090958c6a883c08547 (persisted before submission)
+NOT submitted (--no-submit). The signed operation is in the journal; submit it later with `bunker submit 0x6d4cc2f925195cb207bdee3895178647e4f25c62d4588d090958c6a883c08547` (no new signature). Until it is retired, key 0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e is EXPOSED.
+0x6d4cc2f925195cb207bdee3895178647e4f25c62d4588d090958c6a883c08547
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S8b
+$ bunker submit $HASH --bundler http://127.0.0.1:9 --wait 1     # a bundler that is not there: delivery fails, the operation stays signed
+
+UserOperation  0x6d4cc2f925195cb207bdee3895178647e4f25c62d4588d090958c6a883c08547
+not included (yet): still pending, or lost. The signature remains usable by anyone who has it: the key stays listed as exposed
+signing key: ACTIVE (authoritative keys() read)
+replacement key: not yet active
+SUBMISSION FAILED, outcome unknown: fetch failed
+There was no answer from the bundler: it is NOT known that it rejected the operation, and the request may or may not have arrived, so the signature MAY have been disclosed. Treat the signing key as exposed. Resend with `bunker submit 0x6d4cc2f925195cb207bdee3895178647e4f25c62d4588d090958c6a883c08547` (no new signature needed).
+
+(exit 2)
+
+##### S8c
+$ bunker submit $HASH                        # the SAME signed operation through the configured bundler: no device, no new signature
+
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0x6d4cc2f925195cb207bdee3895178647e4f25c62d4588d090958c6a883c08547
+INCLUDED in block 180, enclosing transaction 0xce0bc1fd89bc64abdfb724e156763da14ea149680055391182032496455335ae
+  application execution: SUCCEEDED
+  actual cost: 133635 gas, 0.000133635000935445 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+
+(exit 0)
+
+##### S8d
+$ bunker send --to $SINK --value 0.0001 --no-submit      # type yes
+HASH2=$(lasthash)
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 8   (raw 8)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x51a17e2b2d0ddadb565da82c38d044dc9e672714ea0b83522e3971f58dc1904b   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x03c12d60dc533b7a71bcc4f4706c930900338846c2be8473723e20f2fa38d3ad   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9  m/44'/60'/0'/9999'/1337'/0'/1'/10'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x968077294F2C0F5F5caF322123BfDBC1C511c236  m/44'/60'/0'/9999'/1337'/0'/1'/11'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000219056001533392 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000251807003525298 native = the most this operation can authorise (prefund requirement); the account can pay 0.548036902782148072 (sufficient)
+funding           EntryPoint deposit 0.498736902782148072 pays the gas; the account's own balance 0.0493 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.000373096005223344, submission EOA balance 0.5000191035984386)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/10'): look at the device now
+signed: 0x51a17e2b2d0ddadb565da82c38d044dc9e672714ea0b83522e3971f58dc1904b (persisted before submission)
+NOT submitted (--no-submit). The signed operation is in the journal; submit it later with `bunker submit 0x51a17e2b2d0ddadb565da82c38d044dc9e672714ea0b83522e3971f58dc1904b` (no new signature). Until it is retired, key 0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9 is EXPOSED.
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S8e
+$ bunker submit $HASH2 --via direct          # the same signed operation, another path: directly through the EntryPoint
+
+handleOps sent by the submission EOA: 0xc946056ec1f6474376c092e7a4ddd445ba48635c8d7a227cf91c2471cb79b5a6 (gas limit 373096)
+UserOperation  0x51a17e2b2d0ddadb565da82c38d044dc9e672714ea0b83522e3971f58dc1904b
+INCLUDED in block 186, enclosing transaction 0xc946056ec1f6474376c092e7a4ddd445ba48635c8d7a227cf91c2471cb79b5a6
+  application execution: SUCCEEDED
+  actual cost: 133635 gas, 0.000133635000935445 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+
+(exit 0)
+
+##### S8f
+$ bunker send --to $SINK --value 0.0001 --no-submit      # type yes
+HASH3=$(lasthash)
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 9   (raw 9)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0xec67acfc478f8c1b8303c0b7b18cd63cd08c4c726d8967c3326488b474a8a2f8   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x186f7e87836a446747b2abe278e92eb0eeb9875aba3f2a28edb4b90ba32cc0a9   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x968077294F2C0F5F5caF322123BfDBC1C511c236  m/44'/60'/0'/9999'/1337'/0'/1'/11'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0xe850ce132d1cb0578c877dF9087430c3d4A6e507  m/44'/60'/0'/9999'/1337'/0'/1'/12'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000219056001533392 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000251807003525298 native = the most this operation can authorise (prefund requirement); the account can pay 0.547803267781212627 (sufficient)
+funding           EntryPoint deposit 0.498603267781212627 pays the gas; the account's own balance 0.0492 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.000373096005223344, submission EOA balance 0.500038214598572377)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/11'): look at the device now
+signed: 0xec67acfc478f8c1b8303c0b7b18cd63cd08c4c726d8967c3326488b474a8a2f8 (persisted before submission)
+NOT submitted (--no-submit). The signed operation is in the journal; submit it later with `bunker submit 0xec67acfc478f8c1b8303c0b7b18cd63cd08c4c726d8967c3326488b474a8a2f8` (no new signature). Until it is retired, key 0x968077294F2C0F5F5caF322123BfDBC1C511c236 is EXPOSED.
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S8g
+$ bunker submit $HASH3 --via direct --outer-max-fee-wei 1 --outer-priority-wei 1 --wait 1    # a deliberately under-priced outer tx: it sits in the pool
+devtools txpool
+
+handleOps sent by the submission EOA: 0x023e2b5f751041bfcd239c205dafd91b08b9c0cb05eeeffc93eff198ea8e0429 (gas limit 373096)
+UserOperation  0xec67acfc478f8c1b8303c0b7b18cd63cd08c4c726d8967c3326488b474a8a2f8
+not included (yet): still pending, or lost. The signature remains usable by anyone who has it: the key stays listed as exposed
+signing key: ACTIVE (authoritative keys() read)
+replacement key: not yet active
+transaction pool: pending 1, queued 0
+
+(exit 0)
+
+##### S8h
+$ TX1=$(lasttx)
+echo "first outer tx: $TX1"
+bunker submit $HASH3 --via direct --replace-outer         # same EOA nonce, fee bumped by >= 12.5 %: NO device, NO new signature
+
+first outer tx: 0x023e2b5f751041bfcd239c205dafd91b08b9c0cb05eeeffc93eff198ea8e0429
+handleOps sent by the submission EOA: 0xfad97c299507d89a475b658a545ff93df3ad9fe9ddc3f5fb8d2ac623e7d96570 (gas limit 373096)
+UserOperation  0xec67acfc478f8c1b8303c0b7b18cd63cd08c4c726d8967c3326488b474a8a2f8
+INCLUDED in block 197, enclosing transaction 0xfad97c299507d89a475b658a545ff93df3ad9fe9ddc3f5fb8d2ac623e7d96570
+  application execution: SUCCEEDED
+  actual cost: 133635 gas, 0.000133635000935445 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+
+(exit 0)
+
+##### S8i
+$ devtools tx $TX1                           # the first outer transaction was replaced and dropped
+
+0x023e2b5f751041bfcd239c205dafd91b08b9c0cb05eeeffc93eff198ea8e0429: unknown to the node (never seen, or replaced and dropped)
+
+(exit 0)
+
+##### S8j
+$ bunker send --to $SINK --value 0.0001 --no-submit      # type yes
+HASH4=$(lasthash)
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 10   (raw 10)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x70c15a17e4a7f1e3aab6768c1dfc80d30ef43da8f3bb0fd37483f7d185b63823   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x8e58ad77b6ae3b0e0321e2b7b24a74f9d28cdedaa9da5920260e22078ecc0a90   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0xe850ce132d1cb0578c877dF9087430c3d4A6e507  m/44'/60'/0'/9999'/1337'/0'/1'/12'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  m/44'/60'/0'/9999'/1337'/0'/1'/13'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000219056001533392 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000251807003525298 native = the most this operation can authorise (prefund requirement); the account can pay 0.547569632780277182 (sufficient)
+funding           EntryPoint deposit 0.498469632780277182 pays the gas; the account's own balance 0.0491 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.000373096005223344, submission EOA balance 0.500057325598706154)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/12'): look at the device now
+signed: 0x70c15a17e4a7f1e3aab6768c1dfc80d30ef43da8f3bb0fd37483f7d185b63823 (persisted before submission)
+NOT submitted (--no-submit). The signed operation is in the journal; submit it later with `bunker submit 0x70c15a17e4a7f1e3aab6768c1dfc80d30ef43da8f3bb0fd37483f7d185b63823` (no new signature). Until it is retired, key 0xe850ce132d1cb0578c877dF9087430c3d4A6e507 is EXPOSED.
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S8k
+$ bunker replace $HASH4                      # shows the fee change, asks for a NEW signature (type yes); same nonce, same replacement key, same calls
+
+FEE-ONLY REPLACEMENT of 0x70c15a17…b63823: same nonce 10, same replacement key, same calls.
+fees: maxFeePerGas 1.000000014 → 1.125000016 gwei, priority 1 → 1.125 gwei
+preVerificationGas: 56552 → 56564 (CHANGED) (it is derived from the encoded operation, whose fee fields changed)
+callGasLimit: 75255 (unchanged)   verificationGasLimit: 120000 (unchanged)
+replaces operation 0x70c15a17e4a7f1e3aab6768c1dfc80d30ef43da8f3bb0fd37483f7d185b63823 (the relationship is recorded in the journal)
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 10   (raw 10)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x0e7e2002d5f33264a3d9e5d4ad367f239542e3e243db9ec16c0fe6fd59cff233   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x33945db9cec4b61d940004406d71d71ed76e0d54b607f6ae3b34f31f0c3d462a   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0xe850ce132d1cb0578c877dF9087430c3d4A6e507  m/44'/60'/0'/9999'/1337'/0'/1'/12'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  m/44'/60'/0'/9999'/1337'/0'/1'/13'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56564
+fees              maxFeePerGas 1.125000016 gwei (base fee now 0.000000007), priority 1.125 gwei
+estimated fee     about 0.000246451501533476 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000283296379029104 native = the most this operation can authorise (prefund requirement); the account can pay 0.547569632780277182 (sufficient)
+funding           EntryPoint deposit 0.498469632780277182 pays the gas; the account's own balance 0.0491 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373109, worst-case cost 0.000373109005223526, submission EOA balance 0.500057325598706154)
+Sign the replacement with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/12'): look at the device now
+signed: 0x0e7e2002d5f33264a3d9e5d4ad367f239542e3e243db9ec16c0fe6fd59cff233 (persisted before submission; replaces 0x70c15a17…b63823)
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0x0e7e2002d5f33264a3d9e5d4ad367f239542e3e243db9ec16c0fe6fd59cff233
+INCLUDED in block 205, enclosing transaction 0xb2e2071d85b00ae168756a5570fa7848395fa946473e4a1d454c35d18fe0a266
+  application execution: SUCCEEDED
+  actual cost: 133624 gas, 0.000150327000935368 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+The original signed operation stays valid and may still be included; it is kept in the exposure records until key 0xe850ce132d1cb0578c877dF9087430c3d4A6e507 is retired and the retirement is final.
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S8l
+$ bunker ops | grep -E "^$HASH4"             # the superseded variant: its signer is retired, it can no longer take effect
+
+0x70c15a17e4a7f1e3aab6768c1dfc80d30ef43da8f3bb0fd37483f7d185b63823  void_signer_retired  lane 0 seq 10  replaced-by 0x0e7e2002…cff233
+
+(exit 0)
+
+##### S8m
+$ BUNKER_TEST_FAULT=reject bunker send --to $SINK --value 0.0001      # type yes
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 11   (raw 11)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x3051d0a88ddeb13bcb9fe83bfbbdc605fca61a32945f274c91d5a6811b13079c   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x0738f32411999b1a6c7611063c5aa7cbe09456c5438a897783d6a10a2067b607   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  m/44'/60'/0'/9999'/1337'/0'/1'/13'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x2863Aeb89ecb4C57A05FFF2a2E8999A1daBad67A  m/44'/60'/0'/9999'/1337'/0'/1'/14'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000219056001533392 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000251807003525298 native = the most this operation can authorise (prefund requirement); the account can pay 0.547319305779341814 (sufficient)
+funding           EntryPoint deposit 0.498319305779341814 pays the gas; the account's own balance 0.049 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.000373096005223344, submission EOA balance 0.500057325598706154)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/13'): look at the device now
+signing was refused by the software signer: no signature was produced. The operation is recorded as signing_rejected; the replacement-key reservation was released unless another operation still names it. Key 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD is NOT recorded as exposed by this operation.
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S8n
+$ bunker ops | grep -vE "^    0x[0-9a-fA-F]{40}  \(depth"
+
+(showing the last 13 of 14 operations; rejected/abandoned ones hidden; --verbose shows everything)
+0xf00296567d8ba9ee7b004fdd7c985e8fdc03098fb33194f03f36e3dffdbdd103  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 0
+    signer 0xeE175Ec87e406Da5F433E41B38E376b7050E951c → next 0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F   [accepted by a bundler: the signature has been disclosed]
+    included block 102 tx 0x02694ae4b98069a75ffa5a0b124fe950a4f37bc95f98192b51a34dbffb897fde, cost 0.0001507001941016
+0x20c09d7c3b4919694acd57fadc18a592087f4c8d8a3f99de5a9de094629c41a4  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 1
+    signer 0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F → next 0x7d0711831A2714Fc35aB8d5469AAcdB344279712   [sent on-chain by the submission EOA: the signature is public]
+    included block 122 tx 0xfe72ac818b5dec13a8b2593e04a6d7f53e23d8911cfc78625ba3fae53c204598, cost 0.00013363501229442
+0x624ac2beb1ab092581b997182bf770241716de1769dbe41fd1e92cac7d150aec  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 2
+    signer 0x7d0711831A2714Fc35aB8d5469AAcdB344279712 → next 0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035   [accepted by a bundler: the signature has been disclosed]
+    included block 130 tx 0x5490f45f8e10cc4324b533d639c244ed30ef8627bcc4ad746e69544005380291, cost 0.000150742005125228
+0x98c311f8c0f63771409492e56ddb3081d7472ffa5f4a69589af0363f3124a1a7  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 3
+    signer 0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035 → next 0x5e923C7A519aFaeb86078B814d6e1e5852849E2e   [accepted by a bundler: the signature has been disclosed]
+    included block 141 tx 0xfbd1ef528e802e8c95e06e75fdcc903a9cb4ac48a228942451662752bfd6aa12, cost 0.000133635001469985
+0xd4c5f07fb85771b0068a092b0eac389502de13b3740af4e2f20b99321bd0e721  included; execution ok; signer retired, confirmed by depth heuristic  lane 1 seq 0
+    signer 0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0 → next 0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1   [accepted by a bundler: the signature has been disclosed]
+    included block 147 tx 0x03c3848e5be969a67a5652412bf56fe18a427468369510a199f1bcb80e91955d, cost 0.000150735001055145
+0x5a71d86b57698de7c06c8f944bcd885aa4d426dac001e490b859f294b2c163a5  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 4
+    signer 0x5e923C7A519aFaeb86078B814d6e1e5852849E2e → next 0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291   [accepted by a bundler: the signature has been disclosed]
+    included block 155 tx 0x5747b31ecd9adfa091dac42acc7c873c3d10df0c65f19648d96ddd26933a8c10, cost 0.000133174000932218
+0x5c9bdbcfc7e329019d42520063fb62c3f30a579ab7e69f746f7e306c050d8437  included; execution REVERTED; signer retired, confirmed by depth heuristic  lane 0 seq 5
+    signer 0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291 → next 0x4C7a8db652970D880fe62bEcA51e7Cf85e216158   [accepted by a bundler: the signature has been disclosed]
+    included block 163 tx 0x046395e4938428a456c1ec69c2f731e0ca125da0e87301ee93887b11884c8a32, cost 0.000143229001002603
+0xddd42688d46a89423be2bb689666a8d11e3327918fc60ba91783dfd60f24223b  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 6
+    signer 0x4C7a8db652970D880fe62bEcA51e7Cf85e216158 → next 0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e   [accepted by a bundler: the signature has been disclosed]
+    included block 170 tx 0xb6f39c522c4fc2e3522969ce731a6df7f331c0f21404d73570ae3d3c5aa57f52, cost 0.000133612000935284
+0x6d4cc2f925195cb207bdee3895178647e4f25c62d4588d090958c6a883c08547  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 7
+    signer 0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e → next 0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9   [accepted by a bundler: the signature has been disclosed]
+    included block 180 tx 0xce0bc1fd89bc64abdfb724e156763da14ea149680055391182032496455335ae, cost 0.000133635000935445
+    [bundler:http://127.0.0.1:9: transport error: fetch failed]
+0x51a17e2b2d0ddadb565da82c38d044dc9e672714ea0b83522e3971f58dc1904b  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 8
+    signer 0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9 → next 0x968077294F2C0F5F5caF322123BfDBC1C511c236   [sent on-chain by the submission EOA: the signature is public]
+    included block 186 tx 0xc946056ec1f6474376c092e7a4ddd445ba48635c8d7a227cf91c2471cb79b5a6, cost 0.000133635000935445
+0xec67acfc478f8c1b8303c0b7b18cd63cd08c4c726d8967c3326488b474a8a2f8  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 9
+    signer 0x968077294F2C0F5F5caF322123BfDBC1C511c236 → next 0xe850ce132d1cb0578c877dF9087430c3d4A6e507   [sent on-chain by the submission EOA: the signature is public]
+    included block 197 tx 0xfad97c299507d89a475b658a545ff93df3ad9fe9ddc3f5fb8d2ac623e7d96570, cost 0.000133635000935445
+0x70c15a17e4a7f1e3aab6768c1dfc80d30ef43da8f3bb0fd37483f7d185b63823  void_signer_retired  lane 0 seq 10  replaced-by 0x0e7e2002…cff233
+    signer 0xe850ce132d1cb0578c877dF9087430c3d4A6e507 → next 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD   [signature stored locally only, never submitted anywhere (it is still treated as exposed for signing purposes)]
+0x0e7e2002d5f33264a3d9e5d4ad367f239542e3e243db9ec16c0fe6fd59cff233  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 10  replaces 0x70c15a17…b63823
+    signer 0xe850ce132d1cb0578c877dF9087430c3d4A6e507 → next 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD   [accepted by a bundler: the signature has been disclosed]
+    included block 205 tx 0xb2e2071d85b00ae168756a5570fa7848395fa946473e4a1d454c35d18fe0a266, cost 0.000150327000935368
+
+Key exposure (four different situations):
+  RETIREMENT CONFIRMED (confirmation-depth HEURISTIC, not protocol finality) [12]
+    … 7 more (use --verbose)
+
+(exit 0)
+
+##### S8o
+$ BUNKER_TEST_FAULT=disconnect bunker send --to $SINK --value 0.0001      # type yes
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 11   (raw 11)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x3051d0a88ddeb13bcb9fe83bfbbdc605fca61a32945f274c91d5a6811b13079c   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x0738f32411999b1a6c7611063c5aa7cbe09456c5438a897783d6a10a2067b607   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  m/44'/60'/0'/9999'/1337'/0'/1'/13'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x2863Aeb89ecb4C57A05FFF2a2E8999A1daBad67A  m/44'/60'/0'/9999'/1337'/0'/1'/14'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000219056001533392 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000251807003525298 native = the most this operation can authorise (prefund requirement); the account can pay 0.547319305779341814 (sufficient)
+funding           EntryPoint deposit 0.498319305779341814 pays the gas; the account's own balance 0.049 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.000373096005223344, submission EOA balance 0.500057325598706154)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/13'): look at the device now
+signing failed with an UNKNOWN outcome (device disconnected during signing (simulated)). It is not known whether a signature was produced. Key 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD is recorded as POSSIBLY EXPOSED (a signing was attempted) and the operation as signing_unresolved. The journal holds no signature for it, so there is nothing to resubmit; resolve the exposure by rotating that key (see `bunker status`).
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+error: device disconnected during signing (simulated)
+
+(exit 1)
+
+##### S8p
+$ bunker ops | grep -vE "^    0x[0-9a-fA-F]{40}  \(depth"
+
+0xf00296567d8ba9ee7b004fdd7c985e8fdc03098fb33194f03f36e3dffdbdd103  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 0
+    signer 0xeE175Ec87e406Da5F433E41B38E376b7050E951c → next 0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F   [accepted by a bundler: the signature has been disclosed]
+    included block 102 tx 0x02694ae4b98069a75ffa5a0b124fe950a4f37bc95f98192b51a34dbffb897fde, cost 0.0001507001941016
+0x20c09d7c3b4919694acd57fadc18a592087f4c8d8a3f99de5a9de094629c41a4  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 1
+    signer 0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F → next 0x7d0711831A2714Fc35aB8d5469AAcdB344279712   [sent on-chain by the submission EOA: the signature is public]
+    included block 122 tx 0xfe72ac818b5dec13a8b2593e04a6d7f53e23d8911cfc78625ba3fae53c204598, cost 0.00013363501229442
+0x624ac2beb1ab092581b997182bf770241716de1769dbe41fd1e92cac7d150aec  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 2
+    signer 0x7d0711831A2714Fc35aB8d5469AAcdB344279712 → next 0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035   [accepted by a bundler: the signature has been disclosed]
+    included block 130 tx 0x5490f45f8e10cc4324b533d639c244ed30ef8627bcc4ad746e69544005380291, cost 0.000150742005125228
+0x98c311f8c0f63771409492e56ddb3081d7472ffa5f4a69589af0363f3124a1a7  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 3
+    signer 0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035 → next 0x5e923C7A519aFaeb86078B814d6e1e5852849E2e   [accepted by a bundler: the signature has been disclosed]
+    included block 141 tx 0xfbd1ef528e802e8c95e06e75fdcc903a9cb4ac48a228942451662752bfd6aa12, cost 0.000133635001469985
+0xd4c5f07fb85771b0068a092b0eac389502de13b3740af4e2f20b99321bd0e721  included; execution ok; signer retired, confirmed by depth heuristic  lane 1 seq 0
+    signer 0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0 → next 0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1   [accepted by a bundler: the signature has been disclosed]
+    included block 147 tx 0x03c3848e5be969a67a5652412bf56fe18a427468369510a199f1bcb80e91955d, cost 0.000150735001055145
+0x5a71d86b57698de7c06c8f944bcd885aa4d426dac001e490b859f294b2c163a5  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 4
+    signer 0x5e923C7A519aFaeb86078B814d6e1e5852849E2e → next 0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291   [accepted by a bundler: the signature has been disclosed]
+    included block 155 tx 0x5747b31ecd9adfa091dac42acc7c873c3d10df0c65f19648d96ddd26933a8c10, cost 0.000133174000932218
+0x5c9bdbcfc7e329019d42520063fb62c3f30a579ab7e69f746f7e306c050d8437  included; execution REVERTED; signer retired, confirmed by depth heuristic  lane 0 seq 5
+    signer 0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291 → next 0x4C7a8db652970D880fe62bEcA51e7Cf85e216158   [accepted by a bundler: the signature has been disclosed]
+    included block 163 tx 0x046395e4938428a456c1ec69c2f731e0ca125da0e87301ee93887b11884c8a32, cost 0.000143229001002603
+0xddd42688d46a89423be2bb689666a8d11e3327918fc60ba91783dfd60f24223b  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 6
+    signer 0x4C7a8db652970D880fe62bEcA51e7Cf85e216158 → next 0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e   [accepted by a bundler: the signature has been disclosed]
+    included block 170 tx 0xb6f39c522c4fc2e3522969ce731a6df7f331c0f21404d73570ae3d3c5aa57f52, cost 0.000133612000935284
+0x6d4cc2f925195cb207bdee3895178647e4f25c62d4588d090958c6a883c08547  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 7
+    signer 0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e → next 0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9   [accepted by a bundler: the signature has been disclosed]
+    included block 180 tx 0xce0bc1fd89bc64abdfb724e156763da14ea149680055391182032496455335ae, cost 0.000133635000935445
+    [bundler:http://127.0.0.1:9: transport error: fetch failed]
+0x51a17e2b2d0ddadb565da82c38d044dc9e672714ea0b83522e3971f58dc1904b  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 8
+    signer 0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9 → next 0x968077294F2C0F5F5caF322123BfDBC1C511c236   [sent on-chain by the submission EOA: the signature is public]
+    included block 186 tx 0xc946056ec1f6474376c092e7a4ddd445ba48635c8d7a227cf91c2471cb79b5a6, cost 0.000133635000935445
+0xec67acfc478f8c1b8303c0b7b18cd63cd08c4c726d8967c3326488b474a8a2f8  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 9
+    signer 0x968077294F2C0F5F5caF322123BfDBC1C511c236 → next 0xe850ce132d1cb0578c877dF9087430c3d4A6e507   [sent on-chain by the submission EOA: the signature is public]
+    included block 197 tx 0xfad97c299507d89a475b658a545ff93df3ad9fe9ddc3f5fb8d2ac623e7d96570, cost 0.000133635000935445
+0x70c15a17e4a7f1e3aab6768c1dfc80d30ef43da8f3bb0fd37483f7d185b63823  void_signer_retired  lane 0 seq 10  replaced-by 0x0e7e2002…cff233
+    signer 0xe850ce132d1cb0578c877dF9087430c3d4A6e507 → next 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD   [signature stored locally only, never submitted anywhere (it is still treated as exposed for signing purposes)]
+0x0e7e2002d5f33264a3d9e5d4ad367f239542e3e243db9ec16c0fe6fd59cff233  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 10  replaces 0x70c15a17…b63823
+    signer 0xe850ce132d1cb0578c877dF9087430c3d4A6e507 → next 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD   [accepted by a bundler: the signature has been disclosed]
+    included block 205 tx 0xb2e2071d85b00ae168756a5570fa7848395fa946473e4a1d454c35d18fe0a266, cost 0.000150327000935368
+0x3051d0a88ddeb13bcb9fe83bfbbdc605fca61a32945f274c91d5a6811b13079c  signing_unresolved  lane 0 seq 11
+    signer 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD → next 0x2863Aeb89ecb4C57A05FFF2a2E8999A1daBad67A   [signing outcome UNKNOWN: a signature may exist outside this wallet; none is in the journal]
+    2 signing attempts for this operation (--verbose lists each one)
+
+UNRESOLVED operations (1): 0x3051d0a8…13079c signing_unresolved
+
+Key exposure (four different situations):
+  POSSIBLY EXPOSED, still active (a signing was ATTEMPTED; whether a signature exists is not known) [1]
+    0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  operations 0x3051d0a8…13079c
+  RETIREMENT CONFIRMED (confirmation-depth HEURISTIC, not protocol finality) [12]
+    … 7 more (use --verbose)
+
+(exit 0)
+
+##### S8q
+$ bunker rotate                              # type yes (warns that the key has an unresolved signing attempt)
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 11   (raw 11)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x6fba99888de070213aa07c46ec2aeed6a3cc43a2a19b76c7998f6269398449b6   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x42792fac3e26fdcc3eb71a21a7da4c7c1c7e1fb946805f53720fa4d58aa8c05d   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  m/44'/60'/0'/9999'/1337'/0'/1'/13'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68  m/44'/60'/0'/9999'/1337'/0'/1'/15'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+calls             none (rotation only)
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 57222 (state-override-simulation), preVerification 55756
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000204389001430723 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000232978003261692 native = the most this operation can authorise (prefund requirement); the account can pay 0.547319305779341814 (sufficient)
+funding           EntryPoint deposit 0.498319305779341814 pays the gas; the account's own balance 0.049 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 353024, worst-case cost 0.000353024004942336, submission EOA balance 0.500057325598706154)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/13'): look at the device now
+signed: 0x6fba99888de070213aa07c46ec2aeed6a3cc43a2a19b76c7998f6269398449b6 (persisted before submission)
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0x6fba99888de070213aa07c46ec2aeed6a3cc43a2a19b76c7998f6269398449b6
+INCLUDED in block 216, enclosing transaction 0x6fd628c2cfab553b9d42a6f399602b7be4e896018a211a2abf09c34935b06b44
+  application execution: SUCCEEDED
+  actual cost: 121485 gas, 0.000121485000850395 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+WARNING: key 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD has 1 unresolved operation(s): 0x3051d0a8…13079c. A signing was ATTEMPTED; it is not known whether a signature exists.
+Signing again with it adds another signed variant. None of them has a signature in the journal, so there is nothing to resubmit.
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S8r
+$ bunker reconcile >/dev/null; bunker ops | grep -vE "^    0x[0-9a-fA-F]{40}  \(depth"
+
+0xf00296567d8ba9ee7b004fdd7c985e8fdc03098fb33194f03f36e3dffdbdd103  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 0
+    signer 0xeE175Ec87e406Da5F433E41B38E376b7050E951c → next 0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F   [accepted by a bundler: the signature has been disclosed]
+    included block 102 tx 0x02694ae4b98069a75ffa5a0b124fe950a4f37bc95f98192b51a34dbffb897fde, cost 0.0001507001941016
+0x20c09d7c3b4919694acd57fadc18a592087f4c8d8a3f99de5a9de094629c41a4  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 1
+    signer 0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F → next 0x7d0711831A2714Fc35aB8d5469AAcdB344279712   [sent on-chain by the submission EOA: the signature is public]
+    included block 122 tx 0xfe72ac818b5dec13a8b2593e04a6d7f53e23d8911cfc78625ba3fae53c204598, cost 0.00013363501229442
+0x624ac2beb1ab092581b997182bf770241716de1769dbe41fd1e92cac7d150aec  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 2
+    signer 0x7d0711831A2714Fc35aB8d5469AAcdB344279712 → next 0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035   [accepted by a bundler: the signature has been disclosed]
+    included block 130 tx 0x5490f45f8e10cc4324b533d639c244ed30ef8627bcc4ad746e69544005380291, cost 0.000150742005125228
+0x98c311f8c0f63771409492e56ddb3081d7472ffa5f4a69589af0363f3124a1a7  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 3
+    signer 0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035 → next 0x5e923C7A519aFaeb86078B814d6e1e5852849E2e   [accepted by a bundler: the signature has been disclosed]
+    included block 141 tx 0xfbd1ef528e802e8c95e06e75fdcc903a9cb4ac48a228942451662752bfd6aa12, cost 0.000133635001469985
+0xd4c5f07fb85771b0068a092b0eac389502de13b3740af4e2f20b99321bd0e721  included; execution ok; signer retired, confirmed by depth heuristic  lane 1 seq 0
+    signer 0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0 → next 0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1   [accepted by a bundler: the signature has been disclosed]
+    included block 147 tx 0x03c3848e5be969a67a5652412bf56fe18a427468369510a199f1bcb80e91955d, cost 0.000150735001055145
+0x5a71d86b57698de7c06c8f944bcd885aa4d426dac001e490b859f294b2c163a5  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 4
+    signer 0x5e923C7A519aFaeb86078B814d6e1e5852849E2e → next 0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291   [accepted by a bundler: the signature has been disclosed]
+    included block 155 tx 0x5747b31ecd9adfa091dac42acc7c873c3d10df0c65f19648d96ddd26933a8c10, cost 0.000133174000932218
+0x5c9bdbcfc7e329019d42520063fb62c3f30a579ab7e69f746f7e306c050d8437  included; execution REVERTED; signer retired, confirmed by depth heuristic  lane 0 seq 5
+    signer 0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291 → next 0x4C7a8db652970D880fe62bEcA51e7Cf85e216158   [accepted by a bundler: the signature has been disclosed]
+    included block 163 tx 0x046395e4938428a456c1ec69c2f731e0ca125da0e87301ee93887b11884c8a32, cost 0.000143229001002603
+0xddd42688d46a89423be2bb689666a8d11e3327918fc60ba91783dfd60f24223b  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 6
+    signer 0x4C7a8db652970D880fe62bEcA51e7Cf85e216158 → next 0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e   [accepted by a bundler: the signature has been disclosed]
+    included block 170 tx 0xb6f39c522c4fc2e3522969ce731a6df7f331c0f21404d73570ae3d3c5aa57f52, cost 0.000133612000935284
+0x6d4cc2f925195cb207bdee3895178647e4f25c62d4588d090958c6a883c08547  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 7
+    signer 0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e → next 0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9   [accepted by a bundler: the signature has been disclosed]
+    included block 180 tx 0xce0bc1fd89bc64abdfb724e156763da14ea149680055391182032496455335ae, cost 0.000133635000935445
+    [bundler:http://127.0.0.1:9: transport error: fetch failed]
+0x51a17e2b2d0ddadb565da82c38d044dc9e672714ea0b83522e3971f58dc1904b  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 8
+    signer 0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9 → next 0x968077294F2C0F5F5caF322123BfDBC1C511c236   [sent on-chain by the submission EOA: the signature is public]
+    included block 186 tx 0xc946056ec1f6474376c092e7a4ddd445ba48635c8d7a227cf91c2471cb79b5a6, cost 0.000133635000935445
+0xec67acfc478f8c1b8303c0b7b18cd63cd08c4c726d8967c3326488b474a8a2f8  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 9
+    signer 0x968077294F2C0F5F5caF322123BfDBC1C511c236 → next 0xe850ce132d1cb0578c877dF9087430c3d4A6e507   [sent on-chain by the submission EOA: the signature is public]
+    included block 197 tx 0xfad97c299507d89a475b658a545ff93df3ad9fe9ddc3f5fb8d2ac623e7d96570, cost 0.000133635000935445
+0x70c15a17e4a7f1e3aab6768c1dfc80d30ef43da8f3bb0fd37483f7d185b63823  void_signer_retired  lane 0 seq 10  replaced-by 0x0e7e2002…cff233
+    signer 0xe850ce132d1cb0578c877dF9087430c3d4A6e507 → next 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD   [signature stored locally only, never submitted anywhere (it is still treated as exposed for signing purposes)]
+0x0e7e2002d5f33264a3d9e5d4ad367f239542e3e243db9ec16c0fe6fd59cff233  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 10  replaces 0x70c15a17…b63823
+    signer 0xe850ce132d1cb0578c877dF9087430c3d4A6e507 → next 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD   [accepted by a bundler: the signature has been disclosed]
+    included block 205 tx 0xb2e2071d85b00ae168756a5570fa7848395fa946473e4a1d454c35d18fe0a266, cost 0.000150327000935368
+0x3051d0a88ddeb13bcb9fe83bfbbdc605fca61a32945f274c91d5a6811b13079c  void_signer_retired  lane 0 seq 11
+    signer 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD → next 0x2863Aeb89ecb4C57A05FFF2a2E8999A1daBad67A   [signing outcome UNKNOWN: a signature may exist outside this wallet; none is in the journal]
+    2 signing attempts for this operation (--verbose lists each one)
+0x6fba99888de070213aa07c46ec2aeed6a3cc43a2a19b76c7998f6269398449b6  included; execution ok; signer retired, confirmed by depth heuristic  lane 0 seq 11
+    signer 0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD → next 0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68   [accepted by a bundler: the signature has been disclosed]
+    included block 216 tx 0x6fd628c2cfab553b9d42a6f399602b7be4e896018a211a2abf09c34935b06b44, cost 0.000121485000850395
+
+Key exposure (four different situations):
+  RETIREMENT CONFIRMED (confirmation-depth HEURISTIC, not protocol finality) [13]
+    … 8 more (use --verbose)
+
+(exit 0)
+
+##### S9a
+$ bunker send --to $SINK --value 0.0001 --export $BUNKER_HOME/op-review.json      # the file is written BEFORE the prompt; read the review, type yes
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 12   (raw 12)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0x66c564229d7aaa259715e501f6b8232d3c79ac916d04cc014ef2c2cebedc3176   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x1159f0b86f0c5d884dc4c7eb0ab20fe66804711c06c53bf0e3ec386d9c410e9a   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68  m/44'/60'/0'/9999'/1337'/0'/1'/15'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x147De18Bea2eD5CeEcba58CE74aa63a05685C350  m/44'/60'/0'/9999'/1337'/0'/1'/16'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000219056001533392 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000251807003525298 native = the most this operation can authorise (prefund requirement); the account can pay 0.547197820778491419 (sufficient)
+funding           EntryPoint deposit 0.498197820778491419 pays the gas; the account's own balance 0.049 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+unsigned operation written to <repo>/.bunker-dev/sw-rehearsal/op-review.json (no signature in it). Independent check, offline:
+  node packages/verifier/dist/src/cli.js <repo>/.bunker-dev/sw-rehearsal/op-review.json --chain-id 1337 --expected-signer 0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68 --expected-next 0x147De18Bea2eD5CeEcba58CE74aa63a05685C350  # obtain this address independently of this wallet
+direct submission: READY (outer gas limit 373096, worst-case cost 0.000373096005223344, submission EOA balance 0.500057325598706154)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/15'): look at the device now
+signed: 0x66c564229d7aaa259715e501f6b8232d3c79ac916d04cc014ef2c2cebedc3176 (persisted before submission)
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0x66c564229d7aaa259715e501f6b8232d3c79ac916d04cc014ef2c2cebedc3176
+INCLUDED in block 223, enclosing transaction 0x44c8323b08817546a03720d968562a45c8acb909689cca7159a16493384655e0
+  application execution: SUCCEEDED
+  actual cost: 133635 gas, 0.000133635000935445 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S9b
+$ bunker-verify $BUNKER_HOME/op-review.json --chain-id $CHAIN_ID
+
+CHAIN ID 1337   ENTRYPOINT 0x433709009B8330FDa32311DF1C2AFA402eD8D009   (both are part of the signed digest: a different chain id or EntryPoint gives a different hash and a different recovered address)
+
+== What was checked (and what was not) ==
+parsing            ok
+digest             computed (two independent computations agree)
+signature          not present (unsigned operation)
+signer identity    n/a (no valid signature)
+replacement        NOT VERIFIED: decoded only, no expected replacement supplied (0x147De18Bea2eD5CeEcba58CE74aa63a05685C350)
+replacement list   not supplied
+Only "matches" lines were compared with something you supplied independently. "Recovered" and "decoded" are computations, not authentication.
+
+== Operation ==
+sender            0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             12 (lane 0, sequence 12)
+gas               verification 120000, call 75255, preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei, priority 1 gwei; worst-case cost 0.000251807003525298
+
+== Four different values (do not confuse them) ==
+(a) canonical userOpHash (EIP-712, EntryPoint v0.9)   0x66c564229d7aaa259715e501f6b8232d3c79ac916d04cc014ef2c2cebedc3176
+      domain separator 0xa26f5da094bfa72a796159111dd9952e5e72774987daab60609bd4e63ecaef79
+      struct hash      0x5b3e7196e8584496d9317a7b0543b632fd4297c79bca8633db5dc679d64bda27
+      two independent computations AGREE
+(b) message handed to personal_sign (what a hardware wallet displays: 32 raw bytes, NOT the operation)  0x66c564229d7aaa259715e501f6b8232d3c79ac916d04cc014ef2c2cebedc3176
+(c) resulting EIP-191 digest that is actually signed for v 31/32   0x1159f0b86f0c5d884dc4c7eb0ab20fe66804711c06c53bf0e3ec386d9c410e9a
+(d) recovered signer   n/a (no signature present)
+
+== Execution ==
+REPLACEMENT SIGNING KEY  0x147De18Bea2eD5CeEcba58CE74aa63a05685C350   [NOT VERIFIED: decoded only, no expected replacement supplied]
+ROTATION: if validation succeeds and the enclosing transaction commits, the signing key is retired and the replacement activated, EVEN IF the application calls below revert. Signing this operation therefore always costs the signing key.
+call 0  send 0.0001 native to 0x000000000000000000000000000000000000cafE
+
+== Findings ==
+CRITICAL REPLACEMENT SIGNING KEY: 0x147De18Bea2eD5CeEcba58CE74aa63a05685C350 will become the active key and the authenticating key will be retired. Confirm this address independently.
+WARNING  REPLACEMENT NOT VERIFIED: the replacement signer was only decoded from the operation. No --expected-next was supplied, so it was not compared with an address you obtained independently (for example derived on a second device). Whoever built this operation chose it.
+INFO     call 0: native transfer of 0.0001 to 0x000000000000000000000000000000000000cafE
+
+(exit 0)
+
+##### S9d
+$ bunker export "$(lasthash)" --out $BUNKER_HOME/op-signed.json --with-signature
+bunker-verify $BUNKER_HOME/op-signed.json --chain-id $CHAIN_ID
+
+written to <repo>/.bunker-dev/sw-rehearsal/op-signed.json (WITH the signature: sensitive, mode 0600, do not upload it anywhere)
+  node packages/verifier/dist/src/cli.js <repo>/.bunker-dev/sw-rehearsal/op-signed.json --chain-id 1337 --expected-signer 0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68 --expected-next 0x147De18Bea2eD5CeEcba58CE74aa63a05685C350  # obtain this address independently of this wallet
+CHAIN ID 1337   ENTRYPOINT 0x433709009B8330FDa32311DF1C2AFA402eD8D009   (both are part of the signed digest: a different chain id or EntryPoint gives a different hash and a different recovered address)
+
+== What was checked (and what was not) ==
+parsing            ok
+digest             computed (two independent computations agree)
+signature          recovered → recovered 0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68
+signer identity    NOT VERIFIED: no expected signer supplied
+replacement        NOT VERIFIED: decoded only, no expected replacement supplied (0x147De18Bea2eD5CeEcba58CE74aa63a05685C350)
+replacement list   not supplied
+Only "matches" lines were compared with something you supplied independently. "Recovered" and "decoded" are computations, not authentication.
+
+== Operation ==
+sender            0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             12 (lane 0, sequence 12)
+gas               verification 120000, call 75255, preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei, priority 1 gwei; worst-case cost 0.000251807003525298
+
+== Four different values (do not confuse them) ==
+(a) canonical userOpHash (EIP-712, EntryPoint v0.9)   0x66c564229d7aaa259715e501f6b8232d3c79ac916d04cc014ef2c2cebedc3176
+      domain separator 0xa26f5da094bfa72a796159111dd9952e5e72774987daab60609bd4e63ecaef79
+      struct hash      0x5b3e7196e8584496d9317a7b0543b632fd4297c79bca8633db5dc679d64bda27
+      two independent computations AGREE
+(b) message handed to personal_sign (what a hardware wallet displays: 32 raw bytes, NOT the operation)  0x66c564229d7aaa259715e501f6b8232d3c79ac916d04cc014ef2c2cebedc3176
+(c) resulting EIP-191 digest that is actually signed for v 31/32   0x1159f0b86f0c5d884dc4c7eb0ab20fe66804711c06c53bf0e3ec386d9c410e9a
+(d) recovered signer   0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68  [personal (v 31/32: ECDSA over the EIP-191 wrapping of the 32 hash bytes)]
+
+== Execution ==
+REPLACEMENT SIGNING KEY  0x147De18Bea2eD5CeEcba58CE74aa63a05685C350   [NOT VERIFIED: decoded only, no expected replacement supplied]
+ROTATION: if validation succeeds and the enclosing transaction commits, the signing key is retired and the replacement activated, EVEN IF the application calls below revert. Signing this operation therefore always costs the signing key.
+call 0  send 0.0001 native to 0x000000000000000000000000000000000000cafE
+
+== Findings ==
+CRITICAL REPLACEMENT SIGNING KEY: 0x147De18Bea2eD5CeEcba58CE74aa63a05685C350 will become the active key and the authenticating key will be retired. Confirm this address independently.
+WARNING  REPLACEMENT NOT VERIFIED: the replacement signer was only decoded from the operation. No --expected-next was supplied, so it was not compared with an address you obtained independently (for example derived on a second device). Whoever built this operation chose it.
+WARNING  SIGNER IDENTITY NOT VERIFIED: the signature recovers to 0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68, but no expected signer was supplied. Recovering some address is NOT authentication: any signature recovers to some address (a wrong chain id or EntryPoint just gives a different one). Supply the signer you expect, derived independently.
+INFO     call 0: native transfer of 0.0001 to 0x000000000000000000000000000000000000cafE
+
+(exit 0)
+
+##### S10a
+$ bunker keys add --key next                 # type yes
+bunker keys list
+BAD=$(keyaddr normal $(activeidx normal | head -1)); echo "compromised (assumed): $BAD"
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 13   (raw 13)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0xce70641b42718aa4951f8fe7a5b22aca883a885ae4cb6b86ddb1eb2d0711663a   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x491223f788569b1c250d0920bc76cebc008f91199e241883222ace7c0fe259a1   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x147De18Bea2eD5CeEcba58CE74aa63a05685C350  m/44'/60'/0'/9999'/1337'/0'/1'/16'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0xE009711fc6024022C75627Da9b0910dA029325ee  m/44'/60'/0'/9999'/1337'/0'/1'/17'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            SECURITY: addKeys → authorises 1 new signing key(s):
+                    0xc65141cD87EdaAE7a68FFe7dEc69Dc3965A9e84E  m/44'/60'/0'/9999'/1337'/0'/1'/18'  [derived live on the device in this command: role 1, normal]
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 96009 (state-override-simulation), preVerification 57532
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000236001001652007 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000273541003829574 native = the most this operation can authorise (prefund requirement); the account can pay 0.546964185777555974 (sufficient)
+funding           EntryPoint deposit 0.498064185777555974 pays the gas; the account's own balance 0.0489 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 396262, worst-case cost 0.000396262005547668, submission EOA balance 0.500057325598706154)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/16'): look at the device now
+signed: 0xce70641b42718aa4951f8fe7a5b22aca883a885ae4cb6b86ddb1eb2d0711663a (persisted before submission)
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0xce70641b42718aa4951f8fe7a5b22aca883a885ae4cb6b86ddb1eb2d0711663a
+INCLUDED in block 231, enclosing transaction 0xc72b0ea61a810a960741160ba42cd33236db1428ce057acab5c2e9bdbb4c59eb
+  application execution: SUCCEEDED
+  actual cost: 150719 gas, 0.000150719001055033 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+mode: READ-ONLY, no hardware contacted. Key states below are authoritative on-chain keys() reads; path↔address associations are LOCAL RECORDS (not re-verified) unless stated
+  EMERGENCY  m/44'/60'/0'/9999'/1337'/0'/0'/0'  0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  ACTIVE   [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/0'  0xeE175Ec87e406Da5F433E41B38E376b7050E951c  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/1'  0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/2'  0x7d0711831A2714Fc35aB8d5469AAcdB344279712  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/3'  0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/4'  0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/5'  0x5e923C7A519aFaeb86078B814d6e1e5852849E2e  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/6'  0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1  retired  [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/7'  0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/8'  0x4C7a8db652970D880fe62bEcA51e7Cf85e216158  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/9'  0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/10'  0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/11'  0x968077294F2C0F5F5caF322123BfDBC1C511c236  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/12'  0xe850ce132d1cb0578c877dF9087430c3d4A6e507  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/13'  0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/15'  0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/16'  0x147De18Bea2eD5CeEcba58CE74aa63a05685C350  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/17'  0xE009711fc6024022C75627Da9b0910dA029325ee  ACTIVE   [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/18'  0xc65141cD87EdaAE7a68FFe7dEc69Dc3965A9e84E  ACTIVE   [association: locally recorded, NOT re-verified now]
+(16 historical reservation(s) hidden: keys already active or retired, or whose operation was rejected/abandoned; --verbose lists them)
+2 active normal key(s) and 1 active emergency key(s) with a known derivation path. This is NOT an exhaustive discovery: only paths known locally were examined.
+compromised (assumed): 0xE009711fc6024022C75627Da9b0910dA029325ee
+  [device summary for this command: 2 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S10b
+$ mkdir -p /tmp/bunker-recovery-work && cd /tmp/bunker-recovery-work
+BUNKER_HOME=/nonexistent/none bunker-recover scan --rpc $RPC --chain-id $CHAIN_ID --factory $FACTORY \
+  --family 0 --index 0 --schedule prague --signer software --scan-gap 8
+cd - >/dev/null
+
+Deriving keys on the signer. On a Trezor each non-standard path asks for a confirmation (UnknownDerivationPath).
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33 deployed
+implementation 0xf4750f7648b0f66f157a83a8132404d923aafd3d: a known bunker implementation
+  m/44'/60'/0'/9999'/1337'/0'/1'/0'  0xeE175Ec87e406Da5F433E41B38E376b7050E951c  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/1'  0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/2'  0x7d0711831A2714Fc35aB8d5469AAcdB344279712  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/3'  0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/4'  0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/5'  0x5e923C7A519aFaeb86078B814d6e1e5852849E2e  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/6'  0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/7'  0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/8'  0x4C7a8db652970D880fe62bEcA51e7Cf85e216158  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/9'  0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/10'  0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/11'  0x968077294F2C0F5F5caF322123BfDBC1C511c236  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/12'  0xe850ce132d1cb0578c877dF9087430c3d4A6e507  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/13'  0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/15'  0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/16'  0x147De18Bea2eD5CeEcba58CE74aa63a05685C350  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/17'  0xE009711fc6024022C75627Da9b0910dA029325ee  ACTIVE
+  m/44'/60'/0'/9999'/1337'/0'/1'/18'  0xc65141cD87EdaAE7a68FFe7dEc69Dc3965A9e84E  ACTIVE
+  m/44'/60'/0'/9999'/1337'/0'/0'/0'  0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  ACTIVE
+device derivations: 38
+NOTE: with no journal every ACTIVE key must be treated as possibly exposed, and state 0 does not prove a key never signed.
+  [device summary for this command: 38 address derivation(s), 0 signature request(s)]
+
+(exit 0)
+
+##### S10c
+$ mkdir -p /tmp/bunker-recovery-work && cd /tmp/bunker-recovery-work
+BUNKER_HOME=/nonexistent/none bunker-recover retire --rpc $RPC --chain-id $CHAIN_ID --factory $FACTORY \
+  --family 0 --index 0 --schedule prague --signer software --finality-depth 1 --scan-gap 8 \
+  --eoa-key-env DEV_FUNDER_KEY --retire $BAD --state-dir /tmp/bunker-recovery-work/state      # type yes
+cd - >/dev/null
+
+Deriving keys on the signer. On a Trezor each non-standard path asks for a confirmation (UnknownDerivationPath).
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33 deployed
+implementation 0xf4750f7648b0f66f157a83a8132404d923aafd3d: a known bunker implementation
+  m/44'/60'/0'/9999'/1337'/0'/1'/0'  0xeE175Ec87e406Da5F433E41B38E376b7050E951c  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/1'  0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/2'  0x7d0711831A2714Fc35aB8d5469AAcdB344279712  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/3'  0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/4'  0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/5'  0x5e923C7A519aFaeb86078B814d6e1e5852849E2e  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/6'  0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/7'  0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/8'  0x4C7a8db652970D880fe62bEcA51e7Cf85e216158  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/9'  0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/10'  0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/11'  0x968077294F2C0F5F5caF322123BfDBC1C511c236  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/12'  0xe850ce132d1cb0578c877dF9087430c3d4A6e507  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/13'  0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/15'  0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/16'  0x147De18Bea2eD5CeEcba58CE74aa63a05685C350  retired
+  m/44'/60'/0'/9999'/1337'/0'/1'/17'  0xE009711fc6024022C75627Da9b0910dA029325ee  ACTIVE
+  m/44'/60'/0'/9999'/1337'/0'/1'/18'  0xc65141cD87EdaAE7a68FFe7dEc69Dc3965A9e84E  ACTIVE
+  m/44'/60'/0'/9999'/1337'/0'/0'/0'  0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  ACTIVE
+device derivations: 38
+NOTE: with no journal every ACTIVE key must be treated as possibly exposed, and state 0 does not prove a key never signed.
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 14   (raw 14)
+submission        directly: handleOps sent by the EOA given with --eoa-key-env; this tool never contacts a bundler
+userOpHash        0x2f8a9d991afb26a0c18be54adc5659dc9fd7f59af2c974134ccbce21d493ac3c   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0xf4f7e199712346895c780c7891f4ad7b6ed61b1c20b314d1764f3206179c5338   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  m/44'/60'/0'/9999'/1337'/0'/0'/0'   (will be retired by this operation)
+REPLACEMENT KEY   0x8131b693B0a2166ee201Cc47305AB84BA431f5B2  m/44'/60'/0'/9999'/1337'/0'/0'/2'   (security-critical: confirm it is the key you intend)
+call 0            SECURITY: retireKeys → permanently retires 1 key(s):
+                    0xE009711fc6024022C75627Da9b0910dA029325ee  m/44'/60'/0'/9999'/1337'/0'/1'/17'  [locally recorded association; NOT re-derived in this command: role 1, normal]
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 71957 (state-override-simulation), preVerification 57532
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000217499001522493 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000249489003492846 native = the most this operation can authorise (prefund requirement); the account can pay 0.546813466776500941 (sufficient)
+funding           EntryPoint deposit 0.497913466776500941 pays the gas; the account's own balance 0.0489 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+Fee policy: priority fee 1 gwei (explicit with --priority-fee-gwei; default is the node's suggestion with a 1 gwei floor), base-fee multiplier 2. The outer transaction uses the same policy.
+Retiring: 0xE009711fc6024022C75627Da9b0910dA029325ee
+direct submission: READY (outer gas limit 370606, worst-case cost 0.000370606005188484, EOA balance 999898.939753100598243468)
+This signs ONE operation with the emergency key. The submission is DIRECT (this tool never uses a bundler).
+LIMITS: without the original journal the active keys may already be exposed; state 0 does not prove a key never signed; skipping indices does not establish the absence of historical exposure; retiring a key does not show an attacker has not already moved assets, upgraded the account or authorised another key.
+Sign and submit? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/0'/0'): look at the device now
+signed: 0x2f8a9d991afb26a0c18be54adc5659dc9fd7f59af2c974134ccbce21d493ac3c (persisted in /tmp/bunker-recovery-work/state/journal.jsonl before submission)
+handleOps sent: 0x473e8a3e131bad2c44367d4b556eb257d9cc692d6158d98c63eec2c6d4f0ae10
+included in block 240, enclosing transaction 0x473e8a3e131bad2c44367d4b556eb257d9cc692d6158d98c63eec2c6d4f0ae10; application execution SUCCEEDED
+
+Authoritative reads (events are never used as evidence). In each observation the implementation and all key states are read at the SAME block:
+  observation at the chain tip (block 243): implementation 0xf4750f7648b0f66f157a83a8132404d923aafd3d (a known bunker implementation)
+  confirmation observation at block 242: 1 blocks below the tip, a confirmation-DEPTH HEURISTIC, NOT protocol finality
+  0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  authenticating emergency key (must be RETIRED: a rotation retires the key that signed)
+      tip: RETIRED ✔ as expected;   confirmation level: RETIRED ✔
+  0x8131b693B0a2166ee201Cc47305AB84BA431f5B2  replacement emergency key (must be ACTIVE)
+      tip: ACTIVE ✔ as expected;   confirmation level: ACTIVE ✔
+  0xE009711fc6024022C75627Da9b0910dA029325ee  requested target (must be RETIRED)
+      tip: RETIRED ✔ as expected;   confirmation level: RETIRED ✔
+  RESULT: every expectation holds at the chain tip (observed); all are also in the confirmation-level observation (depth heuristic, not protocol finality).
+Retiring a key does not show an attacker has not already used its authority (moved assets, upgraded the account, authorised another key). State 0 does not prove a key never signed.
+  [device summary for this command: 40 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S10d
+$ devtools keystate $ACCOUNT $BAD            # independent on-chain read: state 2
+
+keys(0xE009711fc6024022C75627Da9b0910dA029325ee) = 2 (RETIRED (permanent))   implementation 0xf4750F7648b0F66F157a83A8132404d923AAfd3d
+
+(exit 0)
+
+##### S10e
+$ bunker reconcile >/dev/null
+bunker keys list              # READ-ONLY: the keys introduced by the recovery tool have no local record yet, so they are reported as having NO derivation path known locally (not misclassified)
+bunker keys list --rederive   # explicit device (here: software) derivation and scan: associates them and records the paths
+
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+mode: READ-ONLY, no hardware contacted. Key states below are authoritative on-chain keys() reads; path↔address associations are LOCAL RECORDS (not re-verified) unless stated
+  EMERGENCY  m/44'/60'/0'/9999'/1337'/0'/0'/0'  0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  retired  [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/0'  0xeE175Ec87e406Da5F433E41B38E376b7050E951c  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/1'  0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/2'  0x7d0711831A2714Fc35aB8d5469AAcdB344279712  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/3'  0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/4'  0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/5'  0x5e923C7A519aFaeb86078B814d6e1e5852849E2e  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/6'  0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1  retired  [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/7'  0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/8'  0x4C7a8db652970D880fe62bEcA51e7Cf85e216158  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/9'  0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/10'  0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/11'  0x968077294F2C0F5F5caF322123BfDBC1C511c236  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/12'  0xe850ce132d1cb0578c877dF9087430c3d4A6e507  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/13'  0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/15'  0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/16'  0x147De18Bea2eD5CeEcba58CE74aa63a05685C350  retired  [association: locally recorded, NOT re-verified now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/17'  0xE009711fc6024022C75627Da9b0910dA029325ee  retired  [association: locally recorded, NOT re-verified now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/18'  0xc65141cD87EdaAE7a68FFe7dEc69Dc3965A9e84E  ACTIVE   [association: locally recorded, NOT re-verified now]
+  ACTIVE  0x8131b693B0a2166ee201Cc47305AB84BA431f5B2  [NO derivation path known locally: not in the address record, the journal or the prepared addresses. It may be a key of this wallet that was authorised elsewhere, or someone else's. Nothing is assumed: run `bunker keys list --rederive` to search the device for it]
+(16 historical reservation(s) hidden: keys already active or retired, or whose operation was rejected/abandoned; --verbose lists them)
+1 active normal key(s) and 0 active emergency key(s) with a known derivation path; 1 further ACTIVE key(s) without one. This is NOT an exhaustive discovery: only paths known locally were examined.
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+mode: device contacted (--rederive): every path examined was derived on the device now and compared with the local records
+  EMERGENCY  m/44'/60'/0'/9999'/1337'/0'/0'/0'  0x2C3565Dff624A8eD5dA79e632074daa781BA7fD4  retired  [association: re-derived on the device just now]
+  EMERGENCY  m/44'/60'/0'/9999'/1337'/0'/0'/2'  0x8131b693B0a2166ee201Cc47305AB84BA431f5B2  ACTIVE   [association: re-derived on the device just now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/0'  0xeE175Ec87e406Da5F433E41B38E376b7050E951c  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/1'  0x74b6E23e53f1ff108Bc6FbFfceE5828aD881d00F  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/2'  0x7d0711831A2714Fc35aB8d5469AAcdB344279712  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/3'  0x343A2dF94fbeA9D5a0172aF5Adbd083Eb9CF3035  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/4'  0x49FBb1BF46A3f04e4183499cD5562fF1BdB5EFe0  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/5'  0x5e923C7A519aFaeb86078B814d6e1e5852849E2e  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/6'  0x6c78f2BBCb12c8640Fe3E591Ad53025d104859f1  retired  [association: re-derived on the device just now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/7'  0xACAfc835a2c5CF1D7D7cE4625a194FD087Ccf291  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/8'  0x4C7a8db652970D880fe62bEcA51e7Cf85e216158  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/9'  0x02aeeE55333480AC556E1b1F0Ce120bC1405E56e  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/10'  0xcB4c4c5DF60D6EcB30A03c2638BCBd63D22a25A9  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/11'  0x968077294F2C0F5F5caF322123BfDBC1C511c236  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/12'  0xe850ce132d1cb0578c877dF9087430c3d4A6e507  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/13'  0xb522175713Ad9a7E6BB7f214d7F92E3070aB3eAD  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/15'  0x1BDE75fFc73ff41Cc28bfeF8C9508bA9B8a35e68  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/16'  0x147De18Bea2eD5CeEcba58CE74aa63a05685C350  retired  [association: re-derived on the device just now]  [exposure: retired, depth heuristic (NOT protocol finality)]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/17'  0xE009711fc6024022C75627Da9b0910dA029325ee  retired  [association: re-derived on the device just now]
+  normal     m/44'/60'/0'/9999'/1337'/0'/1'/18'  0xc65141cD87EdaAE7a68FFe7dEc69Dc3965A9e84E  ACTIVE   [association: re-derived on the device just now]
+(16 historical reservation(s) hidden: keys already active or retired, or whose operation was rejected/abandoned; --verbose lists them)
+1 active normal key(s) and 1 active emergency key(s) with a known derivation path. This is NOT an exhaustive discovery: a bounded scan was made on the device (up to 4 consecutive untouched indices beyond the last used one per role; a key placed further away, for example by the recovery tool with a larger gap, needs a larger --scan-gap).
+  [device summary for this command: 30 address derivation(s), 0 signature request(s)]
+
+(exit 0)
+
+##### S10f
+$ bunker send --to $SINK --value 0.0001      # type yes
+
+
+chain             1337
+EntryPoint        0x433709009B8330FDa32311DF1C2AFA402eD8D009
+sender account    0x8E43e4ef90274479C010401435f48bab7A4B6d33
+nonce             lane 0, sequence 15   (raw 15)
+submission        through the bundler http://127.0.0.1:3000
+userOpHash        0xd209235e3682658a89bc4eb8ff5ba2f763efd49ed9ffcc6c8de4d4b876641a44   (the canonical ERC-4337 hash of the whole operation)
+signed message    the 32 raw bytes of the userOpHash, signed with personal_sign (EIP-191); NOT the operation itself
+EIP-191 digest    0x5d71de46501be9cfd5e3488892f5ded9f5519b8610b359337e53203bb233a2d2   (keccak256("\x19Ethereum Signed Message:\n32" ‖ userOpHash): what the key's signature is actually over, v = 31/32)
+signing           software signer: nothing is displayed anywhere else, so this review IS the check (the independent verifier can re-check it offline)
+signing key       0xc65141cD87EdaAE7a68FFe7dEc69Dc3965A9e84E  m/44'/60'/0'/9999'/1337'/0'/1'/18'   (will be retired by this operation)   [address from a local record, not re-derived now: the signature must recover to it, or nothing is submitted]
+REPLACEMENT KEY   0x73d7A3e0e9eb095297955Fa23eEBd3704Dc08FE5  m/44'/60'/0'/9999'/1337'/0'/1'/19'   (security-critical: confirm it is the key you intend)   [derived live on the device in this command]
+call 0            send 0.0001 native to 0x000000000000000000000000000000000000cafE
+validation        succeeds when the account checks the signature at inclusion: the signing key is then retired and the replacement activated,
+                  independently of whether the application execution below succeeds
+execution         simulated: succeeds (with the post-rotation key states); a simulation is not a guarantee
+gas limits        verification 120000, call 75255 (state-override-simulation), preVerification 56552
+fees              maxFeePerGas 1.000000014 gwei (base fee now 0.000000007), priority 1 gwei
+estimated fee     about 0.000219056001533392 native (an estimate, NOT a limit; preVerificationGas + verification gas LIMIT + simulated execution gas, at the current base fee plus the priority fee (the verification limit is above what validation will really use, so the real cost is usually lower))
+MAXIMUM fee       0.000251807003525298 native = the most this operation can authorise (prefund requirement); the account can pay 0.546680269775568562 (sufficient)
+funding           EntryPoint deposit 0.497780269775568562 pays the gas; the account's own balance 0.0489 is what calls can spend (two separate destinations; the EntryPoint draws the missing prefund from the balance)
+
+direct submission: READY (outer gas limit 373096, worst-case cost 0.000373096005223344, submission EOA balance 0.500057325598706154)
+Sign this operation with the software signer? (type "yes"):   >>> SIGNATURE REQUEST #1 (m/44'/60'/0'/9999'/1337'/0'/1'/18'): look at the device now
+signed: 0xd209235e3682658a89bc4eb8ff5ba2f763efd49ed9ffcc6c8de4d4b876641a44 (persisted before submission)
+submission attempted → ACCEPTED by the bundler (an acceptance only; nothing is included yet)
+UserOperation  0xd209235e3682658a89bc4eb8ff5ba2f763efd49ed9ffcc6c8de4d4b876641a44
+INCLUDED in block 249, enclosing transaction 0xf4e69229ab94003b652e9568f052efa57521ddf1db6c87c4d9488b8eebeefe36
+  application execution: SUCCEEDED
+  actual cost: 133635 gas, 0.000133635000935445 native (charged to the account's EntryPoint deposit/balance)
+signing key: RETIRED (authoritative keys() read)
+  retirement: confirmed only by a CONFIRMATION-DEPTH HEURISTIC; this is NOT protocol finality
+replacement key: ACTIVE
+  [device summary for this command: 1 address derivation(s), 1 signature request(s)]
+
+(exit 0)
+
+##### S11a
+$ bunker eoa show                            # balance and funding advice (a multiple of one worst-case outer transaction, never a fixed ETH figure)
+
+submission EOA 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 (plaintext)
+balance 0.500057325598706154
+balance 0.500057325598706154 is far above the operational reserve (0.004500000063); this is an ordinary software-key EOA: sweep the excess to the bunker account
+
+(exit 0)
+
+##### S11b
+$ devtools fund $EOA 20
+
+sent 20 ETH to 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 in 0x29663e9352bd58a163ffbae3ecf3ed695c7cc6925a116e5a2788e8dde89cb731
+
+(exit 0)
+
+##### S11c
+$ bunker eoa show
+
+submission EOA 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 (plaintext)
+balance 20.500057325598706154
+balance 20.500057325598706154 is far above the operational reserve (0.004500000063); this is an ordinary software-key EOA: sweep the excess to the bunker account
+
+(exit 0)
+
+##### S11d
+$ NID=$(date +%s)                            # NFT ids must be unused on this chain: derive them from the clock
+devtools mint erc20 $EOA 100; devtools mint erc721 $EOA $NID; devtools mint erc721 $EOA $((NID+1)); devtools mint erc1155 $EOA 1 5
+devtools holdings $EOA $NID $((NID+1))
+
+minted erc20 to 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 (contract 0x5fc8d32690cc91d4c39d9d3abcbd16989f875707)
+minted erc721 to 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 (contract 0x0165878a594ca255338adfa4d48449f69242eb8f)
+minted erc721 to 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 (contract 0x0165878a594ca255338adfa4d48449f69242eb8f)
+minted erc1155 to 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 (contract 0xa513e6e4b8f2a923d98304ec87f64353c4d5c853)
+ERC-20  0x5fc8d32690cc91d4c39d9d3abcbd16989f875707: 100
+ERC-721 0x0165878a594ca255338adfa4d48449f69242eb8f #1796790358: owner 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360  <- this address
+ERC-721 0x0165878a594ca255338adfa4d48449f69242eb8f #1796790359: owner 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360  <- this address
+ERC-1155 0xa513e6e4b8f2a923d98304ec87f64353c4d5c853 id 1: 5
+
+(exit 0)
+
+##### S11e
+$ bunker eoa sweep --token $TOKEN --erc721 $NFT:$NID,$NFT:$((NID+1)) --erc1155 $MULTI:1
+
+sweep 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   mode: keep an operational reserve of 0.004500000063 (ordinary maintenance; use --drain to empty the EOA)
+  ERC-20 0x5FC8d32690cc91D4c39d9d3abcBD16989F875707: 100000000000000000000 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   (gas limit 76822)
+  ERC-721 0x0165878A594ca255338adfa4d48449f69242Eb8F #1796790358 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   (gas limit 99590)
+  ERC-721 0x0165878A594ca255338adfa4d48449f69242Eb8F #1796790359 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   (gas limit 99590)
+  ERC-1155 0xa513E6E4b8f2a923D98304ec87F64353C4D5C853 id 1: 5 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   (gas limit 92602)
+  native: balance 20.500057325598706154; token transfers can cost up to 0.000368604005160456; about 20.495150981530017338 would be sent (estimated gas 37740 for a transfer to 0x8E43e4ef90274479C010401435f48bab7A4B6d33, up to 0.00003774000052836 at 1.000000014 gwei max)
+  estimated native balance remaining on the EOA: at least 0.004500000063 (reserve 0.004500000063)
+  The sweep is NOT atomic: each transfer is a separate transaction, and each is verified afterwards. A retry re-plans from the current balances, but is only safe once no earlier sweep transaction is still pending: if a step reports UNKNOWN, nothing further is sent and you must check the EOA's transactions first.
+  asset discovery is not exhaustive: only the listed token contracts/ids and native currency were checked; other assets may remain on the address
+dry run; pass --execute to send
+
+(exit 0)
+
+##### S11f
+$ bunker eoa sweep --token $TOKEN --erc721 $NFT:$NID,$NFT:$((NID+1)) --erc1155 $MULTI:1 --execute      # type yes
+
+sweep 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   mode: keep an operational reserve of 0.004500000063 (ordinary maintenance; use --drain to empty the EOA)
+  ERC-20 0x5FC8d32690cc91D4c39d9d3abcBD16989F875707: 100000000000000000000 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   (gas limit 76822)
+  ERC-721 0x0165878A594ca255338adfa4d48449f69242Eb8F #1796790358 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   (gas limit 99590)
+  ERC-721 0x0165878A594ca255338adfa4d48449f69242Eb8F #1796790359 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   (gas limit 99590)
+  ERC-1155 0xa513E6E4b8f2a923D98304ec87F64353C4D5C853 id 1: 5 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   (gas limit 92602)
+  native: balance 20.500057325598706154; token transfers can cost up to 0.000368604005160456; about 20.495150981530017338 would be sent (estimated gas 37740 for a transfer to 0x8E43e4ef90274479C010401435f48bab7A4B6d33, up to 0.00003774000052836 at 1.000000014 gwei max)
+  estimated native balance remaining on the EOA: at least 0.004500000063 (reserve 0.004500000063)
+  The sweep is NOT atomic: each transfer is a separate transaction, and each is verified afterwards. A retry re-plans from the current balances, but is only safe once no earlier sweep transaction is still pending: if a step reports UNKNOWN, nothing further is sent and you must check the EOA's transactions first.
+  asset discovery is not exhaustive: only the listed token contracts/ids and native currency were checked; other assets may remain on the address
+Sweep to 0x8E43e4ef90274479C010401435f48bab7A4B6d33? (type "yes"):   CONFIRMED     ERC-20 0x5FC8d32690cc91D4c39d9d3abcBD16989F875707: 100000000000000000000  tx 0x5167f898e1401ad2b79a39f28f6379a68d241d43c15051bc1e1436e030cad952
+                exact: the EOA's balance is 0 and the destination received exactly 100000000000000000000
+  CONFIRMED     ERC-721 0x0165878A594ca255338adfa4d48449f69242Eb8F #1796790358  tx 0x043dab97065bae8f5a0b460020868b578838150cc8ded7f0e0ab7eecc402c10e
+                owner is now 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+  CONFIRMED     ERC-721 0x0165878A594ca255338adfa4d48449f69242Eb8F #1796790359  tx 0xc5ff3a9fe0fb26c9e5899e9a99578c59e09567bd090757f3212c1c3e67937039
+                owner is now 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+  CONFIRMED     ERC-1155 0xa513E6E4b8f2a923D98304ec87F64353C4D5C853 id 1: 5  tx 0xb8aa178386f90053c1793c8fa94694dc94f84e98cba2e2b3973e33ba84497263
+                exact: the EOA's balance is 0 and the destination received exactly 5
+  CONFIRMED     native 20.495300470533643989 (gas limit 37740, reserve kept)  tx 0x0034289424010c899fa9aaa5098e60b84eedeb173bec00e11f6e5e36929cfd18
+                the EOA's balance fell by 20.495326320533824939 = value + fee (gas used 25850); the destination balance rose by 20495300470533643989
+sweep complete: every attempted transfer was verified.
+  native balance remaining on the EOA: 0.00451189006334741
+
+(exit 0)
+
+##### S11g
+$ devtools holdings $ACCOUNT $NID $((NID+1)); devtools balances $ACCOUNT $EOA
+
+ERC-20  0x5fc8d32690cc91d4c39d9d3abcbd16989f875707: 100
+ERC-721 0x0165878a594ca255338adfa4d48449f69242eb8f #1796790358: owner 0x8E43e4ef90274479C010401435f48bab7A4B6d33  <- this address
+ERC-721 0x0165878a594ca255338adfa4d48449f69242eb8f #1796790359: owner 0x8E43e4ef90274479C010401435f48bab7A4B6d33  <- this address
+ERC-1155 0xa513e6e4b8f2a923d98304ec87f64353c4d5c853 id 1: 5
+account 0x8E43e4ef90274479C010401435f48bab7A4B6d33
+  native balance (spendable by its calls) 20.544100470533643989
+  EntryPoint deposit (pays UserOperation gas) 0.497646634774633117
+submission EOA 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360
+  native balance 0.00451189006334741
+
+(exit 0)
+
+##### S11i
+$ devtools fund $EOA 1
+bunker eoa sweep --drain                   # dry run: mode DRAIN
+
+sent 1 ETH to 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 in 0x6972a8182b7adc114f7f5b49b0fb650374ec910b326c331086dae10383f7d5e7
+sweep 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   mode: DRAIN (send everything, leave nothing for future gas: use when retiring or replacing this EOA)
+  native: balance 1.00451189006334741; token transfers can cost up to 0; about 1.00447415006281905 would be sent (estimated gas 37740 for a transfer to 0x8E43e4ef90274479C010401435f48bab7A4B6d33, up to 0.00003774000052836 at 1.000000014 gwei max)
+  estimated native balance remaining on the EOA: at least 0
+  The sweep is NOT atomic: each transfer is a separate transaction, and each is verified afterwards. A retry re-plans from the current balances, but is only safe once no earlier sweep transaction is still pending: if a step reports UNKNOWN, nothing further is sent and you must check the EOA's transactions first.
+  asset discovery is not exhaustive: only the listed token contracts/ids and native currency were checked; other assets may remain on the address
+dry run; pass --execute to send
+
+(exit 0)
+
+##### S11j
+$ bunker eoa sweep --drain --execute         # type yes
+
+sweep 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 → 0x8E43e4ef90274479C010401435f48bab7A4B6d33   mode: DRAIN (send everything, leave nothing for future gas: use when retiring or replacing this EOA)
+  native: balance 1.00451189006334741; token transfers can cost up to 0; about 1.00447415006281905 would be sent (estimated gas 37740 for a transfer to 0x8E43e4ef90274479C010401435f48bab7A4B6d33, up to 0.00003774000052836 at 1.000000014 gwei max)
+  estimated native balance remaining on the EOA: at least 0
+  The sweep is NOT atomic: each transfer is a separate transaction, and each is verified afterwards. A retry re-plans from the current balances, but is only safe once no earlier sweep transaction is still pending: if a step reports UNKNOWN, nothing further is sent and you must check the EOA's transactions first.
+  asset discovery is not exhaustive: only the listed token contracts/ids and native currency were checked; other assets may remain on the address
+Sweep to 0x8E43e4ef90274479C010401435f48bab7A4B6d33 (FULL DRAIN)? (type "yes"):   CONFIRMED     native 1.00447415006281905 (gas limit 37740, full drain)  tx 0x06ea388bce66532230c269787c3de3668ac45080e411206224f9e0f29e75fe9b
+                the EOA's balance fell by 1.004500000063 = value + fee (gas used 25850); the destination balance rose by 1004474150062819050
+sweep complete: every attempted transfer was verified.
+  native balance remaining on the EOA: 0.00001189000034741
+
+(exit 0)
+
+##### S11k
+$ devtools fund $EOA 3                       # operational funds again for the remaining steps
+bunker eoa show
+
+sent 3 ETH to 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 in 0x111eaf85edb8d99be66de38f397db31c6092d2be84dbaec01a06d22d539ef338
+submission EOA 0x567c7d0f2C7794a678a56Db9af46bCf8bf16c360 (plaintext)
+balance 3.00001189000034741
+balance 3.00001189000034741 is far above the operational reserve (0.004500000063); this is an ordinary software-key EOA: sweep the excess to the bunker account
+
+(exit 0)
+
+##### S11h
+$ bunker send --to $EOA --value 0.001        # type yes
+
+WARNING: this operation sends native currency, tokens or approvals to the submission EOA 0x567c7d0f2c7794a678a56db9af46bcf8bf16c360. That key is an ordinary software key for paying outer gas only; keep its balance small and never park assets on it. Use `bunker eoa sweep` to bring assets back.
+  [device summary for this command: 1 address derivation(s), 0 signature request(s)]
+error: refusing; add --allow-eoa-recipient if you really mean to fund the submission EOA from the account
+
+(exit 1)

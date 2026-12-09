@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bunker Mode: signing window</title>
+<style>body{font:14px system-ui,sans-serif;max-width:60rem;margin:1rem auto;padding:0 1rem}pre{background:#f4f4f4;padding:.7rem;white-space:pre-wrap;word-break:break-all}button{margin:.3rem .3rem .3rem 0;padding:.4rem .9rem}input,select,textarea{font:12px ui-monospace,monospace}.warn{background:#fff3cd;padding:.6rem}.err{background:#f8d7da;padding:.6rem}[hidden]{display:none}</style></head>
+<body data-state="loading">
+<h1>Bunker Mode: signing window</h1>
+<p>This window owns the whole signing lifecycle: nothing is asked of the device until the signing intent is durably saved, and nothing leaves the browser until the returned signature is durably saved. Do not close it while the device is asking for approval.</p>
+<div id="banner" class="warn" hidden></div>
+<div id="interrupted" class="err" hidden><b>A previous hardware session did not confirm restoration of the device's safety checks.</b><pre id="interrupted-text"></pre><button id="ack-interrupted" disabled>I have checked the device: acknowledge</button></div>
+<pre id="status"></pre>
+<div id="consent" class="warn" hidden><b id="consent-title"></b><ul id="consent-body"></ul><button id="consent-yes">Allow the temporary relaxation</button><button id="consent-no">Cancel</button></div>
+<section id="step-connect"><label>Signer password (software signer only) <input id="password" type="password"></label> <button id="connect">Connect device / unlock signer</button> <button id="release">Release device now</button></section>
+<section id="step-prepare"><button id="prepare">Prepare the operation</button> <button id="abandon">Abandon (sign nothing)</button></section>
+<pre id="review"></pre>
+<section id="export-box" hidden><b>Independent check before signing</b> (exports request no signature, authorise nothing and disclose nothing):<br>
+<label>canonical userOpHash <input id="hash-out" size="70" readonly></label> <button id="export-unsigned" disabled>Export unsigned operation + copy hash</button>
+<pre id="verify-help" hidden></pre></section>
+<div id="exposed-warning" class="warn" hidden><label><input type="checkbox" id="allow-exposed"> I understand: the signing key already has an unresolved signing attempt; signing again adds another signed variant</label></div>
+<section id="step-sign"><button id="sign" disabled>Sign (then approve on the device)</button></section>
+<section id="step-submit"><button id="submit-bundler" disabled>Submit through the bundler</button> <label>Submission EOA password (direct only) <input id="eoa-password" type="password"></label> <button id="submit-direct" disabled>Submit directly (handleOps from the submission EOA)</button>
+<button id="retransmit-direct" disabled>Retransmit the identical outer transaction (no unlock)</button> <button id="replace-outer" disabled>Replace the outer transaction with higher fees (same nonce, needs unlock)</button>
+<br><label><input type="checkbox" id="export-ack"> I understand a SIGNED operation carries a real signature and must not be uploaded anywhere</label> <button id="export-signed" disabled>Export SIGNED operation</button>
+<textarea id="export-out" rows="5" cols="100" readonly></textarea></section>
+<section id="step-deploy" hidden><button id="deploy" disabled>Deploy the account (submission EOA pays)</button> <label>Submission EOA password <input id="deploy-password" type="password"></label></section>
+<div id="persist-fail" class="err" hidden><b>The device signed, but the signature could not be saved.</b> It was NOT submitted anywhere and the device will not be asked again automatically. The key is recorded as possibly exposed. Emergency copy (keep it private; never paste it into a website):<br><textarea id="emergency-sig" rows="3" cols="80" readonly></textarea></div>
+<pre id="result"></pre>
+<script type="module" src="sign.js"></script>
+</body></html>

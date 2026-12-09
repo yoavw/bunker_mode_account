@@ -1,0 +1,174 @@
+{
+  "client": "reth/v2.11.0-9886f25/x86_64-unknown-linux-gnu",
+  "implementation": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "runtimeBytes": 17160,
+  "rows": [
+    {
+      "appFrames": 0,
+      "bytesPerFrame": 0,
+      "totalAppBytes": 0,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 47469,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 1,
+      "bytesPerFrame": 0,
+      "totalAppBytes": 0,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 55464,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 2,
+      "bytesPerFrame": 0,
+      "totalAppBytes": 0,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 63458,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 3,
+      "bytesPerFrame": 0,
+      "totalAppBytes": 0,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 71502,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 4,
+      "bytesPerFrame": 0,
+      "totalAppBytes": 0,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 79569,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 5,
+      "bytesPerFrame": 0,
+      "totalAppBytes": 0,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 87660,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 6,
+      "bytesPerFrame": 0,
+      "totalAppBytes": 0,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 95774,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 8,
+      "bytesPerFrame": 0,
+      "totalAppBytes": 0,
+      "kind": "typed",
+      "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+    },
+    {
+      "appFrames": 1,
+      "bytesPerFrame": 1000,
+      "totalAppBytes": 1000,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 56771,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 1,
+      "bytesPerFrame": 4000,
+      "totalAppBytes": 4000,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 58608,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 1,
+      "bytesPerFrame": 8000,
+      "totalAppBytes": 8000,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 61244,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 1,
+      "bytesPerFrame": 16000,
+      "totalAppBytes": 16000,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 66805,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 4,
+      "bytesPerFrame": 1000,
+      "totalAppBytes": 4000,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 84969,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 4,
+      "bytesPerFrame": 2000,
+      "totalAppBytes": 8000,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 87611,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 2,
+      "bytesPerFrame": 4000,
+      "totalAppBytes": 8000,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 69969,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 4,
+      "bytesPerFrame": 4000,
+      "totalAppBytes": 16000,
+      "kind": "typed",
+      "included": true,
+      "verifyExecUsed": 93153,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 4,
+      "bytesPerFrame": 8000,
+      "totalAppBytes": 32000,
+      "kind": "typed",
+      "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+    },
+    {
+      "appFrames": 0,
+      "bytesPerFrame": 0,
+      "totalAppBytes": 0,
+      "kind": "personal",
+      "included": true,
+      "verifyExecUsed": 47486,
+      "rotationExecUsed": 35022
+    },
+    {
+      "appFrames": 4,
+      "bytesPerFrame": 1000,
+      "totalAppBytes": 4000,
+      "kind": "personal",
+      "included": true,
+      "verifyExecUsed": 84989,
+      "rotationExecUsed": 35022
+    }
+  ]
+}

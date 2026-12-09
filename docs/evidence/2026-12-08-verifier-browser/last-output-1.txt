@@ -1,0 +1,23 @@
+== Operation ==
+sender            0xAABE30235e750c3E7a5cA25D814A575C19835B24
+nonce             16 (lane 0, sequence 16)
+gas               verification 120000, call 96091, preVerification 57316
+fees              maxFeePerGas 1.000000014 gwei, priority 1 gwei; worst-case cost 0.000273407003827698
+
+== Four different values (do not confuse them) ==
+(a) canonical userOpHash (EIP-712, EntryPoint v0.9)   0x07857bfe05b23d4e6b31d30b048de6f3bc7a67812710b1845d1c58aa9a188110
+      domain separator 0xa26f5da094bfa72a796159111dd9952e5e72774987daab60609bd4e63ecaef79
+      struct hash      0x8a8c9c673300dbf6b6600e9ffc17efcf740a59a3e0576609cd26d9f73a28b814
+      two independent computations AGREE
+(b) message handed to personal_sign (what a hardware wallet displays: 32 raw bytes, NOT the operation)  0x07857bfe05b23d4e6b31d30b048de6f3bc7a67812710b1845d1c58aa9a188110
+(c) resulting EIP-191 digest that is actually signed for v 31/32   0xa9272c315412bf2ab190d44e18ea5fd499a284be8979b3d2b33b9175fa3e37e6
+(d) recovered signer   n/a (no signature present)
+
+== Execution ==
+REPLACEMENT SIGNING KEY  0x751Abf15Cbabd4600Ed36e3cA2e56ab7956Da085
+call 0  SECURITY: retireKeys permanently retires 0x00000000000000000000000000000000000f00D1
+
+== Findings ==
+CRITICAL REPLACEMENT SIGNING KEY: 0x751Abf15Cbabd4600Ed36e3cA2e56ab7956Da085 will become the active key and the authenticating key will be retired. Confirm this address independently.
+CRITICAL call 0: retireKeys permanently retires 0x00000000000000000000000000000000000f00D1; if it retires the replacement signer or every key you control the account is locked out
+WARNING  no --expected-next supplied: the replacement signer was not checked against an independently obtained address

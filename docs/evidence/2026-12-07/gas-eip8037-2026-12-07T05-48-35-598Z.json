@@ -1,0 +1,110 @@
+{
+ "client": "reth/v2.11.0-9886f25/x86_64-unknown-linux-gnu",
+ "note": "true minimum verificationGasLimit (to 1000 gas): ERC-4337 rotation through EntryPoint.handleOps via eth_call, EIP-8037 state-gas schedule (reth bogota-devnet-2); deployment gas = gasUsed of the creation transaction on this client (includes code-deposit state gas)",
+ "implementations": {
+  "minimal": {
+   "implementation": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+   "factory": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+   "runtimeBytes": 8247,
+   "deployGasUsed": {
+    "implementation": "13062409",
+    "factory": "3165620"
+   }
+  },
+  "native": {
+   "implementation": "0x68b1d87f95878fe05b998f19b66f4baba5de1aed",
+   "factory": "0x3aa5ebb10dc797cac828524e59a333d0a371443c",
+   "runtimeBytes": 17158,
+   "deployGasUsed": {
+    "implementation": "27199404",
+    "factory": "3165620"
+   }
+  }
+ },
+ "results": [
+  {
+   "implementation": "minimal",
+   "counterfactual": false,
+   "signature": "typed",
+   "retiredInExecution": 0,
+   "trueMinimum": 269652
+  },
+  {
+   "implementation": "minimal",
+   "counterfactual": false,
+   "signature": "typed",
+   "retiredInExecution": 4,
+   "trueMinimum": 269652
+  },
+  {
+   "implementation": "minimal",
+   "counterfactual": false,
+   "signature": "personal",
+   "retiredInExecution": 0,
+   "trueMinimum": 269652
+  },
+  {
+   "implementation": "minimal",
+   "counterfactual": true,
+   "signature": "typed",
+   "retiredInExecution": 0,
+   "trueMinimum": 884296
+  },
+  {
+   "implementation": "minimal",
+   "counterfactual": true,
+   "signature": "typed",
+   "retiredInExecution": 4,
+   "trueMinimum": 884296
+  },
+  {
+   "implementation": "minimal",
+   "counterfactual": true,
+   "signature": "personal",
+   "retiredInExecution": 0,
+   "trueMinimum": 884296
+  },
+  {
+   "implementation": "native",
+   "counterfactual": false,
+   "signature": "typed",
+   "retiredInExecution": 0,
+   "trueMinimum": 269652
+  },
+  {
+   "implementation": "native",
+   "counterfactual": false,
+   "signature": "typed",
+   "retiredInExecution": 4,
+   "trueMinimum": 269652
+  },
+  {
+   "implementation": "native",
+   "counterfactual": false,
+   "signature": "personal",
+   "retiredInExecution": 0,
+   "trueMinimum": 269652
+  },
+  {
+   "implementation": "native",
+   "counterfactual": true,
+   "signature": "typed",
+   "retiredInExecution": 0,
+   "trueMinimum": 884296
+  },
+  {
+   "implementation": "native",
+   "counterfactual": true,
+   "signature": "typed",
+   "retiredInExecution": 4,
+   "trueMinimum": 885026
+  },
+  {
+   "implementation": "native",
+   "counterfactual": true,
+   "signature": "personal",
+   "retiredInExecution": 0,
+   "trueMinimum": 884296
+  }
+ ]
+}

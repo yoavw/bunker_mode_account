@@ -1,0 +1,188 @@
+{
+  "env": {
+    "client": "dd00cefcf2ed",
+    "clientVersion": "reth/v2.11.0-9886f25/x86_64-unknown-linux-gnu",
+    "chainId": 1337,
+    "contracts": {
+      "helper": "0x720472c8ce72c2a2d711333e064abd3e6bbeadd3",
+      "impl": "0xe8d2a1e88c91dcd5433208d4152cc4f399a7e91d",
+      "proxy": "0x5067457698fd6fa1c6964e416b3f42713513b3dd"
+    }
+  },
+  "results": [
+    {
+      "id": "F0-TXPARAM",
+      "title": "TXPARAM opcode outside a frame transaction (eth_call and mined legacy tx)",
+      "ethCallReverted": true,
+      "minedStatus": "reverted",
+      "verdict": "PASS",
+      "note": "Execution reverted with reason: helper failed."
+    },
+    {
+      "id": "F0-FRAMEPARAM",
+      "title": "FRAMEPARAM opcode outside a frame transaction (eth_call and mined legacy tx)",
+      "ethCallReverted": true,
+      "minedStatus": "reverted",
+      "verdict": "PASS",
+      "note": "Execution reverted with reason: helper failed."
+    },
+    {
+      "id": "F0-APPROVE",
+      "title": "APPROVE opcode outside a frame transaction (eth_call and mined legacy tx)",
+      "ethCallReverted": true,
+      "minedStatus": "reverted",
+      "verdict": "PASS",
+      "note": "Execution reverted with reason: approve halted."
+    },
+    {
+      "id": "F1",
+      "title": "VERIFY(proxy.verifyProbeReturns -> delegatecall helper -> APPROVE(3)) accepted by the node public-mempool policy and included; SENDER(record) read the frame context through the same helper",
+      "accepted": true,
+      "included": true,
+      "frameReceipts": [
+        {
+          "status": "0x1",
+          "gasUsed": "0x23d7",
+          "executionGasUsed": "0x23d7",
+          "stateGasUsed": "0x0",
+          "logs": []
+        },
+        {
+          "status": "0x1",
+          "gasUsed": "0xbece5",
+          "executionGasUsed": "0x17765",
+          "stateGasUsed": "0xa7580",
+          "logs": []
+        }
+      ],
+      "payer": "0x5067457698fd6fa1c6964e416b3f42713513b3dd",
+      "decoded": {
+        "sender": "0x5067457698fd6fa1c6964e416b3f42713513b3dd",
+        "nonce": "1",
+        "frameCount": 2,
+        "currentIndex": 1,
+        "blobCount": 0,
+        "txType": 6,
+        "flags0": 3,
+        "flags1": 0,
+        "mode0": 1,
+        "mode1": 2,
+        "status0": 1,
+        "exec0": "300000",
+        "stateLimit1": "800000"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "F2",
+      "title": "VERIFY whose implementation REVERTS after the helper returned from APPROVE: included => APPROVE ended the whole VERIFY frame; refused => execution continued in the enclosing implementation and its revert discarded the approval",
+      "accepted": false,
+      "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed",
+      "finding": "APPROVE exits only the delegatecall sub-frame; the enclosing code continues; a later revert in the VERIFY frame discards the approval and invalidates the transaction",
+      "verdict": "PASS"
+    },
+    {
+      "id": "F3",
+      "title": "APPROVE via CALL (not DELEGATECALL) must not approve: transaction must be refused or not included",
+      "accepted": false,
+      "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed",
+      "verdict": "PASS"
+    },
+    {
+      "id": "F4",
+      "title": "SENDER frame reverts after approval: transaction included, counter unchanged",
+      "accepted": true,
+      "included": true,
+      "frameReceipts": [
+        {
+          "status": "0x1",
+          "gasUsed": "0x23d7",
+          "executionGasUsed": "0x23d7",
+          "stateGasUsed": "0x0",
+          "logs": []
+        },
+        {
+          "status": "0x0",
+          "gasUsed": "0xb63",
+          "executionGasUsed": "0xb63",
+          "stateGasUsed": "0x0",
+          "logs": []
+        }
+      ],
+      "counterUnchanged": true,
+      "verdict": "PASS"
+    },
+    {
+      "id": "F5",
+      "title": "SENDER frame out of gas: transaction still valid and included; frame status 0",
+      "accepted": true,
+      "included": true,
+      "frameReceipts": [
+        {
+          "status": "0x1",
+          "gasUsed": "0x23d7",
+          "executionGasUsed": "0x23d7",
+          "stateGasUsed": "0x0",
+          "logs": []
+        },
+        {
+          "status": "0x0",
+          "gasUsed": "0x240ed",
+          "executionGasUsed": "0x240ed",
+          "stateGasUsed": "0x0",
+          "logs": []
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "F6",
+      "title": "VERIFY frame without APPROVE: transaction must not be included",
+      "accepted": false,
+      "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed",
+      "verdict": "PASS"
+    },
+    {
+      "id": "F7",
+      "title": "SENDER frame before the VERIFY frame: transaction must not be included",
+      "accepted": false,
+      "error": "-32000 EIP-8141 public mempool policy: unrecognized validation prefix",
+      "verdict": "PASS"
+    },
+    {
+      "id": "F8",
+      "title": "state gas: a new storage slot costs exactly 97,920 state gas (64 bytes x 1530); an overwrite costs none; one gas short => the frame halts and burns (almost) all its execution gas",
+      "rows": [
+        {
+          "label": "new slot, generous limit",
+          "limit": "1000000",
+          "status": "0x1",
+          "executionGasUsed": 13538,
+          "stateGasUsed": 97920
+        },
+        {
+          "label": "same slot again (overwrite)",
+          "limit": "1000000",
+          "status": "0x1",
+          "executionGasUsed": 3538,
+          "stateGasUsed": 0
+        },
+        {
+          "label": "new slot, limit 97,919 (one gas short)",
+          "limit": "97919",
+          "status": "0x0",
+          "executionGasUsed": 196912,
+          "stateGasUsed": 0
+        },
+        {
+          "label": "new slot, limit 97,920 (exact)",
+          "limit": "97920",
+          "status": "0x1",
+          "executionGasUsed": 13538,
+          "stateGasUsed": 97920
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ]
+}

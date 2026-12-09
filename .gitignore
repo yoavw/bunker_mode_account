@@ -1,0 +1,26 @@
+node_modules/
+dist/
+reports/
+*.log
+.env
+__pycache__/
+.venv/
+.bunker-dev/
+packages/verifier/browser-test/last-output-*.txt
+contracts/broadcast/
+packages/extension/dist-test/
+
+# local secrets / state: never commit (see SECURITY.md)
+.env.*
+*.mnemonic
+*.keystore
+*.pem
+*.key
+.bunker-dev/
+bunker-home/
+*.journal.jsonl
+*-profile/
+chrome-profile*/
+.DS_Store
+*.tar.gz
+*.bundle

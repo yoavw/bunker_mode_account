@@ -1,0 +1,4 @@
+# Ledger devices (vendor 2c97): grant the logged-in desktop user access.
+# Based on LedgerHQ/udev-rules; verify against the current upstream file.
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="2c97", TAG+="uaccess", TAG+="udev-acl"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2c97", TAG+="uaccess", TAG+="udev-acl"

@@ -1,0 +1,41 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+# vm.startDebugTraceRecording (ERC-7562 trace tests) needs a tracer: verbosity 3 enables it
+verbosity = 3
+# Match the EntryPoint v0.9.0 build settings so gas numbers are comparable.
+via_ir = true
+optimizer = true
+optimizer_runs = 1000000
+bytecode_hash = "none"
+# read-only access for shared cross-implementation test vectors
+fs_permissions = [{ access = "read", path = "../packages/core/test/vectors" }, { access = "read", path = "src/native/yul" }]
+remappings = [
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+  "account-abstraction/=lib/account-abstraction/contracts/",
+  "forge-std/=lib/forge-std/src/",
+]
+
+[profile.bench]
+# gas benchmarks: each top-level call is a separate transaction (accurate storage pricing)
+isolate = true
+
+[profile.default.fuzz]
+runs = 1024
+
+[profile.default.invariant]
+runs = 256
+depth = 64
+
+# forge 1.10's post-build lint step crashes on the Yul helper (src/native/yul, optional native extension) and makes `forge build` exit 1 although
+# compilation succeeded; lint is not part of the build. (Cosmetic: no bytecode is affected.)
+[lint]
+lint_on_build = false
+
+[fmt]
+line_length = 120

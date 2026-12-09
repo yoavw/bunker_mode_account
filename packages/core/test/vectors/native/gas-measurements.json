@@ -1,0 +1,28 @@
+{
+ "note": "True minimum verificationGasLimit by binary search; software test keys only. Prague: geth 1.17.11 dev chain, canonical EntryPoint v0.9.0, Rundler v0.11.0 environment (tests/bundler, 2026-12-07; counterfactual = twin-account simulation). EIP-8037: reth bogota-devnet-2 9886f25 (tests/native/test/measure-4337-gas.mjs, resolution 1,000 gas). Validation does a fixed amount of work: one measurement per case (retireKeys runs in execution). Re-measure for every account version and gas schedule.",
+ "implementation": "native",
+ "prague": {
+  "deployed": {
+   "trueMinimum": 74740,
+   "localSimulation": 74740,
+   "bundlerEstimate": 85966
+  },
+  "counterfactual": {
+   "trueMinimum": 256488
+  }
+ },
+ "eip8037": {
+  "deployed": {
+   "trueMinimum": 269652
+  },
+  "counterfactual": {
+   "trueMinimum": 885026
+  },
+  "recoveryVerification": [
+   {
+    "retiredKeys": 4,
+    "trueMinimum": 269652
+   }
+  ]
+ }
+}

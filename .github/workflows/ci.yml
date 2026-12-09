@@ -1,0 +1,42 @@
+# CI for the public repository. It runs from a clean checkout with submodules and uses ONLY tracked files (no local state, no ignored directories, no secrets).
+# Docker-based dev-chain suites (geth + Rundler, real Chromium) are NOT run here; see docs/DEV_ENVIRONMENT.md. This workflow has not yet been run on GitHub:
+# action major versions and the Foundry version were checked against the published releases, not by a run.
+name: ci
+on: { push: { branches: [main] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  typescript:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: recursive }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --include=dev
+      - run: npm run build
+      - run: npm test
+      - run: (cd packages/extension && node build.mjs)
+      - run: (cd packages/verifier && npm run build:html)
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: recursive }
+      - uses: foundry-rs/foundry-toolchain@v1
+        with: { version: v1.10.1 }
+      - run: (cd contracts && forge build && forge test)
+  erc4337-only:
+    # the ERC-4337-only tree (every native/ directory removed) builds and passes, including the independent Python signature-vector check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: recursive }
+      - uses: foundry-rs/foundry-toolchain@v1
+        with: { version: v1.10.1 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.12' }
+      - run: pip install 'eth-hash[pycryptodome]==0.8.0' 'eth-keys==0.8.0'
+      - run: npm ci --include=dev
+      - run: bash scripts/check-native-removal.sh

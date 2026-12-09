@@ -1,0 +1,37 @@
+{
+  "name": "@bunker/signer-trezor",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Trezor signer for Bunker Mode on @trezor/transport-common + @trezor/protobuf (MIT). No @trezor/connect, no Trezor Suite, no vendor-hosted code.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./dist/src/index.js",
+    "./node": "./dist/src/node.js",
+    "./browser": "./dist/src/browser.js",
+    "./testing": "./dist/src/testing/fake-trezor.js"
+  },
+  "dependencies": {
+    "@trezor/protobuf": "10.0.1",
+    "@trezor/transport-common": "10.0.1",
+    "buffer": "6.0.3",
+    "usb": "2.19.2",
+    "events": "3.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.0",
+    "typescript": "5.9.3",
+    "viem": "2.58.10",
+    "@types/w3c-web-usb": "1.0.14",
+    "esbuild": "0.25.0"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "tsc -p . && node --test dist/test/*.test.js",
+    "bundle-check": "npm run build && node scripts/bundle-check.mjs"
+  }
+}

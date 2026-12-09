@@ -1,0 +1,25 @@
+{
+  "name": "bunker-wallet-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "End-to-end tests of @bunker/wallet against the dev chain + Rundler (software test seed; no hardware).",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@bunker/core": "0.0.1",
+    "@bunker/wallet": "0.0.1",
+    "viem": "2.58.10",
+    "@bunker/verifier": "0.0.1",
+    "@scure/bip39": "1.6.0",
+    "fake-indexeddb": "6.0.1"
+  },
+  "scripts": {
+    "e2e": "node e2e.mjs",
+    "e2e:sweep": "node sweep-e2e.mjs",
+    "e2e:mempool": "node mempool-e2e.mjs",
+    "e2e:cli": "node cli-e2e.mjs",
+    "e2e:concurrency": "node concurrency-e2e.mjs",
+    "e2e:hardware-ux": "node hardware-ux-e2e.mjs",
+    "e2e:recovery": "node recovery-e2e.mjs"
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "when": "2026-12-08T19:23:52.093Z",
+  "results": [
+    {
+      "id": "E2",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "E3",
+      "verdict": "SKIPPED",
+      "why": "the dev chain is already running in this rehearsal; env:up recreates it (that is the reset path)"
+    },
+    {
+      "id": "E4",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "E4b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S1",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S2a",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S2b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S3a",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S3b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S3c",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S3d",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S3e",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S3f",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S3g",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S3h",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S4",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S4b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S4c",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S5a",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S5b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S5c",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S5d",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S5e",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S5f",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S5g",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6a",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6c",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6d",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6e",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6f",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6g",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6h",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6i",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6j",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S6k",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S7a",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S7b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S7c",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8a",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8c",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8d",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8e",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8f",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8g",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8h",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8i",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8j",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8k",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8l",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8m",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8n",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8o",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8p",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8q",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S8r",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S9a",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S9b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S9c",
+      "verdict": "SKIPPED",
+      "why": "manual: opens a browser"
+    },
+    {
+      "id": "S9d",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S10a",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S10b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S10c",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S10d",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S10e",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S10f",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11a",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11c",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11d",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11e",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11f",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11g",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11i",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11j",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11k",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11h",
+      "verdict": "PASS",
+      "problems": []
+    }
+  ]
+}

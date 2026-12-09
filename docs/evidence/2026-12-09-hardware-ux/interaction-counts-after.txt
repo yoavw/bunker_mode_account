@@ -1,0 +1,9 @@
+CLI <repo>/packages/cli/dist/src/main.js
+deploy                                 2 derivation(s), 0 signature request(s)
+rotate (first ordinary operation)      1 derivation(s), 1 signature request(s)
+rotate (steady state)                  1 derivation(s), 1 signature request(s)
+keys add --key next                    2 derivation(s), 1 signature request(s)
+keys list                              no device contact (no summary line)
+keys list --verbose                    no device contact (no summary line)
+status                                 no device contact (no summary line)
+ops                                    no device contact (no summary line)

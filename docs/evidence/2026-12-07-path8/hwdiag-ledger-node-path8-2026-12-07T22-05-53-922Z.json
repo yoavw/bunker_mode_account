@@ -1,0 +1,155 @@
+{
+  "schema": "bunker-hw-diagnostics/v2",
+  "tool": {
+    "name": "bunker-hw-diagnostics",
+    "version": "0.2.0"
+  },
+  "createdAt": "2026-12-07T22:05:11.713Z",
+  "resultType": "physical-device",
+  "suite": "path8",
+  "family": "ledger",
+  "transport": "node-hid (USB HID)",
+  "environment": "node v22.22.1 linux",
+  "userSupplied": {},
+  "selection": {
+    "only": [],
+    "skip": []
+  },
+  "device": {
+    "model": "nanoS",
+    "productName": "Ledger Nano S",
+    "appName": "Ethereum",
+    "appVersion": "1.16.0",
+    "blindSigningEnabled": false,
+    "ethAppConfigVersion": "1.16.0",
+    "firmware": "not exposed while an app is open; supply --firmware from Ledger Live > My Ledger"
+  },
+  "counts": {
+    "pass": 4
+  },
+  "outcomes": {
+    "ok": 3,
+    "signed_and_verified": 1
+  },
+  "saltNote": "addrFingerprint = first 4 bytes of keccak256(salt||address); salt is per-run and not included, so fingerprints cannot be reversed or matched to public addresses.",
+  "tests": [
+    {
+      "id": "host.preflight",
+      "group": "host",
+      "title": "host prerequisites and local signature-verification self-test",
+      "status": "pass",
+      "outcome": "ok",
+      "details": {
+        "verificationChecks": 4
+      }
+    },
+    {
+      "id": "device.info",
+      "group": "device",
+      "title": "device detection",
+      "status": "pass",
+      "durationMs": 110,
+      "details": {
+        "model": "nanoS",
+        "productName": "Ledger Nano S",
+        "appName": "Ethereum",
+        "appVersion": "1.16.0",
+        "blindSigningEnabled": false,
+        "ethAppConfigVersion": "1.16.0",
+        "firmware": "not exposed while an app is open; supply --firmware from Ledger Live > My Ledger"
+      },
+      "outcome": "ok"
+    },
+    {
+      "id": "derive.path8",
+      "group": "path8",
+      "title": "derive m/44'/60'/0'/8888'/1'/0'/0'/0'",
+      "conditions": {
+        "blindSigning": "off"
+      },
+      "status": "pass",
+      "path": "m/44'/60'/0'/8888'/1'/0'/0'/0'",
+      "note": "spec v2 shape, test slot 8888",
+      "confirmation": {
+        "required": false
+      },
+      "devicePrompts": [],
+      "automatic": {
+        "source": "not_exposed",
+        "family": "ledger"
+      },
+      "addrFingerprint": "046d496a",
+      "realWalletPath": false,
+      "observed": {
+        "screens": 0,
+        "confirmations": 0
+      },
+      "durationMs": 9336,
+      "outcome": "ok"
+    },
+    {
+      "id": "sign.test.family8.personal.digest32",
+      "group": "path8",
+      "title": "personal.digest32 @ m/44'/60'/family'/8888'/chain'/index'/role'/key'",
+      "conditions": {
+        "blindSigning": "off"
+      },
+      "path": "m/44'/60'/0'/8888'/1'/0'/0'/0'",
+      "messageKind": "personal",
+      "messageLabel": "32-byte digest as raw bytes",
+      "confirmation": {
+        "required": true
+      },
+      "devicePrompts": [],
+      "signMs": 10221,
+      "signature": {
+        "produced": true
+      },
+      "localVerification": "ok",
+      "automatic": {
+        "source": "not_exposed",
+        "family": "ledger"
+      },
+      "signatureVerifiedAgainstDerivedAddress": true,
+      "observed": {
+        "display": "hex-message",
+        "screens": 7,
+        "confirmations": 7
+      },
+      "status": "pass",
+      "durationMs": 20641,
+      "outcome": "signed_and_verified"
+    }
+  ],
+  "analysis": {
+    "pathAcceptance": [
+      {
+        "id": "path8",
+        "path": "m/44'/60'/0'/8888'/1'/0'/0'/0'",
+        "result": "accepted_silently",
+        "prompts": []
+      }
+    ],
+    "signing": [
+      {
+        "id": "sign.test.family8.personal.digest32",
+        "status": "pass",
+        "outcome": "signed_and_verified",
+        "verified": true,
+        "localVerification": "ok",
+        "display": "hex-message",
+        "observed": {
+          "display": "hex-message",
+          "screens": 7,
+          "confirmations": 7
+        },
+        "devicePrompts": [],
+        "signMs": 10221,
+        "conditions": {
+          "blindSigning": "off"
+        }
+      }
+    ],
+    "rotation": []
+  }
+}

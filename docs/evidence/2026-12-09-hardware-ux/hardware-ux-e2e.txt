@@ -1,0 +1,36 @@
+PASS H0 setup: account deployed with the software signer; the device is released right after the two addresses are derived (before the review)
+PASS H1 ordinary operation: ONE live address derivation and ONE signature request (was two derivations: the probe of the next index plus the replacement)
+PASS H2 the device is released after the signature and BEFORE the submission and the confirmation wait (a Trezor would be back in Strict before any network activity); the signature was persisted first
+PASS H2b the review says the signing key comes from a local record (the signature must recover to it) and the replacement was derived live in this command
+PASS H3 steady state: again one derivation and one signature request
+PASS H4 keys add --key next: the added key was derived in this command, so the review says so (no "EXTERNALLY SUPPLIED", no "not controlled by this wallet"); two derivations, one signature; included
+PASS H4b the key added by that command is recorded locally (so a later listing needs no device)
+PASS H5 retire a locally recorded key in a later command: labelled "locally recorded association; NOT re-derived in this command" (neither external nor live)
+PASS H6 a genuinely external address is still flagged as EXTERNALLY SUPPLIED (the warning is not suppressed for addKeys/retireKeys in general)
+PASS H7 keys list works with NO hardware and no mnemonic (signer configured as a Ledger that is not connected): authoritative states, associations labelled as local records, no device summary
+PASS H8 keys list --verbose, status and the scripting form also need no hardware
+PASS H9 --rederive is the explicit way to contact the device: with none connected it fails instead of silently falling back to records
+PASS H10 an active key without a local association is reported as "NO derivation path known locally" with the explicit discovery option (not as foreign, not as controlled)
+PASS H11 --rederive derives on the device, finds the unassociated key by the bounded scan, labels associations as re-derived just now, and records them
+PASS H12 wrong seed/passphrase: --rederive reports every MISMATCH against the local records, exits non-zero, and changes nothing
+PASS H13 keys prederive: one session, the identity anchor re-derived and matched, 3 public addresses derived, NO signature requested; stored bound to the wallet identity; says they are not reserved/authorised/evidence
+PASS H13b prepared addresses are kept apart from the recorded ones (they never enter `addresses`, so they cannot be mistaken for keys the wallet has used) and no reservation was created
+PASS H14 keys list shows the prepared addresses as prepared (not reserved, not authorised, not evidence of non-use)
+PASS H15 prederive with a different seed/passphrase: refused at the identity anchor ("different seed, passphrase or device"), nothing written
+PASS H16 prepared addresses bound to another account are ignored and reported (wallet-identity mismatch)
+PASS H16b the same for another chain id
+PASS H17 a corrupted prepared address is never used to authorise a key: the replacement is derived live, the disagreement is a fail-closed error, nothing is signed or submitted
+PASS H18 with intact prepared addresses an ordinary operation still derives its replacement LIVE (1 derivation, 1 signature); the prepared address is not reserved and does not block it
+PASS H18b prederive --clear removes them
+PASS H19 the device answers with a signature from another key: fail closed ("NOT FROM THE EXPECTED KEY"), nothing submitted, no other signer or path tried, the signing is recorded (key POSSIBLY EXPOSED, attempt "unusable")
+PASS H20 wrong seed/passphrase for an ordinary operation: the signature does not recover to the recorded signing key, nothing is submitted
+PASS H21 if closing the device session / restoring safety FAILS after signing, the signature is already persisted: the failure is reported prominently, submission still happens, the operation is included and recorded as signed (not as an unknown signing)
+  (the retry produced the IDENTICAL userOpHash, as on the physical devices)
+PASS H22a a retry after a definitive rejection (released, recorded replacement) still costs ONE derivation and one signature request, not a wasted probe
+PASS H22 rejection then identical-hash retry then disconnection: ONE operation lists BOTH attempts, in order, with different outcomes
+PASS H22b the concise view shows the CURRENT state (signing_unresolved) and points to the per-attempt history
+PASS H23 the possibly exposed signer is rotated explicitly (warning shown, a new operation, included)
+PASS H24 after the rotation is confirmed the uncertain operation is void_signer_retired, and the history still distinguishes the rejection from the uncertain attempt
+PASS H24b keys list uses the user-facing exposure wording
+
+33 PASS, 0 FAIL

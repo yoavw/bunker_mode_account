@@ -1,0 +1,27 @@
+{
+  "name": "@bunker/core",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Bunker Mode shared library core: key-derivation specification v2, ERC-4337 v0.9 UserOperation packing and hashing. No UI, no transport, no secrets.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./dist/src/index.js",
+    "./native": "./dist/src/native/index.js"
+  },
+  "dependencies": {
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "tsc -p . && node --test"
+  }
+}

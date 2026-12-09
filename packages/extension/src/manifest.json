@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Bunker Mode wallet (milestone 1)",
+  "version": "0.1.0",
+  "description": "Bunker Mode ERC-4337 account wallet: shared wallet core, dedicated signing window, IndexedDB journal, password-protected submission-EOA vault. Development use; not audited.",
+  "action": { "default_popup": "popup.html", "default_title": "Bunker Mode" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["alarms", "storage", "unlimitedStorage"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" }
+}

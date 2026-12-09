@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bunker Mode wallet</title>
+<style>body{font:14px system-ui,sans-serif;max-width:70rem;margin:1rem auto;padding:0 1rem}fieldset{margin:1rem 0}pre{background:#f4f4f4;padding:.7rem;white-space:pre-wrap;word-break:break-all}label{display:inline-block;margin:.2rem .6rem .2rem 0}input,select,textarea{font:12px ui-monospace,monospace}button{margin:.2rem}.warn{background:#fff3cd;padding:.6rem}.err{background:#f8d7da;padding:.6rem}[hidden]{display:none}</style></head>
+<body data-state="loading">
+<h1>Bunker Mode wallet <small>(milestone 1: Chromium, development use)</small></h1>
+<p><b>Engineering test harness: not a finished wallet. Not audited. Use a local development chain.</b> Physical Trezor Model T and Ledger Nano S+ runs of the browser flow were performed by the maintainer (see docs/HARDWARE_COMPATIBILITY.md); direct submission and rejection/disconnection handling were not exercised on hardware in the browser. Signing happens in a separate signing window; this page never holds a signer. One wallet identity per installation, fixed at initialisation.</p>
+<div id="recovery" class="err" hidden><h2>RECOVERY REQUIRED: nothing can be signed</h2><pre id="recovery-text"></pre>
+<p>An empty or missing journal is NOT evidence that no key ever signed. Options, in order: (1) restore the journal from YOUR latest export (below); (2) if no export at least as new as the history this installation recorded exists, do not use this wallet's keys again: use the independent recovery tool to move the funds to a new account (index) and start a new wallet in a fresh browser profile. This page cannot protect against the loss of ALL extension storage, a coordinated rollback of the journal and its witness, or another installation that signed with the same keys.</p>
+<button id="dump-remains">Show what remains of the damaged journal database (export it before replacing it)</button>
+<label><input type="checkbox" id="replace-damaged"> I exported what remains; replace the damaged journal database</label><br>
+<textarea id="restore-text" rows="5" cols="110" placeholder="paste the journal export (one JSON entry per line)"></textarea><br><button id="restore">Restore the journal from this export</button><pre id="restore-result"></pre></div>
+<div id="interrupted" class="warn" hidden><b>A previous hardware session did not confirm restoration of the device's safety checks.</b><pre id="interrupted-text"></pre><button id="ack-interrupted">I have checked the device: acknowledge</button></div>
+<fieldset id="identity-box"><legend>1. Wallet identity (set ONCE; immutable afterwards)</legend>
+<label>chain id <input id="chainId" size="6"></label><label>RPC <input id="rpcUrl" size="28"></label><label>bundler <input id="bundlerUrl" size="28"></label>
+<label>schedule <select id="schedule"><option>prague</option><option>eip8037</option></select></label><label>factory <input id="factory" size="44"></label>
+<label>family <input id="family" size="3" value="0"></label><label>account index <input id="index" size="3" value="0"></label><label>finality depth <input id="finalityDepth" size="3" value="1"></label>
+<label>signer <select id="signer"><option>trezor</option><option>ledger</option><option>software</option></select></label><br>
+<label>trusted account implementation(s), comma separated <input id="implementations" size="60"></label><button id="read-factory">Show what the factory reports (does NOT trust it)</button><br>
+<small>An implementation is trusted only because YOU list it here; the factory's reported implementation must be one of them. The chain is bound by its id AND its genesis block hash, read from the RPC.</small><br>
+<button id="save-draft">Save the form</button> <button id="init-wallet">Initialise the wallet: bind this identity and create its journal</button> <pre id="identity-info"></pre></fieldset>
+<fieldset id="operational-box"><legend>1b. Operational settings (the RPC must serve the bound chain)</legend>
+<label>RPC <input id="op-rpc" size="30"></label><label>bundler <input id="op-bundler" size="30"></label><label>schedule <select id="op-schedule"><option>prague</option><option>eip8037</option></select></label><label>finality depth <input id="op-finality" size="3"></label><label>priority fee gwei <input id="op-priority" size="4"></label><button id="save-operational">Save operational settings</button></fieldset>
+<fieldset><legend>2. Secrets (password-protected vault; PBKDF2-SHA-256 ≥ 600 000 iterations)</legend>
+<label>submission EOA password <input id="eoa-pw" type="password"></label><button id="create-eoa">Create submission EOA</button> <code id="eoa-address"></code><br>
+<label>software signer (development chains only): mnemonic (blank = generate) <input id="mnemonic" size="50"></label><label>password <input id="sw-pw" type="password"></label><button id="create-software">Store software signer</button></fieldset>
+<fieldset id="hw-box"><legend>2b. Hardware (Trezor / Ledger): browser permission only</legend>
+<p><small>Authorize a device here, once per browser profile. This only grants the browser permission: it does not open the device, derive a key, sign, or change any Trezor setting. The signing window later opens an already-authorized device and never shows a chooser.</small></p>
+<button id="hw-auth-trezor">Authorize a Trezor (WebUSB)</button> <button id="hw-auth-ledger">Authorize a Ledger (WebHID)</button> <button id="hw-revoke-trezor">Revoke Trezor permission</button> <button id="hw-revoke-ledger">Revoke Ledger permission</button>
+<pre id="hw-status">checking…</pre></fieldset>
+<fieldset id="dash-box"><legend>Account overview</legend><pre id="dash">(loading)</pre></fieldset>
+<fieldset><legend>3. Account</legend><button id="new-deploy">Derive keys and deploy the account (opens the signing window)</button>
+<label>deposit ETH <input id="deposit-amount" size="6" value="0.5"></label><label>EOA password <input id="deposit-pw" type="password"></label><button id="deposit">Deposit to the EntryPoint</button> <span id="account"></span></fieldset>
+<fieldset><legend>4. New operation (opens the signing window)</legend>
+<label>type <select id="op-type"><option>send</option><option>rotate</option><option>addKey</option><option>retire</option></select></label><label>to / address <input id="op-to" size="44"></label><label>value ETH <input id="op-value" size="8" value="0"></label>
+<button id="new-op">Create the request and open the signing window</button></fieldset>
+<fieldset><legend>5. State and per-operation actions</legend><button id="refresh">Reconcile and refresh</button> <button id="retransmit">Retransmit all signed, not included (bundler, no unlock, no device)</button><pre id="state"></pre>
+<label>EOA transaction hash (deployment / deposit) <input id="eoa-tx-hash" size="70"></label> <button id="eoa-tx-retransmit">Retransmit the identical stored EOA transaction (no unlock)</button><br>
+<label>operation hash <input id="op-hash" size="70"></label> <button id="op-export-unsigned">Export unsigned</button> <label>EOA password <input id="op-submit-pw" type="password"></label> <button id="op-submit-direct">Submit directly (creates the ONE outer transaction; unlock)</button> <button id="op-retransmit-direct">Retransmit the identical outer transaction (no unlock)</button>
+<label>EOA password <input id="op-eoa-pw" type="password"></label> <button id="op-replace-outer">Replace outer transaction (higher fees, same nonce)</button><br>
+<label><input type="checkbox" id="op-export-ack"> I understand a SIGNED export carries a real signature</label> <button id="op-export-signed">Export SIGNED</button> <textarea id="op-export-out" rows="4" cols="100" readonly></textarea></fieldset>
+<fieldset><legend>6. Journal export / import (explicit; validated for this wallet's identity; never overwrites newer history)</legend><button id="export">Export</button><button id="import">Import the text below</button><br><textarea id="journal-text" rows="6" cols="110"></textarea><pre id="import-result"></pre></fieldset>
+<pre id="log"></pre>
+<script type="module" src="app.js"></script>
+</body></html>

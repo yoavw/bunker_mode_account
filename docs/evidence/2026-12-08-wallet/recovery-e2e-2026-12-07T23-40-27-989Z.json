@@ -1,0 +1,33 @@
+{
+  "when": "2026-12-07T23:40:27.990Z",
+  "impl": "0xe38b6847e611e942e6c80ed89ae867f522402e80",
+  "factory": "0x2c8ed11fd7a058096f2e5828799c68be88744e2f",
+  "account": "0x33133e8b1F78592c975f3fC3558479aA2f1deAB5",
+  "results": [
+    {
+      "id": "R1",
+      "title": "scan rebuilds the account address from seed + factory + the salt convention alone (no database) and lists the active keys",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R2",
+      "title": "retire: dedicated operation signed by the emergency key, replacement from a fresh index with a gap, submitted directly, included",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R3",
+      "title": "retirement is confirmed by authoritative keys() reads, observed and finalized (depth heuristic, labelled) reported separately",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R4",
+      "title": "verify (no device, no wallet): the compromised key is retired, the emergency key that signed is retired too (rotated), states read from the chain",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R5",
+      "title": "a second recovery with a fresh state directory (no journal): the emergency key rotated in R2 is found by the scan; retiring an already retired key (2 -> 2) is idempotent; the next replacement comes from a higher fresh index",
+      "verdict": "PASS"
+    }
+  ]
+}

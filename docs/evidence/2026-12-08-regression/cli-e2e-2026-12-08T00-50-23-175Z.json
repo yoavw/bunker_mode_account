@@ -1,0 +1,143 @@
+{
+  "when": "2026-12-08T00:50:23.176Z",
+  "impl": "0x30426d33a78afdb8788597d5bfabdadc3be95698",
+  "factory": "0x85495222fd7069b987ca38c2142732ebbfb7175d",
+  "account": "0x37C5Ba53Cd45A4488d3dbfDFAa1108AD73DBcba3",
+  "results": [
+    {
+      "id": "C1",
+      "title": "init writes the configuration and states the derivation namespace",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C1b",
+      "title": "init refuses a missing gas schedule (no default)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C2",
+      "title": "eoa create: random independent key, warning about unencrypted storage and small balances",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C3",
+      "title": "deploy: keys derived on the signer, account created, both keys read back active",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C4",
+      "title": "deposit from the submission EOA",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C5",
+      "title": "status (cache only, no device) shows the account, deposit and the cached active keys",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C6",
+      "title": "send through the bundler: review shown, signed, accepted, INCLUDED, retirement observed",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C7",
+      "title": "send directly (no bundler): handleOps from the submission EOA, INCLUDED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C8",
+      "title": "send --no-wait leaves a signed operation in the journal",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C9",
+      "title": "ops lists operations; the journal retains every signed operation",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C10",
+      "title": "keys add: review flags SECURITY addKeys; included",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C11",
+      "title": "retiring a key the account does not know is flagged by the key-outcome check or prepared with a SECURITY line",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C15",
+      "title": "a signed operation whose submission failed is kept as unresolved (signature assumed disclosed) and the CLI says how to resend without a new signature",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C16",
+      "title": "replace: fee-only replacement (same nonce, same replacement key, same calls), shows the changed fees, INCLUDED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C17",
+      "title": "the superseded signed variant is not resent once its nonce is consumed / its signer retired (no device involved)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C18",
+      "title": "a settled operation is no longer replaceable",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C19",
+      "title": "direct submission requested on a schedule without a validated outer-gas bound: refused BEFORE the device is asked; nothing is signed",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C20",
+      "title": "with an explicit outer gas limit the direct path is READY and used (no bundler involved: the bundler URL is not contacted for submission)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C21",
+      "title": "bundler-only operation proceeds when the direct fallback is unavailable (no submission EOA) and says so",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C22",
+      "title": "--require-fallback with no usable fallback stops BEFORE signing",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C23",
+      "title": "send --export writes an unsigned operation (no signature field) for the independent verifier and prints the verifier command",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C24",
+      "title": "the CLI export is accepted by the independent verifier (hash computed independently, replacement key shown)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C25",
+      "title": "a definitive rejection on the device: \"no signature was produced\", the key is NOT recorded as exposed",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C26",
+      "title": "a disconnection during signing is an UNKNOWN outcome: the key is recorded as POSSIBLY EXPOSED and the operation as signing_unresolved",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C12",
+      "title": "eoa show: balance advice without a fixed ETH figure",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C13",
+      "title": "eoa sweep is a dry run unless --execute",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C14",
+      "title": "reconcile reports unresolved operations from the journal",
+      "verdict": "PASS"
+    }
+  ]
+}

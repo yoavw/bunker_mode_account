@@ -1,0 +1,114 @@
+{
+ "generator": "foundry cast 1.10.1: cast wallet address --mnemonic <test mnemonic> --mnemonic-derivation-path <path> (independent implementation, Rust coins-bip32). Derivation spec version 2: m/44'/60'/family'/9999'/chain'/index'/role'/key'",
+ "mnemonic": "test test test test test test test test test test test junk",
+ "vectors": [
+  {
+   "family": 0,
+   "chainId": 1,
+   "index": 0,
+   "role": 0,
+   "key": 0,
+   "path": "m/44'/60'/0'/9999'/1'/0'/0'/0'",
+   "address": "0x1634d315c94035573801e09810C0cEb73DA73c2e"
+  },
+  {
+   "family": 0,
+   "chainId": 1,
+   "index": 0,
+   "role": 1,
+   "key": 0,
+   "path": "m/44'/60'/0'/9999'/1'/0'/1'/0'",
+   "address": "0x72522c71a1A0337e9Abcf80848d2121497C40bA7"
+  },
+  {
+   "family": 0,
+   "chainId": 1,
+   "index": 0,
+   "role": 1,
+   "key": 1,
+   "path": "m/44'/60'/0'/9999'/1'/0'/1'/1'",
+   "address": "0x70C46A949636f6fa747f9d72EB3AeaA2B0DFce21"
+  },
+  {
+   "family": 0,
+   "chainId": 1,
+   "index": 0,
+   "role": 0,
+   "key": 5,
+   "path": "m/44'/60'/0'/9999'/1'/0'/0'/5'",
+   "address": "0x0361E1CE9348668c7aE4BE591bb1d3337eAf2576"
+  },
+  {
+   "family": 0,
+   "chainId": 1,
+   "index": 1,
+   "role": 1,
+   "key": 0,
+   "path": "m/44'/60'/0'/9999'/1'/1'/1'/0'",
+   "address": "0x3e82Db0cDcd3DF52cdDe36DEE1C4517304b36181"
+  },
+  {
+   "family": 0,
+   "chainId": 11155111,
+   "index": 3,
+   "role": 1,
+   "key": 100,
+   "path": "m/44'/60'/0'/9999'/11155111'/3'/1'/100'",
+   "address": "0x135Ba9f174F09B0Be614D1f72403d80B14A8E93c"
+  },
+  {
+   "family": 0,
+   "chainId": 42161,
+   "index": 0,
+   "role": 0,
+   "key": 0,
+   "path": "m/44'/60'/0'/9999'/42161'/0'/0'/0'",
+   "address": "0xE5100D6526b3Fe1e5646d9285A42035176B5ac53"
+  },
+  {
+   "family": 0,
+   "chainId": 2147483647,
+   "index": 2147483647,
+   "role": 1,
+   "key": 2147483647,
+   "path": "m/44'/60'/0'/9999'/2147483647'/2147483647'/1'/2147483647'",
+   "address": "0x4F99424979f761a4Ee9D6BF7C2c8E13dc87A5413"
+  },
+  {
+   "family": 1,
+   "chainId": 1,
+   "index": 0,
+   "role": 1,
+   "key": 0,
+   "path": "m/44'/60'/1'/9999'/1'/0'/1'/0'",
+   "address": "0xf0DD9849e118B6271D1FaF0500de8ff53975408d"
+  },
+  {
+   "family": 1,
+   "chainId": 1,
+   "index": 0,
+   "role": 0,
+   "key": 0,
+   "path": "m/44'/60'/1'/9999'/1'/0'/0'/0'",
+   "address": "0x52EDC6085a44a126C25593925399cC45892A09C0"
+  },
+  {
+   "family": 7,
+   "chainId": 1,
+   "index": 2,
+   "role": 1,
+   "key": 3,
+   "path": "m/44'/60'/7'/9999'/1'/2'/1'/3'",
+   "address": "0xfc552a588d34683c84B0bdF5c895eD739d440537"
+  },
+  {
+   "family": 2147483647,
+   "chainId": 1,
+   "index": 0,
+   "role": 1,
+   "key": 0,
+   "path": "m/44'/60'/2147483647'/9999'/1'/0'/1'/0'",
+   "address": "0xA518aE01D963304Aa5B23C16c7dc07A952f1B259"
+  }
+ ]
+}

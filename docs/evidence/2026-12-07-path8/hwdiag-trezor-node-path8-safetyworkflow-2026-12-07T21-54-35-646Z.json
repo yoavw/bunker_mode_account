@@ -1,0 +1,119 @@
+{
+  "schema": "bunker-hw-diagnostics/v2",
+  "tool": {
+    "name": "bunker-hw-diagnostics",
+    "version": "0.2.0"
+  },
+  "createdAt": "2026-12-07T21:54:03.263Z",
+  "resultType": "physical-device",
+  "suite": "path8",
+  "family": "trezor",
+  "transport": "@bunker/signer-trezor (transport-common + protobuf) over node-usb",
+  "environment": "node v22.22.1 linux",
+  "userSupplied": {},
+  "selection": {
+    "only": [],
+    "skip": []
+  },
+  "device": {
+    "model": "T2T1",
+    "vendor": "trezor.io",
+    "firmware": "2.8.1",
+    "safetyChecks": "Strict",
+    "pinProtection": true,
+    "passphraseProtection": true,
+    "unlocked": true,
+    "bootloaderMode": false,
+    "initialized": true,
+    "safetyWorkflowRequested": true
+  },
+  "counts": {
+    "pass": 2,
+    "fail": 1,
+    "not_executable": 2
+  },
+  "outcomes": {
+    "ok": 2,
+    "device_error": 1,
+    "not_run": 2
+  },
+  "safetyWorkflow": {
+    "aborted": "safety_declined"
+  },
+  "saltNote": "addrFingerprint = first 4 bytes of keccak256(salt||address); salt is per-run and not included, so fingerprints cannot be reversed or matched to public addresses.",
+  "tests": [
+    {
+      "id": "host.preflight",
+      "group": "host",
+      "title": "host prerequisites and local signature-verification self-test",
+      "status": "pass",
+      "outcome": "ok",
+      "details": {
+        "verificationChecks": 4
+      }
+    },
+    {
+      "id": "device.info",
+      "group": "device",
+      "title": "device detection",
+      "status": "pass",
+      "durationMs": 480,
+      "details": {
+        "model": "T2T1",
+        "vendor": "trezor.io",
+        "firmware": "2.8.1",
+        "safetyChecks": "Strict",
+        "pinProtection": true,
+        "passphraseProtection": true,
+        "unlocked": true,
+        "bootloaderMode": false,
+        "initialized": true,
+        "safetyWorkflowRequested": true
+      },
+      "outcome": "ok"
+    },
+    {
+      "id": "safety.workflow",
+      "group": "safety-workflow",
+      "title": "temporary safety-check relaxation: consent, apply, use, restore",
+      "status": "fail",
+      "durationMs": 31545,
+      "error": {
+        "category": "unknown",
+        "message": "user declined to relax safety checks; nothing was changed",
+        "sdkCode": "safety_declined",
+        "trezorKind": "safety_declined",
+        "class": "device_error"
+      },
+      "outcome": "device_error"
+    },
+    {
+      "id": "derive.path8",
+      "group": "path8",
+      "title": "derive m/44'/60'/0'/8888'/1'/0'/0'/0'",
+      "status": "not_executable",
+      "reason": "safety workflow: safety_declined",
+      "outcome": "not_run"
+    },
+    {
+      "id": "sign.test.family8.personal.digest32",
+      "group": "path8",
+      "title": "personal.digest32 @ m/44'/60'/family'/8888'/chain'/index'/role'/key'",
+      "status": "not_executable",
+      "reason": "safety workflow: safety_declined",
+      "outcome": "not_run"
+    }
+  ],
+  "analysis": {
+    "pathAcceptance": [],
+    "signing": [
+      {
+        "id": "sign.test.family8.personal.digest32",
+        "status": "not_executable",
+        "outcome": "not_run",
+        "verified": null
+      }
+    ],
+    "rotation": []
+  }
+}

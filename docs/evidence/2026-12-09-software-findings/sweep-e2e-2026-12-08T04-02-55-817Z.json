@@ -1,0 +1,84 @@
+{
+  "results": [
+    {
+      "id": "S0",
+      "title": "a native transfer to the bunker proxy needs more than 21,000 gas (estimated 26192)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S1a",
+      "title": "plan: native gas limit comes from an estimate against the proxy (> 21,000) and the remaining balance is at least the reserve",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S1b",
+      "title": "executed: confirmed, complete, verified by balance change",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S1c",
+      "title": "the proxy received exactly the planned amount; the EOA kept at least the reserve",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S1d",
+      "title": "a second run sends nothing (retry-safe: recomputed from the current balance)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S2",
+      "title": "drain: confirmed; the EOA retains only the unused fee headroom (11890000347410 wei, bound 37740000528360)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S3a",
+      "title": "a reverted native transfer (21,000 gas to the proxy) is reported as REVERTED with the hash, never as sent/mined",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S3b",
+      "title": "the value did not move; the remaining balance is reported",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S4a",
+      "title": "plan lists every asset with an estimated gas limit",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S4b",
+      "title": "all steps confirmed, complete, nothing remaining on the EOA; the proxy holds the ERC-20",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S5a",
+      "title": "partial success is explicit: the ERC-20 REVERTED, the NFTs confirmed, the DRAIN of native was withheld, and the ERC-20 is listed as remaining",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S5b",
+      "title": "retry re-plans from the current state: only the ERC-20 is attempted, no NFT is re-sent",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S5c",
+      "title": "the retry completes (ERC-20 and then the native drain)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S6",
+      "title": "receipt success but the token did not move: reported not_effective, listed as remaining, sweep incomplete",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S7",
+      "title": "recipient rejects plain transfers: estimation fails closed, nothing is sent, the reason is reported",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S8",
+      "title": "transport failure on send: NOT_SENT with the advice to re-run, incomplete",
+      "verdict": "PASS"
+    }
+  ]
+}

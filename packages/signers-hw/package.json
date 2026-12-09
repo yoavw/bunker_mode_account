@@ -1,0 +1,17 @@
+{
+  "name": "@bunker/signers-hw",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Ledger and Trezor adapters to the wallet's Signer interface, shared by the CLI and the browser extension. Platform-free: the caller supplies an already-open Ledger Ethereum app object or Trezor session. Hardware never exports keys, seeds or xpubs.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "exports": { ".": "./dist/src/index.js" },
+  "dependencies": { "@bunker/core": "0.0.1", "@bunker/wallet": "0.0.1", "viem": "2.58.10" },
+  "devDependencies": { "@types/node": "22.15.0", "typescript": "5.9.3" },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "tsc -p . && node --test dist/test/*.test.js"
+  }
+}

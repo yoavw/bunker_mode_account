@@ -1,0 +1,31 @@
+PASS S0 a native transfer to the bunker proxy needs more than 21,000 gas (estimated 26192)
+PASS S1a plan: native gas limit comes from an estimate against the proxy (> 21,000) and the remaining balance is at least the reserve
+PASS S1b executed: confirmed, complete, verified by balance change
+PASS S1c the proxy received exactly the planned amount; the EOA kept at least the reserve
+PASS S1d a second run sends nothing (retry-safe: recomputed from the current balance)
+PASS S2 drain: confirmed; the EOA retains only the unused fee headroom (11890000347410 wei, bound 37740000528360)
+PASS S3a a reverted native transfer (21,000 gas to the proxy) is reported as REVERTED with the hash, never as sent/mined
+PASS S3b the value did not move; the remaining balance is reported
+PASS S4a plan lists every asset with an estimated gas limit
+PASS S4b all steps confirmed, complete, nothing remaining on the EOA; the proxy holds the ERC-20
+PASS S5a partial success is explicit: the ERC-20 REVERTED, the NFTs confirmed, the DRAIN of native was withheld, and the ERC-20 is listed as remaining
+PASS S5b retry re-plans from the current state: only the ERC-20 is attempted, no NFT is re-sent
+PASS S5c the retry completes (ERC-20 and then the native drain)
+PASS S6 receipt success but the token did not move: reported not_effective, listed as remaining, sweep incomplete
+PASS S7 recipient rejects plain transfers: structured outcome estimation_failed, nothing sent, step estimation_failed, result INCOMPLETE (a legitimate no-op would be complete)
+PASS S7b legitimate no-ops are distinguished: an empty EOA is no_balance and the sweep is complete; a balance below the reserve is below_reserve
+PASS S8 transport failure on send: UNKNOWN (not "not sent"), uncertain, NO further transaction is attempted (one send call only), later steps and native are skipped, incomplete
+PASS S9a token estimation REVERTS at planning (kind reverts) while the native estimation succeeds
+PASS S9b DRAIN is withheld because of the planning-time failure; the sweep is incomplete and the token is listed as remaining
+PASS S9c in reserve mode the native part proceeds but the sweep is still INCOMPLETE because of the unplanned token
+PASS S9d an estimation RPC failure is kind estimation_unavailable (nothing established), not a revert
+PASS S10a exact receipt: the amount received by the destination is reported
+PASS S10b partial receipt is PARTIAL with the amounts, mentions fee-on-transfer/rebasing, and the sweep is incomplete
+PASS S10c the destination received nothing although the receipt succeeded: not_effective
+PASS S10d destination balance unreadable after the transfer: UNVERIFIED (not "failed"), summary still produced, incomplete
+PASS S11 historical balance reads fail after the transfer was mined: native step UNVERIFIED with a hash, the transfer itself did happen, result incomplete, remaining balance still reported
+PASS S12 an earlier pending transaction of the EOA: the sweep refuses to start, sends nothing, is uncertain/incomplete
+PASS S13 nonce RPC reads fail: nothing is sent, the result is uncertain and incomplete, and the reason says the check could not be performed
+
+28 PASS, 0 FAIL
+exit 0

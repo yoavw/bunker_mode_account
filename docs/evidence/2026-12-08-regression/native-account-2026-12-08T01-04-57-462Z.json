@@ -1,0 +1,1068 @@
+{
+  "env": {
+    "client": "reth/v2.11.0-9886f25/x86_64-unknown-linux-gnu",
+    "combined": {
+      "implementation": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+      "factory": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
+      "runtimeBytes": 17221,
+      "deployGasUsed": {
+        "implementation": "27296811",
+        "factory": "3165620"
+      }
+    },
+    "minimal": {
+      "implementation": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
+      "factory": "0x610178da211fef7d417bc0e6fed39f05609ad788",
+      "runtimeBytes": 8332,
+      "deployGasUsed": {
+        "implementation": "13193850",
+        "factory": "3165620"
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "N1",
+      "title": "native rotation (VERIFY, SENDER rotate, SENDER app): accepted by the node pool, included, rotation applied, application executed",
+      "accepted": true,
+      "included": true,
+      "frames": [
+        {
+          "status": 1,
+          "exec": 55486,
+          "state": 0
+        },
+        {
+          "status": 1,
+          "exec": 35022,
+          "state": 97920
+        },
+        {
+          "status": 1,
+          "exec": 3000,
+          "state": 0
+        }
+      ],
+      "payer": "0x2deea4dfcac54fa27f3f51e622cf7e51e7e96a7d",
+      "keyStates": [
+        2,
+        1,
+        1
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N2",
+      "title": "application frame REVERTS: rotation persisted, transaction included and paid",
+      "frames": [
+        {
+          "status": 1,
+          "exec": 56161,
+          "state": 0
+        },
+        {
+          "status": 1,
+          "exec": 35022,
+          "state": 97920
+        },
+        {
+          "status": 0,
+          "exec": 3113,
+          "state": 0
+        }
+      ],
+      "keyStates": [
+        2,
+        1
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N3",
+      "title": "application frame FAILS (cannot pay its value): rotation persisted",
+      "frames": [
+        {
+          "status": 1,
+          "exec": 55486,
+          "state": 0
+        },
+        {
+          "status": 1,
+          "exec": 35022,
+          "state": 97920
+        },
+        {
+          "status": 0,
+          "exec": 3000,
+          "state": 0
+        }
+      ],
+      "keyStates": [
+        2,
+        1
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N4",
+      "title": "atomic batch of two application frames, the second reverts: the batch is unrolled, the ROTATION (frame 1, outside the batch) persists",
+      "frames": [
+        {
+          "status": 1,
+          "exec": 64209,
+          "state": 0
+        },
+        {
+          "status": 1,
+          "exec": 35022,
+          "state": 97920
+        },
+        {
+          "status": 1,
+          "exec": 3000,
+          "state": 0
+        },
+        {
+          "status": 0,
+          "exec": 3113,
+          "state": 0
+        }
+      ],
+      "keyStates": [
+        2,
+        1
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N5",
+      "title": "recovery: rotation frame (exec/state independent of the list) + dedicated retirement frame (state gas = n x 97,920); the requested keys reach state 2",
+      "bounds": {
+        "rotationExec": "100000",
+        "rotationState": "97920"
+      },
+      "rows": [
+        {
+          "retired": 1,
+          "frames": [
+            {
+              "status": 1,
+              "exec": 64242,
+              "state": 0
+            },
+            {
+              "status": 1,
+              "exec": 35022,
+              "state": 97920
+            },
+            {
+              "status": 1,
+              "exec": 15125,
+              "state": 97920
+            },
+            {
+              "status": 1,
+              "exec": 3000,
+              "state": 0
+            }
+          ],
+          "keyStates": "2,1,2",
+          "ok": true
+        },
+        {
+          "retired": 4,
+          "frames": [
+            {
+              "status": 1,
+              "exec": 64328,
+              "state": 0
+            },
+            {
+              "status": 1,
+              "exec": 35022,
+              "state": 97920
+            },
+            {
+              "status": 1,
+              "exec": 57434,
+              "state": 391680
+            },
+            {
+              "status": 1,
+              "exec": 3000,
+              "state": 0
+            }
+          ],
+          "keyStates": "2,1,2,2,2,2",
+          "ok": true
+        },
+        {
+          "retired": 16,
+          "frames": [
+            {
+              "status": 1,
+              "exec": 64539,
+              "state": 0
+            },
+            {
+              "status": 1,
+              "exec": 35022,
+              "state": 97920
+            },
+            {
+              "status": 1,
+              "exec": 226670,
+              "state": 1566720
+            },
+            {
+              "status": 1,
+              "exec": 3000,
+              "state": 0
+            }
+          ],
+          "keyStates": "2,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2",
+          "ok": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N12",
+      "title": "native recovery whose retirement frame is rolled back by a failing atomic batch: rotation persists, retirement did not happen; retry by the replacement signer retires the keys (state 2 verified)",
+      "first": {
+        "frames": [
+          {
+            "status": 1,
+            "exec": 64991,
+            "state": 0
+          },
+          {
+            "status": 1,
+            "exec": 35022,
+            "state": 97920
+          },
+          {
+            "status": 1,
+            "exec": 29228,
+            "state": 0
+          },
+          {
+            "status": 0,
+            "exec": 3113,
+            "state": 0
+          }
+        ]
+      },
+      "keyStatesAfterFirst": "2,1,0,0",
+      "retry": {
+        "frames": [
+          {
+            "status": 1,
+            "exec": 56265,
+            "state": 0
+          },
+          {
+            "status": 1,
+            "exec": 35022,
+            "state": 97920
+          },
+          {
+            "status": 1,
+            "exec": 29228,
+            "state": 195840
+          }
+        ]
+      },
+      "keyStatesAfterRetry": "2,1,2,2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "N13",
+      "title": "addKeys through an ordinary application frame: unused keys become active; rolled back by a failing atomic batch while the rotation persists; re-adding a retired key reverts and the key stays retired",
+      "ok": {
+        "frames": [
+          {
+            "status": 1,
+            "exec": 64262,
+            "state": 0
+          },
+          {
+            "status": 1,
+            "exec": 35022,
+            "state": 97920
+          },
+          {
+            "status": 1,
+            "exec": 28681,
+            "state": 195840
+          },
+          {
+            "status": 1,
+            "exec": 3000,
+            "state": 0
+          }
+        ]
+      },
+      "keyStatesAfterAdd": "2,1,1,1",
+      "failedBatch": {
+        "frames": [
+          {
+            "status": 1,
+            "exec": 64946,
+            "state": 0
+          },
+          {
+            "status": 1,
+            "exec": 35022,
+            "state": 97920
+          },
+          {
+            "status": 1,
+            "exec": 14847,
+            "state": 0
+          },
+          {
+            "status": 0,
+            "exec": 3113,
+            "state": 0
+          }
+        ]
+      },
+      "keyStatesAfterFailedBatch": "2,1,0",
+      "readd": {
+        "frames": [
+          {
+            "status": 1,
+            "exec": 56220,
+            "state": 0
+          },
+          {
+            "status": 1,
+            "exec": 35022,
+            "state": 97920
+          },
+          {
+            "status": 0,
+            "exec": 3395,
+            "state": 0
+          }
+        ]
+      },
+      "keyStatesAfterReadd": "2,1,2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "N6",
+      "title": "rotation frame with state gas one below the bound is refused (never reaches inclusion); exactly the bound works",
+      "short": {
+        "accepted": false,
+        "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+      },
+      "exact": {
+        "included": true,
+        "frames": [
+          {
+            "status": 1,
+            "exec": 55486,
+            "state": 0
+          },
+          {
+            "status": 1,
+            "exec": 35022,
+            "state": 97920
+          },
+          {
+            "status": 1,
+            "exec": 3000,
+            "state": 0
+          }
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "N7",
+      "title": "tamper after signing: every changed committed field/order/count is refused; keys unchanged",
+      "rows": [
+        {
+          "name": "application value",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "application target",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "application calldata",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "application gas limit",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "application flags",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "max fee",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "rotation exec gas limit",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "rotation state gas limit",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "frame order",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "frame count (extra frame)",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        }
+      ],
+      "keyStates": [
+        1,
+        0
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N7b",
+      "title": "null and explicit sender target for the VERIFY frame are the same authenticated transaction (intended equivalence)",
+      "included": true,
+      "frames": [
+        {
+          "status": 1,
+          "exec": 55460,
+          "state": 0
+        },
+        {
+          "status": 1,
+          "exec": 35022,
+          "state": 97920
+        },
+        {
+          "status": 1,
+          "exec": 3000,
+          "state": 0
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N8",
+      "title": "unsupported layouts/fields and an unknown signer are refused",
+      "rows": [
+        {
+          "name": "signed by an unknown key",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "rotation frame carries the atomic-batch flag",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "VERIFY frame has a state gas limit... (layout)",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "a deploy-style DEFAULT frame before VERIFY",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "VERIFY with approval scope 2 (sponsored layout)",
+          "error": "-32000 EIP-8141 public mempool policy: unrecognized validation prefix"
+        },
+        {
+          "name": "rotation frame with value",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "5 application frames (one above the maximum of 4)",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "application data 4097 bytes (one above the maximum)",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        },
+        {
+          "name": "ten application frames (above the maximum)",
+          "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N9",
+      "title": "unauthorised invocation: (a) ordinary call, (b) from the account without a frame tx, (c) verify from 0xaa without a frame tx, (d) a rotation call from application frame 2",
+      "ordinary": "reverted",
+      "self": "reverted",
+      "fromEntry": "reverted",
+      "frames": [
+        {
+          "status": 1,
+          "exec": 56226,
+          "state": 0
+        },
+        {
+          "status": 1,
+          "exec": 35022,
+          "state": 97920
+        },
+        {
+          "status": 0,
+          "exec": 2415,
+          "state": 0
+        }
+      ],
+      "keyStates": [
+        2,
+        1,
+        0
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N3b",
+      "title": "application frame RUNS OUT OF GAS: rotation persisted, transaction included",
+      "frames": [
+        {
+          "status": 1,
+          "exec": 56161,
+          "state": 0
+        },
+        {
+          "status": 1,
+          "exec": 35022,
+          "state": 97920
+        },
+        {
+          "status": 0,
+          "exec": 2700,
+          "state": 0
+        }
+      ],
+      "keyStates": [
+        2,
+        1
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N10",
+      "title": "ERC-4337 (direct handleOps, rotation parameters in callData, verificationGasLimit from the EIP-8037-schedule conservative bound) works on the EIP-8141 client with the COMBINED implementation",
+      "status": "success",
+      "keyStates": [
+        2,
+        1
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "N11",
+      "title": "alternating ERC-4337 and native rotations on ONE account without changing implementation or key storage: 4337 typed, native typed, 4337 personal_sign, native personal_sign",
+      "native1": {
+        "included": true,
+        "frames": [
+          {
+            "status": 1,
+            "exec": 55460,
+            "state": 0
+          },
+          {
+            "status": 1,
+            "exec": 35022,
+            "state": 97920
+          },
+          {
+            "status": 1,
+            "exec": 3000,
+            "state": 0
+          }
+        ]
+      },
+      "native2": {
+        "included": true,
+        "frames": [
+          {
+            "status": 1,
+            "exec": 55503,
+            "state": 0
+          },
+          {
+            "status": 1,
+            "exec": 35022,
+            "state": 97920
+          },
+          {
+            "status": 1,
+            "exec": 3000,
+            "state": 0
+          }
+        ]
+      },
+      "handleOps2": "success",
+      "keyStates": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "S1",
+      "title": "native signature types: typed (27/28) and personal_sign (31/32) both included; unsupported v and relabelled signatures refused",
+      "rows": [
+        {
+          "kind": "typed (v 27/28)",
+          "included": true,
+          "frames": [
+            {
+              "status": 1,
+              "exec": 55486,
+              "state": 0
+            },
+            {
+              "status": 1,
+              "exec": 35022,
+              "state": 97920
+            },
+            {
+              "status": 1,
+              "exec": 3000,
+              "state": 0
+            }
+          ]
+        },
+        {
+          "kind": "personal_sign (v 31/32)",
+          "included": true,
+          "frames": [
+            {
+              "status": 1,
+              "exec": 55480,
+              "state": 0
+            },
+            {
+              "status": 1,
+              "exec": 35022,
+              "state": 97920
+            },
+            {
+              "status": 1,
+              "exec": 3000,
+              "state": 0
+            }
+          ]
+        }
+      ],
+      "negatives": [
+        {
+          "v": 0
+        },
+        {
+          "v": 1
+        },
+        {
+          "v": 29
+        },
+        {
+          "v": 30
+        },
+        {
+          "v": 33
+        },
+        {
+          "v": 35
+        },
+        {
+          "v": "typed relabelled 32"
+        }
+      ],
+      "keyStates": [
+        1,
+        0
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "D1",
+      "title": "domain separation: a 4337 signature does not authenticate a frame transaction; a native signature does not authenticate a UserOperation",
+      "nativeWithErc4337Signature": {
+        "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+      },
+      "erc4337WithNativeSignature": {
+        "ok": false,
+        "error": "AA24 signature error"
+      },
+      "keyStates": [
+        1,
+        0
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "M1",
+      "title": "MINIMAL implementation on the EIP-8141 client: ERC-4337 works (typed, personal_sign); no native entry points exist (empty revert data, selectors absent from the runtime code); a frame transaction is refused",
+      "handleOps": [
+        "success",
+        "success"
+      ],
+      "keyStates": [
+        2,
+        2,
+        1
+      ],
+      "verifyRevert": {
+        "ok": false,
+        "data": "",
+        "message": "execution reverted"
+      },
+      "rotateRevert": {
+        "ok": false,
+        "data": "",
+        "message": "execution reverted"
+      },
+      "eip712DomainRevert": {
+        "ok": false,
+        "data": "",
+        "message": "execution reverted"
+      },
+      "selectorInCode": {
+        "verifyNativeV1": false,
+        "rotateNativeV1": false
+      },
+      "frameTx": {
+        "error": "-32000 EIP-8141 public mempool policy: validation prefix execution failed"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "U1",
+      "title": "upgrade minimal -> combined -> minimal on the real client (same address): key states and the registered ERC-1271 hash preserved; native rotation works while combined; native entry points vanish again",
+      "s1": "success",
+      "implMinimal": true,
+      "nativeAbsent1": true,
+      "s2": "success",
+      "implCombined": true,
+      "nativePresent": true,
+      "native1": {
+        "included": true,
+        "frames": [
+          {
+            "status": 1,
+            "exec": 55503,
+            "state": 0
+          },
+          {
+            "status": 1,
+            "exec": 35022,
+            "state": 97920
+          },
+          {
+            "status": 1,
+            "exec": 3000,
+            "state": 0
+          }
+        ]
+      },
+      "native2": {
+        "included": true,
+        "frames": [
+          {
+            "status": 1,
+            "exec": 56220,
+            "state": 0
+          },
+          {
+            "status": 1,
+            "exec": 35022,
+            "state": 97920
+          },
+          {
+            "status": 1,
+            "exec": 16655,
+            "state": 0
+          }
+        ]
+      },
+      "implMinimalAgain": true,
+      "nativeAbsent2": true,
+      "s4": "success",
+      "keyStates": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "erc1271": "0x1626ba7e",
+      "verdict": "PASS"
+    },
+    {
+      "id": "R1",
+      "title": "unconditional rotation across application outcomes (20 included transactions: revert, OOG, failed atomic batch, unpayable value, none; typed/personal; 0 and 4 keys retired by a separate application frame)",
+      "rows": [
+        {
+          "name": "application reverts",
+          "kind": "typed",
+          "retire": 0,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1",
+          "ok": true
+        },
+        {
+          "name": "application reverts",
+          "kind": "typed",
+          "retire": 4,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1,2,2,2,2",
+          "ok": true
+        },
+        {
+          "name": "application reverts",
+          "kind": "personal",
+          "retire": 0,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1",
+          "ok": true
+        },
+        {
+          "name": "application reverts",
+          "kind": "personal",
+          "retire": 4,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1,2,2,2,2",
+          "ok": true
+        },
+        {
+          "name": "application out of gas",
+          "kind": "typed",
+          "retire": 0,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1",
+          "ok": true
+        },
+        {
+          "name": "application out of gas",
+          "kind": "typed",
+          "retire": 4,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1,2,2,2,2",
+          "ok": true
+        },
+        {
+          "name": "application out of gas",
+          "kind": "personal",
+          "retire": 0,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1",
+          "ok": true
+        },
+        {
+          "name": "application out of gas",
+          "kind": "personal",
+          "retire": 4,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1,2,2,2,2",
+          "ok": true
+        },
+        {
+          "name": "atomic batch fails midway",
+          "kind": "typed",
+          "retire": 0,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1",
+          "ok": true
+        },
+        {
+          "name": "atomic batch fails midway",
+          "kind": "typed",
+          "retire": 4,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1,2,2,2,2",
+          "ok": true
+        },
+        {
+          "name": "atomic batch fails midway",
+          "kind": "personal",
+          "retire": 0,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1",
+          "ok": true
+        },
+        {
+          "name": "atomic batch fails midway",
+          "kind": "personal",
+          "retire": 4,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1,2,2,2,2",
+          "ok": true
+        },
+        {
+          "name": "application value unpayable",
+          "kind": "typed",
+          "retire": 0,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1",
+          "ok": true
+        },
+        {
+          "name": "application value unpayable",
+          "kind": "typed",
+          "retire": 4,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1,2,2,2,2",
+          "ok": true
+        },
+        {
+          "name": "application value unpayable",
+          "kind": "personal",
+          "retire": 0,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1",
+          "ok": true
+        },
+        {
+          "name": "application value unpayable",
+          "kind": "personal",
+          "retire": 4,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1,2,2,2,2",
+          "ok": true
+        },
+        {
+          "name": "no application frames",
+          "kind": "typed",
+          "retire": 0,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1",
+          "ok": true
+        },
+        {
+          "name": "no application frames",
+          "kind": "typed",
+          "retire": 4,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1,2,2,2,2",
+          "ok": true
+        },
+        {
+          "name": "no application frames",
+          "kind": "personal",
+          "retire": 0,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1",
+          "ok": true
+        },
+        {
+          "name": "no application frames",
+          "kind": "personal",
+          "retire": 4,
+          "included": true,
+          "rotationFrameStatus": 1,
+          "states": "2,1,2,2,2,2",
+          "ok": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "L1",
+      "title": "worst permitted layout (4 application frames, 4096 bytes) is admitted by the pool and VERIFY stays under MAX_VERIFY_GAS",
+      "rows": [
+        {
+          "kind": "typed",
+          "appFrames": 4,
+          "appBytes": 4096,
+          "included": true,
+          "verifyExec": 84991
+        },
+        {
+          "kind": "personal",
+          "appFrames": 4,
+          "appBytes": 4096,
+          "included": true,
+          "verifyExec": 85034
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "measured": {
+    "verifyExec": 55486,
+    "rotationExec": 35022,
+    "rotationState": 97920,
+    "recovery": [
+      {
+        "retired": 1,
+        "rotation": {
+          "status": 1,
+          "exec": 35022,
+          "state": 97920
+        },
+        "retirement": {
+          "status": 1,
+          "exec": 15125,
+          "state": 97920
+        }
+      },
+      {
+        "retired": 4,
+        "rotation": {
+          "status": 1,
+          "exec": 35022,
+          "state": 97920
+        },
+        "retirement": {
+          "status": 1,
+          "exec": 57434,
+          "state": 391680
+        }
+      },
+      {
+        "retired": 16,
+        "rotation": {
+          "status": 1,
+          "exec": 35022,
+          "state": 97920
+        },
+        "retirement": {
+          "status": 1,
+          "exec": 226670,
+          "state": 1566720
+        }
+      }
+    ]
+  }
+}

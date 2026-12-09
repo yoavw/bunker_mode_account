@@ -1,0 +1,134 @@
+{
+  "results": [
+    {
+      "0": "op.prepared",
+      "1": "sign.intent",
+      "2": "op.signed",
+      "id": "m1-0-wa",
+      "title": "replacement path: prepared (variantOf) -> sign.intent -> op.signed, persisted before any submission",
+      "verdict": "PASS"
+    },
+    {
+      "id": "M1.0a",
+      "title": "at most one variant is ever included (they share a nonce)",
+      "verdict": "PASS",
+      "included": 1
+    },
+    {
+      "id": "M1.0b",
+      "title": "the exposed key is retired afterwards and no variant is treated as safely dead before retirement is final",
+      "verdict": "PASS"
+    },
+    {
+      "id": "M1.0c",
+      "title": "every signed variant stays attached to the key",
+      "verdict": "PASS"
+    },
+    {
+      "id": "M1",
+      "title": "the bundler ACCEPTED a +25% fee replacement for the same sender and nonce after accepting the original (whether it displaced the original in the pool is not established by this test: see the observed line for which variant was included)",
+      "verdict": "PASS",
+      "obs": [
+        "attempt 0: variant 1 accepted; replacement (+25% fees) ACCEPTED (the original had been accepted just before)",
+        "the included variant was the REPLACEMENT",
+        "attempt 0: variant 1 accepted; +1% replacement refused (rejected: replacement underpriced)",
+        "two operations of the same sender (lane 0 / lane 7, keys 0xb3Be13… and 0x5E9A2C…): accepted / accepted"
+      ]
+    },
+    {
+      "0": "op.prepared",
+      "1": "sign.intent",
+      "2": "op.signed",
+      "id": "m2-0-wa",
+      "title": "replacement path: prepared (variantOf) -> sign.intent -> op.signed, persisted before any submission",
+      "verdict": "PASS"
+    },
+    {
+      "id": "M2a",
+      "title": "the under-priced replacement was refused as an explicit REJECTION by bundler policy (not a transport failure)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "M2b",
+      "title": "the refusal is recorded as rejected; the signature is still treated as disclosed (exposed)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "M2",
+      "title": "observed a bundler-policy refusal of an under-priced replacement",
+      "verdict": "PASS",
+      "obs": [
+        "attempt 0: variant 1 accepted; replacement (+25% fees) ACCEPTED (the original had been accepted just before)",
+        "the included variant was the REPLACEMENT",
+        "attempt 0: variant 1 accepted; +1% replacement refused (rejected: replacement underpriced)",
+        "two operations of the same sender (lane 0 / lane 7, keys 0xb3Be13… and 0x5E9A2C…): accepted / accepted"
+      ]
+    },
+    {
+      "0": "op.prepared",
+      "1": "sign.intent",
+      "2": "op.signed",
+      "id": "m2-direct-wa",
+      "title": "replacement path: prepared (variantOf) -> sign.intent -> op.signed, persisted before any submission",
+      "verdict": "PASS"
+    },
+    {
+      "id": "M2c",
+      "title": "the account has NO such limitation: the same +1% variant submitted directly is included",
+      "verdict": "PASS",
+      "r": {
+        "sent": true,
+        "txHash": "0x5a0d74bf7a8d29174766304186e714782a750c825bb822159497128a53e9b91d",
+        "outerGas": "372976",
+        "outerNonce": 364,
+        "maxFeePerGas": "1000000014",
+        "maxPriorityFeePerGas": "1000000000"
+      },
+      "o": {
+        "winner": "0xbc7795fb7f624ef19e98856be6a50b23a6a715f5aaaebd41722efede2574474d",
+        "o": {
+          "userOpHash": "0xbc7795fb7f624ef19e98856be6a50b23a6a715f5aaaebd41722efede2574474d",
+          "included": true,
+          "executionSucceeded": true,
+          "inclusionBlock": "56053",
+          "txHash": "0x5a0d74bf7a8d29174766304186e714782a750c825bb822159497128a53e9b91d",
+          "actualGasCost": "152163571054599",
+          "actualGasUsed": "150657",
+          "signerState": 2,
+          "implementation": {
+            "address": "0xbbc18b580256a82dc0f9a86152b8b22e7c1c8005",
+            "recognized": true
+          },
+          "retiredObserved": true,
+          "retiredFinal": true,
+          "finalityBasis": "state and implementation read 1 blocks below the tip: a confirmation-depth HEURISTIC, not protocol finality",
+          "finalityKind": "depth",
+          "replacementState": 1,
+          "nonceOnChain": "1",
+          "nonceUsedByOther": false,
+          "bundleReverted": [],
+          "note": []
+        }
+      }
+    },
+    {
+      "id": "M3",
+      "title": "both operations (distinct authorities and lanes) were accepted by the bundler and included; both signers retired",
+      "verdict": "PASS",
+      "r1": {
+        "ok": true,
+        "userOpHash": "0x6529311b0aece8a04bc6181d7ee73971614bb4ff651bec1bb81ad67b9c90268b"
+      },
+      "r2": {
+        "ok": true,
+        "userOpHash": "0xa534dec53407b810b5ab0630e5a98e45d7059ed279ce6a424b95980bba7b213a"
+      }
+    }
+  ],
+  "bundlerObservations": [
+    "attempt 0: variant 1 accepted; replacement (+25% fees) ACCEPTED (the original had been accepted just before)",
+    "the included variant was the REPLACEMENT",
+    "attempt 0: variant 1 accepted; +1% replacement refused (rejected: replacement underpriced)",
+    "two operations of the same sender (lane 0 / lane 7, keys 0xb3Be13… and 0x5E9A2C…): accepted / accepted"
+  ]
+}

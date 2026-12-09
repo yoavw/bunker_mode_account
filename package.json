@@ -1,0 +1,26 @@
+{
+  "name": "bunker-mode-monorepo",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "tests/hardware",
+    "tests/bundler",
+    "tests/native",
+    "tests/wallet",
+    "tests/extension"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build -w @bunker/core && npm run build -w @bunker/signer-trezor && npm run build -w @bunker/wallet && npm run build -w @bunker/signers-hw && npm run build -w @bunker/verifier && npm run build -w @bunker/cli && npm run build -w @bunker/recovery",
+    "typecheck": "npm run build",
+    "test": "npm run build && npm test -w @bunker/core && npm test -w @bunker/signer-trezor && npm test -w @bunker/wallet && npm test -w @bunker/signers-hw && npm test -w @bunker/verifier && npm test -w @bunker/cli && npm test -w @bunker/recovery && npm run build:browser -w tests/hardware && npm test -w tests/hardware"
+  },
+  "overrides": {
+    "node-fetch": {
+      "whatwg-url": "14.2.0"
+    }
+  }
+}

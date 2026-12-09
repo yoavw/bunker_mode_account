@@ -1,0 +1,120 @@
+{
+  "when": "2026-12-08T00:51:46.634Z",
+  "results": [
+    {
+      "id": "A1b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "A2",
+      "verdict": "SKIPPED",
+      "why": "the dev chain is already running in this rehearsal; env:up would recreate it"
+    },
+    {
+      "id": "A3",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "B1",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "B2",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "B3",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "B4",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "B5",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "B6",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "B7",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "B8",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C1",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C2a",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C2b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C2c",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C3",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C4",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C4b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C5",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C5b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C6",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C6b",
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "id": "D1",
+      "verdict": "PASS",
+      "problems": []
+    }
+  ]
+}

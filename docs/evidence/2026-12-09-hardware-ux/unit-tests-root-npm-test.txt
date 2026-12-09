@@ -1,0 +1,1202 @@
+
+> test
+> npm run build && npm test -w @bunker/core && npm test -w @bunker/signer-trezor && npm test -w @bunker/wallet && npm test -w @bunker/verifier && npm test -w @bunker/cli && npm test -w @bunker/recovery && npm run build:browser -w tests/hardware && npm test -w tests/hardware
+
+
+> build
+> npm run build -w @bunker/core && npm run build -w @bunker/signer-trezor && npm run build -w @bunker/wallet && npm run build -w @bunker/verifier && npm run build -w @bunker/cli && npm run build -w @bunker/recovery
+
+
+> @bunker/core@0.0.1 build
+> tsc -p .
+
+
+> @bunker/signer-trezor@0.0.1 build
+> tsc -p .
+
+
+> @bunker/wallet@0.0.1 build
+> tsc -p .
+
+
+> @bunker/verifier@0.0.1 build
+> tsc -p .
+
+
+> @bunker/cli@0.0.1 build
+> tsc -p .
+
+
+> @bunker/recovery@0.0.1 build
+> tsc -p .
+
+
+> @bunker/core@0.0.1 test
+> tsc -p . && node --test dist/test/*.test.js dist/test/native/*.test.js
+
+TAP version 13
+# Subtest: every component of a bunker path is hardened and depth is 8
+ok 1 - every component of a bunker path is hardened and depth is 8
+  ---
+  duration_ms: 2.545695
+  type: 'test'
+  ...
+# Subtest: derivation vectors from an INDEPENDENT implementation (foundry cast, Rust coins-bip32) match viem/@scure
+ok 2 - derivation vectors from an INDEPENDENT implementation (foundry cast, Rust coins-bip32) match viem/@scure
+  ---
+  duration_ms: 217.050419
+  type: 'test'
+  ...
+# Subtest: distinct (family, chain, index, role, key) give distinct paths and addresses
+ok 3 - distinct (family, chain, index, role, key) give distinct paths and addresses
+  ---
+  duration_ms: 0.381135
+  type: 'test'
+  ...
+# Subtest: parse is the inverse of build, and rejects anything outside the namespace
+ok 4 - parse is the inverse of build, and rejects anything outside the namespace
+  ---
+  duration_ms: 1.832367
+  type: 'test'
+  ...
+# Subtest: chain ids >= 2^31 are rejected explicitly, never truncated or split (D1)
+ok 5 - chain ids >= 2^31 are rejected explicitly, never truncated or split (D1)
+  ---
+  duration_ms: 0.624632
+  type: 'test'
+  ...
+# Subtest: the key family is an explicit parameter, defaults to 0, and the old 7-component namespace is not recognised
+ok 6 - the key family is an explicit parameter, defaults to 0, and the old 7-component namespace is not recognised
+  ---
+  duration_ms: 0.210816
+  type: 'test'
+  ...
+# Subtest: bunker keys never coincide with ordinary wallet keys (different path, different address)
+ok 7 - bunker keys never coincide with ordinary wallet keys (different path, different address)
+  ---
+  duration_ms: 8.489474
+  type: 'test'
+  ...
+# Subtest: derivation spec version is pinned (bump it, and docs/KEY_DERIVATION.md, with any change of shape or limits)
+ok 8 - derivation spec version is pinned (bump it, and docs/KEY_DERIVATION.md, with any change of shape or limits)
+  ---
+  duration_ms: 0.420449
+  type: 'test'
+  ...
+# Subtest: account salt convention: stable preimage per (family, index); range-checked
+ok 9 - account salt convention: stable preimage per (family, index); range-checked
+  ---
+  duration_ms: 0.439715
+  type: 'test'
+  ...
+# Subtest: every bound covers every measured true minimum by >= 1.4x, per implementation, schedule and case (deployed and counterfactual)
+ok 10 - every bound covers every measured true minimum by >= 1.4x, per implementation, schedule and case (deployed and counterfactual)
+  ---
+  duration_ms: 2.954712
+  type: 'test'
+  ...
+# Subtest: verificationGasLimit does not depend on how many keys the execution retires: the recovery measurements stay under the same bound
+ok 11 - verificationGasLimit does not depend on how many keys the execution retires: the recovery measurements stay under the same bound
+  ---
+  duration_ms: 0.321182
+  type: 'test'
+  ...
+# Subtest: the Prague bound would NOT have been enough on the EIP-8037 schedule
+ok 12 - the Prague bound would NOT have been enough on the EIP-8037 schedule
+  ---
+  duration_ms: 0.197451
+  type: 'test'
+  ...
+# Subtest: the combined implementation is not in the ERC-4337-only package (its bounds are exported by the native extension)
+ok 13 - the combined implementation is not in the ERC-4337-only package (its bounds are exported by the native extension)
+  ---
+  duration_ms: 0.635733
+  type: 'test'
+  ...
+# Subtest: implementation and schedule are mandatory; unknown ones are refused, never guessed
+ok 14 - implementation and schedule are mandatory; unknown ones are refused, never guessed
+  ---
+  duration_ms: 0.414007
+  type: 'test'
+  ...
+# Subtest: the counterfactual bound exceeds the deployed bound on every schedule
+ok 15 - the counterfactual bound exceeds the deployed bound on every schedule
+  ---
+  duration_ms: 0.224942
+  type: 'test'
+  ...
+# Subtest: an estimate may raise the limit but can NEVER lower it (a dummy-signature estimate undercounts the success path)
+ok 16 - an estimate may raise the limit but can NEVER lower it (a dummy-signature estimate undercounts the success path)
+  ---
+  duration_ms: 0.487795
+  type: 'test'
+  ...
+# Subtest: every bound covers every measured true minimum by >= 1.4x, per schedule and case (deployed and counterfactual), ERC-4337 path of the combined implementation
+ok 17 - every bound covers every measured true minimum by >= 1.4x, per schedule and case (deployed and counterfactual), ERC-4337 path of the combined implementation
+  ---
+  duration_ms: 1.537754
+  type: 'test'
+  ...
+# Subtest: the Prague bound would NOT have been enough on the EIP-8037 schedule
+ok 18 - the Prague bound would NOT have been enough on the EIP-8037 schedule
+  ---
+  duration_ms: 0.152406
+  type: 'test'
+  ...
+# Subtest: the schedule is mandatory; unknown schedules are refused, never guessed
+ok 19 - the schedule is mandatory; unknown schedules are refused, never guessed
+  ---
+  duration_ms: 0.58128
+  type: 'test'
+  ...
+# Subtest: an estimate may raise the limit but can NEVER lower it
+ok 20 - an estimate may raise the limit but can NEVER lower it
+  ---
+  duration_ms: 0.252904
+  type: 'test'
+  ...
+# Subtest: vectors: EIP-712 digest, typed-data JSON, both signature kinds and layout verdict for every case
+ok 21 - vectors: EIP-712 digest, typed-data JSON, both signature kinds and layout verdict for every case
+  ---
+  duration_ms: 80.023994
+  type: 'test'
+  ...
+# Subtest: domain separation: the native domain differs from the ERC-4337 domain, and a native digest is never an ERC-4337 userOpHash
+ok 22 - domain separation: the native domain differs from the ERC-4337 domain, and a native digest is never an ERC-4337 userOpHash
+  ---
+  duration_ms: 1.728352
+  type: 'test'
+  ...
+# Subtest: the digest binds the chain id and the verifying contract (the account)
+ok 23 - the digest binds the chain id and the verifying contract (the account)
+  ---
+  duration_ms: 3.304198
+  type: 'test'
+  ...
+# Subtest: tamper: changing ANY committed field, the frame order or the frame count changes the frames digest
+ok 24 - tamper: changing ANY committed field, the frame order or the frame count changes the frames digest
+  ---
+  duration_ms: 12.522959
+  type: 'test'
+  ...
+# Subtest: the frames digest commits to the RESOLVED target (intended): an omitted target and an explicit target equal to the sender are the same authenticated transaction
+ok 25 - the frames digest commits to the RESOLVED target (intended): an omitted target and an explicit target equal to the sender are the same authenticated transaction
+  ---
+  duration_ms: 1.249714
+  type: 'test'
+  ...
+# Subtest: the VERIFY frame signature bytes are excluded from the digest, its selector and length are committed
+ok 26 - the VERIFY frame signature bytes are excluded from the digest, its selector and length are committed
+  ---
+  duration_ms: 1.198658
+  type: 'test'
+  ...
+# Subtest: layout: every rejected layout returns exactly its error code, and the codes are all distinct and documented
+ok 27 - layout: every rejected layout returns exactly its error code, and the codes are all distinct and documented
+  ---
+  duration_ms: 0.496562
+  type: 'test'
+  ...
+# Subtest: analytic state-gas bound: (1 + n) new slots at 64 bytes x 1530
+ok 28 - analytic state-gas bound: (1 + n) new slots at 64 bytes x 1530
+  ---
+  duration_ms: 0.145893
+  type: 'test'
+  ...
+# Subtest: selector is derived from the exact signature
+ok 29 - selector is derived from the exact signature
+  ---
+  duration_ms: 1.677126
+  type: 'test'
+  ...
+# Subtest: positive vectors: encode/decode round trip and the hash commits to next and to every call (including retireKeys)
+ok 30 - positive vectors: encode/decode round trip and the hash commits to next and to every call (including retireKeys)
+  ---
+  duration_ms: 13.917977
+  type: 'test'
+  ...
+# Subtest: retireKeys calls: selector, encoding round trip, binding of the list through the userOpHash
+ok 31 - retireKeys calls: selector, encoding round trip, binding of the list through the userOpHash
+  ---
+  duration_ms: 1.937775
+  type: 'test'
+  ...
+# Subtest: negative callData vectors: the strict decoder agrees with the expected outcome without throwing
+ok 32 - negative callData vectors: the strict decoder agrees with the expected outcome without throwing
+  ---
+  duration_ms: 1.534298
+  type: 'test'
+  ...
+# Subtest: malformed calls tail: lenient decode keeps next, strictCalls reports it
+ok 33 - malformed calls tail: lenient decode keeps next, strictCalls reports it
+  ---
+  duration_ms: 0.407294
+  type: 'test'
+  ...
+# Subtest: addKeys codec round-trips and has its own selector
+ok 34 - addKeys codec round-trips and has its own selector
+  ---
+  duration_ms: 0.615554
+  type: 'test'
+  ...
+# Subtest: checkKeyOutcome: plain rotation is fine, the signer is retired and the replacement authorised
+ok 35 - checkKeyOutcome: plain rotation is fine, the signer is retired and the replacement authorised
+  ---
+  duration_ms: 0.823124
+  type: 'test'
+  ...
+# Subtest: checkKeyOutcome: accidental retirement of the intended replacement and retire-everything are blocking problems
+ok 36 - checkKeyOutcome: accidental retirement of the intended replacement and retire-everything are blocking problems
+  ---
+  duration_ms: 1.041774
+  type: 'test'
+  ...
+# Subtest: checkKeyOutcome: "some key is active" is not enough; an active key the wallet does not control does not count
+ok 37 - checkKeyOutcome: "some key is active" is not enough; an active key the wallet does not control does not count
+  ---
+  duration_ms: 0.986791
+  type: 'test'
+  ...
+# Subtest: checkKeyOutcome: addKeys follows the contract rules (0 -> 1 only) and the exposure rule
+ok 38 - checkKeyOutcome: addKeys follows the contract rules (0 -> 1 only) and the exposure rule
+  ---
+  duration_ms: 2.128833
+  type: 'test'
+  ...
+# Subtest: checkKeyOutcome: missing authoritative state is a blocking problem, never state 0 (eligible)
+ok 39 - checkKeyOutcome: missing authoritative state is a blocking problem, never state 0 (eligible)
+  ---
+  duration_ms: 1.373035
+  type: 'test'
+  ...
+# Subtest: checkKeyOutcome: calls are applied in order; upgrades and unknown self-calls are reported as unpredictable
+ok 40 - checkKeyOutcome: calls are applied in order; upgrades and unknown self-calls are reported as unpredictable
+  ---
+  duration_ms: 0.542278
+  type: 'test'
+  ...
+# Subtest: vectors: userOpHash is the standard EntryPoint hash and both signature kinds recover the signer
+ok 41 - vectors: userOpHash is the standard EntryPoint hash and both signature kinds recover the signer
+  ---
+  duration_ms: 109.842846
+  type: 'test'
+  ...
+# Subtest: the personal kind signs the EIP-191 wrapping of the 32-byte hash, the typed kind the hash itself
+ok 42 - the personal kind signs the EIP-191 wrapping of the 32-byte hash, the typed kind the hash itself
+  ---
+  duration_ms: 0.350808
+  type: 'test'
+  ...
+# Subtest: every unsupported variant is rejected by the strict parser or recovers no authorised signer
+ok 43 - every unsupported variant is rejected by the strict parser or recovers no authorised signer
+  ---
+  duration_ms: 13.699868
+  type: 'test'
+  ...
+# Subtest: parseSignature reports the reason and never throws
+ok 44 - parseSignature reports the reason and never throws
+  ---
+  duration_ms: 1.771352
+  type: 'test'
+  ...
+# Subtest: TS userOpHash equals the vectors that the REAL EntryPoint v0.9.0 confirms (see UserOpHashVectors.t.sol)
+ok 45 - TS userOpHash equals the vectors that the REAL EntryPoint v0.9.0 confirms (see UserOpHashVectors.t.sol)
+  ---
+  duration_ms: 7.709521
+  type: 'test'
+  ...
+# Subtest: the signature field is not part of the hash; chainId and entryPoint are
+ok 46 - the signature field is not part of the hash; chainId and entryPoint are
+  ---
+  duration_ms: 2.137129
+  type: 'test'
+  ...
+# Subtest: gas packing round trips and rejects overflow
+ok 47 - gas packing round trips and rejects overflow
+  ---
+  duration_ms: 2.796044
+  type: 'test'
+  ...
+# Subtest: paymaster signature handling matches the contract: suffix excluded, magic kept, bad length throws
+ok 48 - paymaster signature handling matches the contract: suffix excluded, magic kept, bad length throws
+  ---
+  duration_ms: 0.388198
+  type: 'test'
+  ...
+# Subtest: EIP-7702 initCode detection and required delegate
+ok 49 - EIP-7702 initCode detection and required delegate
+  ---
+  duration_ms: 0.590177
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 778.177533
+
+> @bunker/signer-trezor@0.0.1 test
+> tsc -p . && node --test dist/test/*.test.js
+
+TAP version 13
+# Subtest: real transport-common + protobuf framing: Initialize -> Features, standard path address
+ok 1 - real transport-common + protobuf framing: Initialize -> Features, standard path address
+  ---
+  duration_ms: 99.659685
+  type: 'test'
+  ...
+# Subtest: Strict rejects the bunker path with forbidden_key_path
+ok 2 - Strict rejects the bunker path with forbidden_key_path
+  ---
+  duration_ms: 3.119992
+  type: 'test'
+  ...
+# Subtest: signMessage and signTypedHash verify against the derived address (test mnemonic)
+ok 3 - signMessage and signTypedHash verify against the derived address (test mnemonic)
+  ---
+  duration_ms: 56.529474
+  type: 'test'
+  ...
+# Subtest: safety workflow: Strict -> consent -> temporary prompt -> use -> restore Strict
+ok 4 - safety workflow: Strict -> consent -> temporary prompt -> use -> restore Strict
+  ---
+  duration_ms: 17.476812
+  type: 'test'
+  ...
+# Subtest: declined consent: no ApplySettings is ever sent
+ok 5 - declined consent: no ApplySettings is ever sent
+  ---
+  duration_ms: 1.62108
+  type: 'test'
+  ...
+# Subtest: rejecting on the device leaves the setting unchanged and surfaces safety_change_rejected
+ok 6 - rejecting on the device leaves the setting unchanged and surfaces safety_change_rejected
+  ---
+  duration_ms: 2.016112
+  type: 'test'
+  ...
+# Subtest: PromptAlways is NEVER overwritten: no ApplySettings, not even a consent prompt
+ok 7 - PromptAlways is NEVER overwritten: no ApplySettings, not even a consent prompt
+  ---
+  duration_ms: 10.836106
+  type: 'test'
+  ...
+# Subtest: pre-existing PromptTemporarily is left alone and not restored
+ok 8 - pre-existing PromptTemporarily is left alone and not restored
+  ---
+  duration_ms: 11.43558
+  type: 'test'
+  ...
+# Subtest: MODEL CHECK: requesting PromptTemporarily over a persisted PromptAlways would downgrade it (why the guard exists)
+ok 9 - MODEL CHECK: requesting PromptTemporarily over a persisted PromptAlways would downgrade it (why the guard exists)
+  ---
+  duration_ms: 2.281219
+  type: 'test'
+  ...
+# Subtest: failure inside the relaxed section still restores Strict and attaches the outcome
+ok 10 - failure inside the relaxed section still restores Strict and attaches the outcome
+  ---
+  duration_ms: 3.096008
+  type: 'test'
+  ...
+# Subtest: restore rejected on the device: reported as not restored, with reboot advice, temp mode still active
+ok 11 - restore rejected on the device: reported as not restored, with reboot advice, temp mode still active
+  ---
+  duration_ms: 13.729092
+  type: 'test'
+  ...
+# Subtest: disconnect during the relaxed section: restore fails cleanly, error surfaces
+ok 12 - disconnect during the relaxed section: restore fails cleanly, error surfaces
+  ---
+  duration_ms: 3.074036
+  type: 'test'
+  ...
+# Subtest: RelaxedSession: many operations, ONE enable and ONE restore (fewer confirmations per session); end() is idempotent
+ok 13 - RelaxedSession: many operations, ONE enable and ONE restore (fewer confirmations per session); end() is idempotent
+  ---
+  duration_ms: 52.480239
+  type: 'test'
+  ...
+# Subtest: RelaxedSession: consent is asked once; declined consent sends nothing; PromptAlways is never touched and end() restores nothing
+ok 14 - RelaxedSession: consent is asked once; declined consent sends nothing; PromptAlways is never touched and end() restores nothing
+  ---
+  duration_ms: 4.206961
+  type: 'test'
+  ...
+# Subtest: RelaxedSession: restore failure after the session is reported (not thrown) with restart advice; a second end() does not retry silently
+ok 15 - RelaxedSession: restore failure after the session is reported (not thrown) with restart advice; a second end() does not retry silently
+  ---
+  duration_ms: 2.093857
+  type: 'test'
+  ...
+# Subtest: unplug during signing: close() does not release a vanished device (no library "Session background error"), restore reports honestly, original error kept
+ok 16 - unplug during signing: close() does not release a vanished device (no library "Session background error"), restore reports honestly, original error kept
+  ---
+  duration_ms: 11.628492
+  type: 'test'
+  ...
+# Subtest: close() on a device that vanished without any failed call is detected by enumeration and does not release
+ok 17 - close() on a device that vanished without any failed call is detected by enumeration and does not release
+  ---
+  duration_ms: 1.326579
+  type: 'test'
+  ...
+# Subtest: a signature obtained in the relaxed section survives a rejected restoration: it is returned, the failure is only in the outcome
+ok 18 - a signature obtained in the relaxed section survives a rejected restoration: it is returned, the failure is only in the outcome
+  ---
+  duration_ms: 16.632027
+  type: 'test'
+  ...
+# Subtest: restoring Strict can happen BEFORE later network work: end() right after the last device call leaves the device Strict while the caller keeps its signature
+ok 19 - restoring Strict can happen BEFORE later network work: end() right after the last device call leaves the device Strict while the caller keeps its signature
+  ---
+  duration_ms: 12.740638
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 834.215034
+
+> @bunker/wallet@0.0.1 test
+> tsc -p . && node --test dist/test/*.test.js
+
+TAP version 13
+# Subtest: a path is derived on the device once per process: the second request is served from the live result
+ok 1 - a path is derived on the device once per process: the second request is served from the live result
+  ---
+  duration_ms: 3.196766
+  type: 'test'
+  ...
+# Subtest: a recorded address is NOT live: a replacement still needs the device, and a disagreement fails closed
+ok 2 - a recorded address is NOT live: a replacement still needs the device, and a disagreement fails closed
+  ---
+  duration_ms: 1.166057
+  type: 'test'
+  ...
+# Subtest: mismatch is detected against journal-derived and prepared addresses too (wrong seed / passphrase on the same device)
+ok 3 - mismatch is detected against journal-derived and prepared addresses too (wrong seed / passphrase on the same device)
+  ---
+  duration_ms: 0.578536
+  type: 'test'
+  ...
+# Subtest: advance preparation records nothing as "recorded"; a prepared address is never "live" or "recorded"
+ok 4 - advance preparation records nothing as "recorded"; a prepared address is never "live" or "recorded"
+  ---
+  duration_ms: 0.393147
+  type: 'test'
+  ...
+# Subtest: prepared addresses are bound to the wallet identity: another account, chain, family, index or scheme discards them all
+ok 5 - prepared addresses are bound to the wallet identity: another account, chain, family, index or scheme discards them all
+  ---
+  duration_ms: 0.773802
+  type: 'test'
+  ...
+# Subtest: prepared entries whose path leaves this wallet's namespace, is not fully hardened, or whose address is malformed are dropped individually
+ok 6 - prepared entries whose path leaves this wallet's namespace, is not fully hardened, or whose address is malformed are dropped individually
+  ---
+  duration_ms: 0.376196
+  type: 'test'
+  ...
+# Subtest: the journal already holds path↔address associations of every prepared operation
+ok 7 - the journal already holds path↔address associations of every prepared operation
+  ---
+  duration_ms: 2.01537
+  type: 'test'
+  ...
+# Subtest: the scan slides: after several rotations the active key is at a high index and is still found
+ok 8 - the scan slides: after several rotations the active key is at a high index and is still found
+  ---
+  duration_ms: 3.706653
+  type: 'test'
+  ...
+# Subtest: indices known to the caller are always checked, even beyond the contiguous scan; the scan is bounded
+ok 9 - indices known to the caller are always checked, even beyond the contiguous scan; the scan is bounded
+  ---
+  duration_ms: 1.9569
+  type: 'test'
+  ...
+# Subtest: a key that cannot be derived here is skipped and never counted as untouched
+ok 10 - a key that cannot be derived here is skipped and never counted as untouched
+  ---
+  duration_ms: 0.439634
+  type: 'test'
+  ...
+# Subtest: ordinary operations do not probe beyond the last known index once an active key is known; a role with no known active key is still explored
+ok 11 - ordinary operations do not probe beyond the last known index once an active key is known; a role with no known active key is still explored
+  ---
+  duration_ms: 2.134203
+  type: 'test'
+  ...
+# Subtest: the transport allow-list refuses a REAL (non-ephemeral) signature before any network I/O
+ok 12 - the transport allow-list refuses a REAL (non-ephemeral) signature before any network I/O
+  ---
+  duration_ms: 46.682774
+  type: 'test'
+  ...
+# Subtest: an ephemeral estimation signature passes the allow-list; a different chain id (different digest) does not
+ok 13 - an ephemeral estimation signature passes the allow-list; a different chain id (different digest) does not
+  ---
+  duration_ms: 6.997636
+  type: 'test'
+  ...
+# Subtest: preVerificationGas grows with calldata and is never lowered by an estimate
+ok 14 - preVerificationGas grows with calldata and is never lowered by an estimate
+  ---
+  duration_ms: 1.579302
+  type: 'test'
+  ...
+# Subtest: outer gas bound: covers 64/63 forwarding and the EIP-7623 floor, refuses unvalidated schedules, explicit wins
+ok 15 - outer gas bound: covers 64/63 forwarding and the EIP-7623 floor, refuses unvalidated schedules, explicit wins
+  ---
+  duration_ms: 0.605556
+  type: 'test'
+  ...
+# Subtest: fee policy: 2 x base fee + tip by default, configurable, capped
+ok 16 - fee policy: 2 x base fee + tip by default, configurable, capped
+  ---
+  duration_ms: 0.383339
+  type: 'test'
+  ...
+# Subtest: a signing intent exposes the key BEFORE any signature exists; a crash leaves it unresolved
+ok 17 - a signing intent exposes the key BEFORE any signature exists; a crash leaves it unresolved
+  ---
+  duration_ms: 5.465672
+  type: 'test'
+  ...
+# Subtest: a definitive device cancellation withdraws the intent; any other error does not
+ok 18 - a definitive device cancellation withdraws the intent; any other error does not
+  ---
+  duration_ms: 1.205711
+  type: 'test'
+  ...
+# Subtest: signed -> submitted -> included -> observed -> final; a reorg regresses an observed retirement; every variant is kept
+ok 19 - signed -> submitted -> included -> observed -> final; a reorg regresses an observed retirement; every variant is kept
+  ---
+  duration_ms: 1.990915
+  type: 'test'
+  ...
+# Subtest: reservations are tracked and released
+ok 20 - reservations are tracked and released
+  ---
+  duration_ms: 0.3839
+  type: 'test'
+  ...
+# Subtest: definitive rejection: historical status, reservation released only when nothing else references it; an unknown outcome never releases
+ok 21 - definitive rejection: historical status, reservation released only when nothing else references it; an unknown outcome never releases
+  ---
+  duration_ms: 0.976161
+  type: 'test'
+  ...
+# Subtest: a signature never submitted is local_only; a failed attempt is distinguished from rejection vs transport; both stay exposed
+ok 22 - a signature never submitted is local_only; a failed attempt is distinguished from rejection vs transport; both stay exposed
+  ---
+  duration_ms: 0.819096
+  type: 'test'
+  ...
+# Subtest: application execution outcome is kept independently of inclusion and retirement; nonce lanes decode; "finalized" is never shown for a depth heuristic
+ok 23 - application execution outcome is kept independently of inclusion and retirement; nonce lanes decode; "finalized" is never shown for a depth heuristic
+  ---
+  duration_ms: 2.448733
+  type: 'test'
+  ...
+# Subtest: signing attempts: rejection, identical-hash retry, uncertain outcome, later retirement: every attempt stays distinguishable
+ok 24 - signing attempts: rejection, identical-hash retry, uncertain outcome, later retirement: every attempt stays distinguishable
+  ---
+  duration_ms: 0.806573
+  type: 'test'
+  ...
+# Subtest: an UNCERTAIN attempt followed by a rejected one is NOT reported as rejected: the key stays possibly exposed and nothing is releasable
+ok 25 - an UNCERTAIN attempt followed by a rejected one is NOT reported as rejected: the key stays possibly exposed and nothing is releasable
+  ---
+  duration_ms: 0.729619
+  type: 'test'
+  ...
+# Subtest: an unusable signature (does not recover to the requested key) is its own attempt outcome and keeps the key possibly exposed
+ok 26 - an unusable signature (does not recover to the requested key) is its own attempt outcome and keeps the key possibly exposed
+  ---
+  duration_ms: 0.747522
+  type: 'test'
+  ...
+# Subtest: preparing the SAME userOpHash again (a retry) does not reset the record: earlier attempts, the signature and the exposure all survive
+ok 27 - preparing the SAME userOpHash again (a retry) does not reset the record: earlier attempts, the signature and the exposure all survive
+  ---
+  duration_ms: 1.056352
+  type: 'test'
+  ...
+# Subtest: estimate/ never imports the signer, signing, journal, exposure, submit or EOA modules
+ok 28 - estimate/ never imports the signer, signing, journal, exposure, submit or EOA modules
+  ---
+  duration_ms: 3.814926
+  type: 'test'
+  ...
+# Subtest: estimate/ functions take no Signer, private key or SignedUserOp parameter
+ok 29 - estimate/ functions take no Signer, private key or SignedUserOp parameter
+  ---
+  duration_ms: 1.299888
+  type: 'test'
+  ...
+# Subtest: nothing in the wallet imports the native extension
+ok 30 - nothing in the wallet imports the native extension
+  ---
+  duration_ms: 3.740527
+  type: 'test'
+  ...
+# Subtest: bigints round-trip and the chain verifies
+ok 31 - bigints round-trip and the chain verifies
+  ---
+  duration_ms: 3.474898
+  type: 'test'
+  ...
+# Subtest: file store: durable append, permissions 0600/0700, reopen sees the same entries
+ok 32 - file store: durable append, permissions 0600/0700, reopen sees the same entries
+  ---
+  duration_ms: 23.193855
+  type: 'test'
+  ...
+# Subtest: a half-written last line is discarded (and saved aside); a valid last line missing only its newline is kept
+ok 33 - a half-written last line is discarded (and saved aside); a valid last line missing only its newline is kept
+  ---
+  duration_ms: 15.778377
+  type: 'test'
+  ...
+# Subtest: modification, deletion or reordering in the middle is detected and refuses to open
+ok 34 - modification, deletion or reordering in the middle is detected and refuses to open
+  ---
+  duration_ms: 14.044695
+  type: 'test'
+  ...
+# Subtest: NOT protection against replacement: an attacker can recompute the whole chain (documented limitation, demonstrated)
+ok 35 - NOT protection against replacement: an attacker can recompute the whole chain (documented limitation, demonstrated)
+  ---
+  duration_ms: 0.604905
+  type: 'test'
+  ...
+# Subtest: exclusive lock: a second open fails while the first is alive; a stale lock of a dead process is taken over
+ok 36 - exclusive lock: a second open fails while the first is alive; a stale lock of a dead process is taken over
+  ---
+  duration_ms: 2.085202
+  type: 'test'
+  ...
+# Subtest: reconcile pins every read to one block: an operation mined after the log query is not reported as a nonce conflict
+ok 37 - reconcile pins every read to one block: an operation mined after the log query is not reported as a nonce conflict
+  ---
+  duration_ms: 6.102596
+  type: 'test'
+  ...
+# Subtest: retirement by ANOTHER operation (emergency recovery) is observed, then a reorg removes it: exposure is restored although no inclusion event ever existed for the reconciled operation
+ok 38 - retirement by ANOTHER operation (emergency recovery) is observed, then a reorg removes it: exposure is restored although no inclusion event ever existed for the reconciled operation
+  ---
+  duration_ms: 6.310547
+  type: 'test'
+  ...
+# Subtest: finalized (tag) retirement resolves the exposure; a depth heuristic is labelled and can be revoked
+ok 39 - finalized (tag) retirement resolves the exposure; a depth heuristic is labelled and can be revoked
+  ---
+  duration_ms: 1.746807
+  type: 'test'
+  ...
+# Subtest: an unrecognized implementation (migration) draws NO conclusion: state 2 is not recorded as retirement, and it is reported distinctly
+ok 40 - an unrecognized implementation (migration) draws NO conclusion: state 2 is not recorded as retirement, and it is reported distinctly
+  ---
+  duration_ms: 0.683522
+  type: 'test'
+  ...
+# Subtest: implementation and key state are read at the same block: the implementation at the FINALIZED block counts for finality
+ok 41 - implementation and key state are read at the same block: the implementation at the FINALIZED block counts for finality
+  ---
+  duration_ms: 0.554961
+  type: 'test'
+  ...
+# Subtest: both supported implementations can be allowed, by address or by code hash; an empty policy refuses to interpret anything
+ok 42 - both supported implementations can be allowed, by address or by code hash; an empty policy refuses to interpret anything
+  ---
+  duration_ms: 0.805441
+  type: 'test'
+  ...
+# Subtest: reconcileAllKeys reconciles keys that have no operation inclusion at all
+ok 43 - reconcileAllKeys reconciles keys that have no operation inclusion at all
+  ---
+  duration_ms: 0.649218
+  type: 'test'
+  ...
+# Subtest: direct readiness before signing: unsupported schedule, missing EOA and insufficient balance are all reported; explicit gas satisfies the schedule check
+ok 44 - direct readiness before signing: unsupported schedule, missing EOA and insufficient balance are all reported; explicit gas satisfies the schedule check
+  ---
+  duration_ms: 3.776143
+  type: 'test'
+  ...
+# Subtest: a fetch failure is a TRANSPORT failure (unknown whether the bundler saw the signature), an RPC error is an explicit REJECTION
+ok 45 - a fetch failure is a TRANSPORT failure (unknown whether the bundler saw the signature), an RPC error is an explicit REJECTION
+  ---
+  duration_ms: 9.348505
+  type: 'test'
+  ...
+# Subtest: addKeys / retireKeys provenance: derived live in this command, locally recorded (not re-derived), prepared in advance, and genuinely external are labelled differently
+ok 46 - addKeys / retireKeys provenance: derived live in this command, locally recorded (not re-derived), prepared in advance, and genuinely external are labelled differently
+  ---
+  duration_ms: 2.731132
+  type: 'test'
+  ...
+# Subtest: review: chain, EntryPoint, sender, nonce lane and sequence, submission, three distinct hashes, estimated vs maximum fee, validation vs execution, funding destinations
+ok 47 - review: chain, EntryPoint, sender, nonce lane and sequence, submission, three distinct hashes, estimated vs maximum fee, validation vs execution, funding destinations
+  ---
+  duration_ms: 0.8369
+  type: 'test'
+  ...
+# Subtest: review: a simulated application revert is the first, prominent thing, with the consequence spelled out; no estimated fee is shown for it
+ok 48 - review: a simulated application revert is the first, prominent thing, with the consequence spelled out; no estimated fee is shown for it
+  ---
+  duration_ms: 0.218089
+  type: 'test'
+  ...
+# Subtest: simulation classification: a revert is reported as a revert; a provider limitation is "unknown", never "reverts"
+ok 49 - simulation classification: a revert is reported as a revert; a provider limitation is "unknown", never "reverts"
+  ---
+  duration_ms: 1.280402
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 502.123629
+
+> @bunker/verifier@0.0.1 test
+> tsc -p . && node --test dist/test/*.test.js
+
+TAP version 13
+# Subtest: the single-file build has a no-network CSP, no external resource tags, and runs against a stub DOM
+ok 1 - the single-file build has a no-network CSP, no external resource tags, and runs against a stub DOM
+  ---
+  duration_ms: 257.940979
+  type: 'test'
+  ...
+# Subtest: the verifier sources and tests import nothing from @bunker/* and no relative path into other packages
+ok 2 - the verifier sources and tests import nothing from @bunker/* and no relative path into other packages
+  ---
+  duration_ms: 3.134039
+  type: 'test'
+  ...
+# Subtest: the verifier declares no @bunker dependency
+ok 3 - the verifier declares no @bunker dependency
+  ---
+  duration_ms: 0.330039
+  type: 'test'
+  ...
+# Subtest: both independent hash computations agree with every shared vector (confirmed against the real EntryPoint elsewhere)
+ok 4 - both independent hash computations agree with every shared vector (confirmed against the real EntryPoint elsewhere)
+  ---
+  duration_ms: 12.807584
+  type: 'test'
+  ...
+# Subtest: signature analysis: typed and personal vectors recover to the signer; every refused vector is malformed or recovers to someone else
+ok 5 - signature analysis: typed and personal vectors recover to the signer; every refused vector is malformed or recovers to someone else
+  ---
+  duration_ms: 73.487282
+  type: 'test'
+  ...
+# Subtest: calldata decoding: structurally invalid operations are blocking, valid ones expose the replacement key prominently
+ok 6 - calldata decoding: structurally invalid operations are blocking, valid ones expose the replacement key prominently
+  ---
+  duration_ms: 1.810977
+  type: 'test'
+  ...
+# Subtest: security-sensitive self-calls are flagged prominently; unknown self-calls are flagged as not understood
+ok 7 - security-sensitive self-calls are flagged prominently; unknown self-calls are flagged as not understood
+  ---
+  duration_ms: 1.746025
+  type: 'test'
+  ...
+# Subtest: verifyOperation: expected-next mismatch and wrong expected signer are blocking; matches are reported; report keeps the four values apart
+ok 8 - verifyOperation: expected-next mismatch and wrong expected signer are blocking; matches are reported; report keeps the four values apart
+  ---
+  duration_ms: 9.385986
+  type: 'test'
+  ...
+# Subtest: handleOps calldata of a bundle can be unpacked and verified
+ok 9 - handleOps calldata of a bundle can be unpacked and verified
+  ---
+  duration_ms: 5.031217
+  type: 'test'
+  ...
+# Subtest: online checks are optional and use a plain JSON-RPC endpoint only (mock): chain id mismatch is blocking
+ok 10 - online checks are optional and use a plain JSON-RPC endpoint only (mock): chain id mismatch is blocking
+  ---
+  duration_ms: 31.165929
+  type: 'test'
+  ...
+# Subtest: multi-address lists are displayed with the correct (EIP-55) checksum for EVERY element (regression: Array.map passed the index as chainId)
+ok 11 - multi-address lists are displayed with the correct (EIP-55) checksum for EVERY element (regression: Array.map passed the index as chainId)
+  ---
+  duration_ms: 0.914115
+  type: 'test'
+  ...
+# Subtest: signed operation WITHOUT an expected signer: explicit warning, signer identity NOT VERIFIED, no authentication claim
+ok 12 - signed operation WITHOUT an expected signer: explicit warning, signer identity NOT VERIFIED, no authentication claim
+  ---
+  duration_ms: 8.922726
+  type: 'test'
+  ...
+# Subtest: with the correct expected signer the check is reported as matching (and only then)
+ok 13 - with the correct expected signer the check is reported as matching (and only then)
+  ---
+  duration_ms: 2.982715
+  type: 'test'
+  ...
+# Subtest: WRONG chain id: without an expected signer it still "recovers" some other address (warned as unverified); with the expected signer it is a blocking mismatch
+ok 14 - WRONG chain id: without an expected signer it still "recovers" some other address (warned as unverified); with the expected signer it is a blocking mismatch
+  ---
+  duration_ms: 5.052106
+  type: 'test'
+  ...
+# Subtest: replacement: decoded-only vs checked against an independent expectation are reported differently
+ok 15 - replacement: decoded-only vs checked against an independent expectation are reported differently
+  ---
+  duration_ms: 2.53218
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 496.415753
+
+> @bunker/cli@0.0.1 test
+> tsc -p . && node --test dist/test/*.test.js
+
+TAP version 13
+# Subtest: only an explicit on-device refusal proves that no signature was produced
+ok 1 - only an explicit on-device refusal proves that no signature was produced
+  ---
+  duration_ms: 1.05066
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 118.224066
+
+> @bunker/recovery@0.0.1 test
+> tsc -p . && node --test dist/test/*.test.js
+
+TAP version 13
+1..0
+# tests 0
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6.206963
+
+> bunker-hw-diagnostics@0.1.0 build:browser
+> node bin/preflight.mjs browser && node browser/build.mjs
+
+
+Bunker diagnostics host preflight (target: browser) — no device is contacted
+
+  ✔ Node.js                                          v22.22.1
+  ✔ TypeScript (local)                               5.9.3
+  ✔ @types/node                                      22.15.0
+  ✔ @types/w3c-web-usb                               1.0.14
+  ✔ module viem                                      2.58.10
+  ✔ module esbuild                                   0.25.0
+  ✔ module @ledgerhq/hw-transport-webhid             6.36.0
+  ✔ module @ledgerhq/hw-transport-webusb             6.35.0
+  ✔ module buffer                                    6.0.3
+  ✔ build packages/core                              compiled with the local TypeScript
+  ✔ build packages/signer-trezor                     compiled with the local TypeScript
+  ✔ built packages/core/dist/src/index.js            
+  ✔ built packages/signer-trezor/dist/src/index.js   
+  ✔ local signature verification                     self-test passed (4 digest kinds): device signatures can be verified on this host
+
+Preflight passed.
+
+dist/index.html 1763 KiB sha256=a9f78ede0ca6e17df276398aefa4dee3e19a0e59ed3cbaee5c52b9e863e0b92f
+
+> bunker-hw-diagnostics@0.1.0 test
+> node bin/preflight.mjs trezor && node bin/export-plan.mjs --check && node --test test/*.test.mjs
+
+
+Bunker diagnostics host preflight (target: trezor) — no device is contacted
+
+  ✔ Node.js                                          v22.22.1
+  ✔ TypeScript (local)                               5.9.3
+  ✔ @types/node                                      22.15.0
+  ✔ @types/w3c-web-usb                               1.0.14
+  ✔ module viem                                      2.58.10
+  ✔ module @trezor/protobuf                          10.0.1
+  ✔ module @trezor/transport-common                  10.0.1
+  ✔ module usb                                       2.19.2
+  ✔ native usb binding                               loads
+  ✔ build packages/core                              compiled with the local TypeScript
+  ✔ build packages/signer-trezor                     compiled with the local TypeScript
+  ✔ built packages/core/dist/src/index.js            
+  ✔ built packages/signer-trezor/dist/src/index.js   
+  ✔ local signature verification                     self-test passed (4 digest kinds): device signatures can be verified on this host
+
+Preflight passed.
+
+python/plan.json is up to date
+TAP version 13
+# Subtest: ledger adapter: display=false, path string, publicKey discarded, hashed args without 0x
+ok 1 - ledger adapter: display=false, path string, publicKey discarded, hashed args without 0x
+  ---
+  duration_ms: 3.661658
+  type: 'test'
+  ...
+# Subtest: browser bundle loads and runs with no device
+ok 2 - browser bundle loads and runs with no device
+  ---
+  duration_ms: 598.456214
+  type: 'test'
+  ...
+# Subtest: mock trezor strict: schema-shaped paths pass, high/hardened rejected, signing verified
+ok 3 - mock trezor strict: schema-shaped paths pass, high/hardened rejected, signing verified
+  ---
+  duration_ms: 515.780777
+  type: 'test'
+  ...
+# Subtest: mock trezor with prompts: out-of-schema paths accepted WITH device warning
+ok 4 - mock trezor with prompts: out-of-schema paths accepted WITH device warning
+  ---
+  duration_ms: 320.202725
+  type: 'test'
+  ...
+# Subtest: mock ledger: any path under 44/60 up to depth 10 accepted; depth 11 rejected
+ok 5 - mock ledger: any path under 44/60 up to depth 10 accepted; depth 11 rejected
+  ---
+  duration_ms: 875.752407
+  type: 'test'
+  ...
+# Subtest: blind signing disabled surfaces as a classified failure, other tests continue
+ok 6 - blind signing disabled surfaces as a classified failure, other tests continue
+  ---
+  duration_ms: 221.634046
+  type: 'test'
+  ...
+# Subtest: fatal device error aborts remaining tests as not_executable
+ok 7 - fatal device error aborts remaining tests as not_executable
+  ---
+  duration_ms: 15.719826
+  type: 'test'
+  ...
+# Subtest: open failure still yields a report
+ok 8 - open failure still yields a report
+  ---
+  duration_ms: 14.810661
+  type: 'test'
+  ...
+# Subtest: report leaks no addresses, signatures, or hashes
+ok 9 - report leaks no addresses, signatures, or hashes
+  ---
+  duration_ms: 1077.934046
+  type: 'test'
+  ...
+# Subtest: signing refuses any non-test path
+ok 10 - signing refuses any non-test path
+  ---
+  duration_ms: 0.473077
+  type: 'test'
+  ...
+# Subtest: test namespaces never collide with the production-candidate catalogue
+ok 11 - test namespaces never collide with the production-candidate catalogue
+  ---
+  duration_ms: 0.443011
+  type: 'test'
+  ...
+# Subtest: sanitizer and classifier
+ok 12 - sanitizer and classifier
+  ---
+  duration_ms: 0.380133
+  type: 'test'
+  ...
+# Subtest: humanSummary renders and flags mock results
+ok 13 - humanSummary renders and flags mock results
+  ---
+  duration_ms: 250.369847
+  type: 'test'
+  ...
+# Subtest: classifier: transport and missing-device messages
+ok 14 - classifier: transport and missing-device messages
+  ---
+  duration_ms: 0.654488
+  type: 'test'
+  ...
+# Subtest: REGRESSION: 0x6d00 on EIP-712 (Nano S) is "unsupported", not "app not open"; other signing tests still run
+ok 15 - REGRESSION: 0x6d00 on EIP-712 (Nano S) is "unsupported", not "app not open"; other signing tests still run
+  ---
+  duration_ms: 674.523315
+  type: 'test'
+  ...
+# Subtest: if the device really disappears after a 0x6d00, the run is aborted via the probe
+ok 16 - if the device really disappears after a 0x6d00, the run is aborted via the probe
+  ---
+  duration_ms: 554.45587
+  type: 'test'
+  ...
+# Subtest: a real error on the hashed path is not hidden by an earlier unsupported method
+ok 17 - a real error on the hashed path is not hidden by an earlier unsupported method
+  ---
+  duration_ms: 656.532148
+  type: 'test'
+  ...
+# Subtest: Strict device, no workflow: nonstandard paths are rejected as path_forbidden, settings never touched, in-schema signing works
+ok 18 - Strict device, no workflow: nonstandard paths are rejected as path_forbidden, settings never touched, in-schema signing works
+  ---
+  duration_ms: 384.601169
+  type: 'test'
+  ...
+# Subtest: safety workflow with consent: hardened paths work with device warnings, Strict is restored, outcome reported
+ok 19 - safety workflow with consent: hardened paths work with device warnings, Strict is restored, outcome reported
+  ---
+  duration_ms: 357.867594
+  type: 'test'
+  ...
+# Subtest: safety workflow without consent: nothing changes, all tests reported not_executable
+ok 20 - safety workflow without consent: nothing changes, all tests reported not_executable
+  ---
+  duration_ms: 19.238577
+  type: 'test'
+  ...
+# Subtest: safety workflow on a PromptAlways device: untouched
+ok 21 - safety workflow on a PromptAlways device: untouched
+  ---
+  duration_ms: 327.67492
+  type: 'test'
+  ...
+# Subtest: restore refused on device: reported as FAIL with restored=false
+ok 22 - restore refused on device: reported as FAIL with restored=false
+  ---
+  duration_ms: 318.519667
+  type: 'test'
+  ...
+# Subtest: report is clean of addresses/signatures even for the direct adapter
+ok 23 - report is clean of addresses/signatures even for the direct adapter
+  ---
+  duration_ms: 303.478684
+  type: 'test'
+  ...
+# Subtest: host prerequisite failure: no device contact, every test not_executable, outcome is host_dependency_problem (never a device failure)
+ok 24 - host prerequisite failure: no device contact, every test not_executable, outcome is host_dependency_problem (never a device failure)
+  ---
+  duration_ms: 72.464484
+  type: 'test'
+  ...
+# Subtest: five outcome classes are kept apart: verified / produced-but-unverifiable (host) / verification mismatch / refused / unsupported
+ok 25 - five outcome classes are kept apart: verified / produced-but-unverifiable (host) / verification mismatch / refused / unsupported
+  ---
+  duration_ms: 318.20644
+  type: 'test'
+  ...
+# Subtest: selection by id, group and prefix; unmatched selectors are reported; a needed derivation is an explicit recorded step
+ok 26 - selection by id, group and prefix; unmatched selectors are reported; a needed derivation is an explicit recorded step
+  ---
+  duration_ms: 130.953544
+  type: 'test'
+  ...
+# Subtest: resume carries over established results under the same conditions and re-runs the rest
+ok 27 - resume carries over established results under the same conditions and re-runs the rest
+  ---
+  duration_ms: 363.880312
+  type: 'test'
+  ...
+# Subtest: announce BEFORE and observe IMMEDIATELY AFTER each operation, never batched; skipping and aborting are recorded, not failed
+ok 28 - announce BEFORE and observe IMMEDIATELY AFTER each operation, never batched; skipping and aborting are recorded, not failed
+  ---
+  duration_ms: 53.190712
+  type: 'test'
+  ...
+# Subtest: announcement tells the human what is about to happen and what to count BEFORE the operation
+ok 29 - announcement tells the human what is about to happen and what to count BEFORE the operation
+  ---
+  duration_ms: 1.529429
+  type: 'test'
+  ...
+# Subtest: only an actual path warning counts as a path warning (passphrase entry etc. do not)
+ok 30 - only an actual path warning counts as a path warning (passphrase entry etc. do not)
+  ---
+  duration_ms: 1.824172
+  type: 'test'
+  ...
+# Subtest: a stale user-supplied model from another device family is flagged; the detected device is authoritative
+ok 31 - a stale user-supplied model from another device family is flagged; the detected device is authoritative
+  ---
+  duration_ms: 27.27984
+  type: 'test'
+  ...
+# Subtest: Trezor JS backend: full EIP-712 is known-unsupported up front, the human is never asked to confirm it
+ok 32 - Trezor JS backend: full EIP-712 is known-unsupported up front, the human is never asked to confirm it
+  ---
+  duration_ms: 75.323406
+  type: 'test'
+  ...
+# Subtest: focus on a Strict Trezor without the workflow: nothing pointless is attempted
+ok 33 - focus on a Strict Trezor without the workflow: nothing pointless is attempted
+  ---
+  duration_ms: 20.433147
+  type: 'test'
+  ...
+# Subtest: D6 transition from Strict: Prompt applied with consent, used once, Strict restored, hardened path refused again
+ok 34 - D6 transition from Strict: Prompt applied with consent, used once, Strict restored, hardened path refused again
+  ---
+  duration_ms: 37.531418
+  type: 'test'
+  ...
+# Subtest: D6 transition precondition: a device NOT in Strict cannot test the transition; nothing is changed or restored
+ok 35 - D6 transition precondition: a device NOT in Strict cannot test the transition; nothing is changed or restored
+  ---
+  duration_ms: 39.622802
+  type: 'test'
+  ...
+# Subtest: D6 transition: if Strict is NOT back after the restore, the final check fails loudly
+ok 36 - D6 transition: if Strict is NOT back after the restore, the final check fails loudly
+  ---
+  duration_ms: 32.830251
+  type: 'test'
+  ...
+# Subtest: canonical readable messages used by the diagnostics
+ok 37 - canonical readable messages used by the diagnostics
+  ---
+  duration_ms: 0.321523
+  type: 'test'
+  ...
+# Subtest: resume from a v1 report: conditions derived from its device block, retroactive observations dropped
+ok 38 - resume from a v1 report: conditions derived from its device block, retroactive observations dropped
+  ---
+  duration_ms: 88.168531
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5579.701705

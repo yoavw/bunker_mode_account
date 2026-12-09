@@ -1,0 +1,16 @@
+{
+  "name": "bunker-bundler-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "End-to-end tests of SimpleBunkerModeAccount through a real, maintained ERC-4337 bundler (Rundler) on a geth dev chain with the canonical EntryPoint v0.9.0. Normal (safe) mempool validation; no unsafe mode.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": { "@bunker/core": "0.0.1", "viem": "2.58.10" },
+  "scripts": {
+    "env:up": "bash env/up.sh",
+    "env:down": "bash env/down.sh",
+    "verify:entrypoint": "node env/verify-entrypoint.mjs",
+    "e2e": "node e2e/run.mjs"
+  }
+}

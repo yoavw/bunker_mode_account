@@ -1,0 +1,42 @@
+{
+  "name": "bunker-hw-diagnostics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone Ledger/Trezor derivation-path and signing-format compatibility diagnostics for Bunker Mode. Does not touch funds.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@ledgerhq/hw-app-eth": "7.14.1",
+    "@ledgerhq/hw-transport-node-hid": "6.33.5",
+    "viem": "2.58.10",
+    "@bunker/signer-trezor": "0.0.1",
+    "@bunker/core": "0.0.1"
+  },
+  "devDependencies": {
+    "@ledgerhq/hw-transport-webhid": "6.36.0",
+    "@ledgerhq/hw-transport-webusb": "6.35.0",
+    "buffer": "6.0.3",
+    "esbuild": "0.25.0",
+    "jsdom": "26.1.0"
+  },
+  "scripts": {
+    "preflight": "node bin/preflight.mjs all",
+    "test": "node bin/preflight.mjs trezor && node bin/export-plan.mjs --check && node --test test/*.test.mjs",
+    "build:browser": "node bin/preflight.mjs browser && node browser/build.mjs",
+    "browser": "node bin/preflight.mjs browser && node browser/build.mjs && node browser/serve.mjs",
+    "ledger": "node bin/diagnostics.mjs ledger",
+    "ledger:focus": "node bin/diagnostics.mjs ledger --suite focus",
+    "ledger:path8": "node bin/diagnostics.mjs ledger --suite path8",
+    "trezor:path8": "node bin/diagnostics.mjs trezor --suite path8 --trezor-safety-workflow",
+    "trezor": "node bin/diagnostics.mjs trezor",
+    "trezor:focus": "node bin/diagnostics.mjs trezor --suite focus --trezor-safety-workflow",
+    "trezor:transition": "node bin/diagnostics.mjs trezor --trezor-transition",
+    "trezor:safety": "node bin/diagnostics.mjs trezor --trezor-safety-workflow",
+    "mock:ledger": "node bin/diagnostics.mjs ledger --mock default --yes --no-ask",
+    "mock:trezor": "node bin/diagnostics.mjs trezor --mock strict --yes --no-ask",
+    "gen:plan": "node bin/preflight.mjs trezor && node bin/export-plan.mjs"
+  }
+}

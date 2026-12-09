@@ -1,0 +1,307 @@
+{
+  "when": "2026-12-08T00:48:22.480Z",
+  "implementation": "minimal",
+  "impl": "0xb830887ee23d3f9ed8c27dbf7dcfe63037765475",
+  "factory": "0x6f2e42bb4176e9a7352a8bf8886255be9f3d2d13",
+  "results": [
+    {
+      "id": "W1a",
+      "title": "prepare: review contains replacement key, digest and max fee; bundler estimate (dummy signature) only raised values",
+      "verdict": "PASS",
+      "gas": {
+        "verificationGasLimit": "120000",
+        "callGasLimit": "75191",
+        "preVerificationGas": "56492",
+        "callGasBasis": "state-override-simulation",
+        "callGasNote": "execution simulated from the EntryPoint with the post-rotation key states"
+      }
+    },
+    {
+      "id": "W1x",
+      "title": "independent verifier: same userOpHash, signature recovers to the signer, replacement matches, no blocking finding",
+      "verdict": "PASS",
+      "hash": {
+        "userOpHash": "0x35e9557b18a17f82c402f0a65132156bf046a8a69aa2b1e386321f3f63877ceb",
+        "domainSeparator": "0xa26f5da094bfa72a796159111dd9952e5e72774987daab60609bd4e63ecaef79",
+        "structHash": "0x6fe971e63d9a4e985042d5c1f4c1ac645913ffea096ece536d1c4904bcf2a4e9",
+        "agree": true,
+        "viaTypedData": "0x35e9557b18a17f82c402f0a65132156bf046a8a69aa2b1e386321f3f63877ceb",
+        "viaManual": "0x35e9557b18a17f82c402f0a65132156bf046a8a69aa2b1e386321f3f63877ceb"
+      },
+      "findings": [
+        {
+          "level": "critical",
+          "text": "REPLACEMENT SIGNING KEY: 0xe6b382518FD4B7356d0755263DFc36988B7422BF will become the active key and the authenticating key will be retired. Confirm this address independently."
+        },
+        {
+          "level": "info",
+          "text": "call 0: native transfer of 0.000000000000000001 to 0x000000000000000000000000000000000000cafE"
+        },
+        {
+          "level": "info",
+          "text": "the replacement signer matches the address you supplied"
+        },
+        {
+          "level": "info",
+          "text": "the signature recovers to the expected signer"
+        }
+      ]
+    },
+    {
+      "id": "W1b",
+      "title": "signature is 65 bytes with v 31/32 and recovers to the signer",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W1c",
+      "title": "journal order: intent and signature persisted before submission",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W1d",
+      "title": "bundler accepted the signed operation",
+      "verdict": "PASS",
+      "ok": true,
+      "userOpHash": "0x35e9557b18a17f82c402f0a65132156bf046a8a69aa2b1e386321f3f63877ceb"
+    },
+    {
+      "id": "W1e",
+      "title": "included, execution succeeded, signer retired (observed), replacement active",
+      "verdict": "PASS",
+      "o": {
+        "userOpHash": "0x35e9557b18a17f82c402f0a65132156bf046a8a69aa2b1e386321f3f63877ceb",
+        "included": true,
+        "executionSucceeded": true,
+        "inclusionBlock": "8092",
+        "signerState": 2,
+        "implementation": {
+          "address": "0xb830887ee23d3f9ed8c27dbf7dcfe63037765475",
+          "recognized": true
+        },
+        "retiredObserved": true,
+        "retiredFinal": true,
+        "finalityBasis": "state and implementation read 1 blocks below the tip: a confirmation-depth HEURISTIC, not protocol finality",
+        "nonceOnChain": "1",
+        "nonceUsedByOther": false,
+        "bundleReverted": [],
+        "note": []
+      }
+    },
+    {
+      "id": "W1f",
+      "title": "finality is reported separately (depth heuristic on the dev chain, labelled)",
+      "verdict": "PASS",
+      "basis": "state and implementation read 1 blocks below the tip: a confirmation-depth HEURISTIC, not protocol finality",
+      "notes": []
+    },
+    {
+      "id": "W2a",
+      "title": "prepare works with no bundler at all (local bounds, simulation fallback)",
+      "verdict": "PASS",
+      "basis": "state-override-simulation"
+    },
+    {
+      "id": "W2b",
+      "title": "direct handleOps sent by the submission EOA",
+      "verdict": "PASS",
+      "sent": true,
+      "txHash": "0x906a1139b6c787a9bde8fd18308ef6acbf19a200826fbd5661f17f0f87b7ef56",
+      "outerGas": "372964",
+      "outerNonce": 0,
+      "maxFeePerGas": "15",
+      "maxPriorityFeePerGas": "1"
+    },
+    {
+      "id": "W2c",
+      "title": "outer transaction succeeded within the computed gas limit",
+      "verdict": "PASS",
+      "used": "131541",
+      "limit": "372964"
+    },
+    {
+      "id": "W2d",
+      "title": "included and rotation observed",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W2e",
+      "title": "retransmitting the same signed operation after inclusion is a no-op (no device, no tx)",
+      "verdict": "PASS",
+      "sent": false,
+      "skipped": "already included (execution succeeded)"
+    },
+    {
+      "id": "W3a",
+      "title": "after a failed device call and restart: key possibly exposed, operation signing_unresolved, listed as unresolved",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W3b",
+      "title": "preparing a second operation that reuses the reserved replacement key for another unresolved operation is refused",
+      "verdict": "PASS",
+      "msg": "operation not prepared:\n - replacement key 0xe6b382518FD4B7356d0755263DFc36988B7422BF is reserved for another unresolved operation 0x41190aaadacadcd9648cbf7916191435bde1d85e89f2d6a5da570b2419a0742b"
+    },
+    {
+      "id": "W4a",
+      "title": "replacement keeps nonce, replacement signer and calldata; fees raised",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W4b",
+      "title": "both signed variants stay attached to the exposed key",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W4c",
+      "title": "one variant included; the superseded one reports nonce consumed and is NOT treated as safely dead until retirement is final",
+      "verdict": "PASS",
+      "o1": {
+        "userOpHash": "0xbc0cd0505f22625d93c4004948754adb9ed7b3c48a298c08438709c95c476639",
+        "included": false,
+        "signerState": 2,
+        "implementation": {
+          "address": "0xb830887ee23d3f9ed8c27dbf7dcfe63037765475",
+          "recognized": true
+        },
+        "retiredObserved": true,
+        "retiredFinal": true,
+        "finalityBasis": "state and implementation read 1 blocks below the tip: a confirmation-depth HEURISTIC, not protocol finality",
+        "nonceOnChain": "1",
+        "nonceUsedByOther": true,
+        "bundleReverted": [],
+        "note": [
+          "the operation's nonce was consumed by a DIFFERENT operation; this one can no longer be included"
+        ]
+      }
+    },
+    {
+      "id": "W4d",
+      "title": "the exposed key is retired (observed) and no signed variant remains pending afterwards",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W5a",
+      "title": "retiring the replacement and the emergency key (lock-out) is refused",
+      "verdict": "PASS",
+      "m": "operation not prepared:\n - the replacement signer 0xe6b382518FD4B7356d0755263DFc36988B7422BF would not be active after this operation (state 2): accidental retirement\n - no active, unexposed signing key controlled by this wallet would remain: the account could be locked out"
+    },
+    {
+      "id": "W5b",
+      "title": "a replacement known to have signed (outside this journal) is refused although its on-chain state is 0",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W5c",
+      "title": "addKeys of a state-0 foreign key prepares with a warning (state was read from the chain, not assumed)",
+      "verdict": "PASS",
+      "m": ""
+    },
+    {
+      "id": "W6",
+      "title": "two independently active keys on two nonce lanes rotate in parallel",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W7a",
+      "title": "window discovery reads authoritative states: rotating 0 active, emergency 0 active, others 0",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W7b",
+      "title": "with a journal the next index is the lowest untouched; without one a gap is added (state 0 is not proof of never-signed)",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W7c",
+      "title": "an active key that is not derivable is reported as foreign, never assumed usable",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W8a",
+      "title": "the computed outer gas limit covers the real minimum for a call that burns its whole callGasLimit",
+      "verdict": "PASS",
+      "bound": "719641",
+      "minimum": "537119",
+      "ratio": 1.33
+    },
+    {
+      "id": "W8b",
+      "title": "outer tx succeeds at the computed limit; the burning execution reverted while the rotation persisted (reported)",
+      "verdict": "PASS",
+      "used": "495326",
+      "limit": "719641",
+      "o": {
+        "userOpHash": "0x12e29e948f67fbf6fab889212b6e4089521958cf425b1f190ca9f75bb83bbddd",
+        "included": true,
+        "executionSucceeded": false,
+        "inclusionBlock": "8213",
+        "signerState": 2,
+        "implementation": {
+          "address": "0xb830887ee23d3f9ed8c27dbf7dcfe63037765475",
+          "recognized": true
+        },
+        "retiredObserved": true,
+        "retiredFinal": true,
+        "finalityBasis": "state and implementation read 1 blocks below the tip: a confirmation-depth HEURISTIC, not protocol finality",
+        "nonceOnChain": "1",
+        "nonceUsedByOther": false,
+        "bundleReverted": [],
+        "note": []
+      }
+    },
+    {
+      "id": "W8c",
+      "title": "a limit equal to verification + call gas (no 64/63, calldata or overhead) fails: the bound is not trivially satisfied",
+      "verdict": "PASS",
+      "lowResult": "reverted"
+    },
+    {
+      "id": "W10a",
+      "title": "an upgrade call is flagged SECURITY and the outcome check reports it unpredictable",
+      "verdict": "PASS",
+      "calls": [
+        "SECURITY: call to the account itself, selector 0x4f1ef286 (100 bytes)"
+      ]
+    },
+    {
+      "id": "W10b",
+      "title": "after the migration: included, but under an unknown implementation NO key state is interpreted and no retirement is claimed (not recorded as retired)",
+      "verdict": "PASS",
+      "o": {
+        "userOpHash": "0xa6bd5cb4fa6f5c2055673a123c426a706ae2d265e5ef4cdbf705223383924c01",
+        "included": true,
+        "executionSucceeded": true,
+        "inclusionBlock": "8246",
+        "signerState": null,
+        "implementation": {
+          "address": "0x97fd63d049089cd70d9d139ccf9338c81372de68",
+          "recognized": false,
+          "reason": "implementation 0x97fd63d049089cd70d9d139ccf9338c81372de68 is not a known bunker implementation (the account may have been migrated; its authorization rules are not understood here)"
+        },
+        "retiredObserved": false,
+        "retiredFinal": false,
+        "nonceOnChain": "1",
+        "nonceUsedByOther": false,
+        "bundleReverted": [],
+        "note": [
+          "implementation 0x97fd63d049089cd70d9d139ccf9338c81372de68 is not a known bunker implementation (the account may have been migrated; its authorization rules are not understood here): key state is NOT interpreted. If this was an intentional migration it is not a failed rotation, but it is also not a bunker retirement and no retirement is claimed"
+        ]
+      }
+    },
+    {
+      "id": "W10c",
+      "title": "when the new implementation is explicitly allowed (a second supported implementation) the same state is interpreted: retired",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W10d",
+      "title": "an implementation can also be recognized by its runtime code hash",
+      "verdict": "PASS"
+    },
+    {
+      "id": "W9",
+      "title": "EOA key: encrypted by default; plaintext only with explicit opt-in; wrong passphrase fails; correct one restores it; never a bunker authority",
+      "verdict": "PASS"
+    }
+  ]
+}

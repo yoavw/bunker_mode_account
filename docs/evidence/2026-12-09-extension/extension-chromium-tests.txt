@@ -1,0 +1,24 @@
+PASS X0 setup in real Chromium: configuration, password-protected submission EOA and software signer stored, account deployed from the signing window, deposit made
+PASS X1 full lifecycle through the bundler in the signing window: prepared → intent → signature saved → device released → submitted → INCLUDED; journal order is the shared core's
+PASS X1b the wallet page shows the journal's durability ("strict": the browser confirmed it) and the operation as included with the signer retired
+PASS X2 window killed right after the intent was committed (before the device answered): after restart the operation is signing_unresolved, the key possibly exposed, no signature, no submission
+PASS X3 window killed after the device returned a signature but BEFORE it was saved: the signature is lost, conservatively (intent without result: unresolved, exposed), nothing was submitted anywhere
+PASS X4 window killed right after the signature was saved: the journal holds the signature and nothing was submitted yet
+PASS X5 after restart the signed operation is retransmitted through the bundler WITHOUT any device, any password or any new signing intent
+PASS X6 reconciliation (wallet page and service worker alike) finds the retransmitted operation INCLUDED and the signer retired
+PASS X7 after a full browser restart the journal, the configuration and the vault are intact: unresolved operations still listed, chain verifies
+PASS X8 two signing windows: while one holds the Web Lock (hung inside the lifecycle) the other is refused ("in progress") and writes no signing intent
+PASS X9 when the holder is killed the browser releases the lock; the other window then signs (against a fresh journal view that includes the first window's intent)
+PASS X10 the signing intent cannot be saved (quota): nothing signed, the device is not asked, the user is told
+PASS X11 the device signed but the signature cannot be saved: an emergency copy is offered locally, NOTHING is submitted, the device is not asked again, the key stays possibly exposed and the operation unresolved
+PASS X12 fake Trezor over WebUSB in the extension: consent asked, temporary Prompt applied, signature saved, Strict restored (read back) BEFORE any submission, device reports Strict at the "signed" state
+PASS X13 declined consent: no ApplySettings is ever sent to the (fake) Trezor and nothing is signed
+PASS X14 fake Trezor unplugged during signing (transport failure): UNKNOWN outcome recorded (sign.error, possibly exposed), explicit warning that Strict could not be restored, no library "Session background error"
+PASS X15 vault record is versioned PBKDF2-SHA256 ≥ 600000 + AES-256-GCM; chrome.storage.session holds nothing; chrome.storage.local holds only check counters; the mnemonic is nowhere in clear
+PASS X16 a wrong vault password is refused without side effects
+PASS X17 direct submission: a wrong password is refused, the right one unlocks the EOA in this page only and sends exactly ONE outer transaction; INCLUDED
+PASS X18 the service worker is terminated (CDP) while a lifecycle is running: signing and submission in the window complete regardless; the next message restarts the worker, which reconciles from the journal
+PASS X19 journal import: the same export and an older export change nothing ("already contained"); a DIFFERENT history is REFUSED (divergence) and nothing is written; newer local entries are never discarded
+PASS X20 production build: permissions are exactly alarms/storage/unlimitedStorage, no static host permissions, strict extension CSP, no remote script, no scripted-fake-device or crash-point code, no Node built-in imports; the test build is the only one with localhost host permissions
+
+22 PASS, 0 FAIL

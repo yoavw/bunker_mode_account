@@ -1,0 +1,219 @@
+{
+  "schema": "bunker-hw-diagnostics/v2",
+  "tool": {
+    "name": "bunker-hw-diagnostics",
+    "version": "0.2.0"
+  },
+  "createdAt": "2026-12-07T21:57:50.657Z",
+  "resultType": "physical-device",
+  "suite": "path8",
+  "family": "trezor",
+  "transport": "@bunker/signer-trezor (transport-common + protobuf) over node-usb",
+  "environment": "node v22.22.1 linux",
+  "userSupplied": {},
+  "selection": {
+    "only": [],
+    "skip": []
+  },
+  "device": {
+    "model": "T2T1",
+    "vendor": "trezor.io",
+    "firmware": "2.8.1",
+    "safetyChecks": "Strict",
+    "pinProtection": true,
+    "passphraseProtection": true,
+    "unlocked": true,
+    "bootloaderMode": false,
+    "initialized": true,
+    "safetyWorkflowRequested": true
+  },
+  "counts": {
+    "pass": 5
+  },
+  "outcomes": {
+    "ok": 4,
+    "signed_and_verified": 1
+  },
+  "safetyWorkflow": {
+    "initialLevel": "Strict",
+    "changed": true,
+    "restored": true,
+    "finalLevel": "Strict",
+    "buttonRequests": {
+      "applyPrompt": [
+        "ProtectCall"
+      ],
+      "restore": [
+        "ProtectCall"
+      ]
+    }
+  },
+  "saltNote": "addrFingerprint = first 4 bytes of keccak256(salt||address); salt is per-run and not included, so fingerprints cannot be reversed or matched to public addresses.",
+  "tests": [
+    {
+      "id": "host.preflight",
+      "group": "host",
+      "title": "host prerequisites and local signature-verification self-test",
+      "status": "pass",
+      "outcome": "ok",
+      "details": {
+        "verificationChecks": 4
+      }
+    },
+    {
+      "id": "device.info",
+      "group": "device",
+      "title": "device detection",
+      "status": "pass",
+      "durationMs": 474,
+      "details": {
+        "model": "T2T1",
+        "vendor": "trezor.io",
+        "firmware": "2.8.1",
+        "safetyChecks": "Strict",
+        "pinProtection": true,
+        "passphraseProtection": true,
+        "unlocked": true,
+        "bootloaderMode": false,
+        "initialized": true,
+        "safetyWorkflowRequested": true
+      },
+      "outcome": "ok"
+    },
+    {
+      "id": "derive.path8",
+      "group": "path8",
+      "title": "derive m/44'/60'/0'/8888'/1'/0'/0'/0'",
+      "conditions": {
+        "safetyChecks": "PromptTemporarily"
+      },
+      "status": "pass",
+      "path": "m/44'/60'/0'/8888'/1'/0'/0'/0'",
+      "note": "spec v2 shape, test slot 8888",
+      "confirmation": {
+        "required": false
+      },
+      "devicePrompts": [
+        "PassphraseEntry",
+        "UnknownDerivationPath"
+      ],
+      "automatic": {
+        "source": "protocol",
+        "buttonRequests": [
+          "PassphraseEntry",
+          "UnknownDerivationPath"
+        ]
+      },
+      "addrFingerprint": "4178a052",
+      "realWalletPath": false,
+      "observed": {
+        "screens": 2,
+        "confirmations": 2,
+        "note": "That was just derivation, not signing, correct?"
+      },
+      "durationMs": 72634,
+      "outcome": "ok"
+    },
+    {
+      "id": "sign.test.family8.personal.digest32",
+      "group": "path8",
+      "title": "personal.digest32 @ m/44'/60'/family'/8888'/chain'/index'/role'/key'",
+      "conditions": {
+        "safetyChecks": "PromptTemporarily"
+      },
+      "path": "m/44'/60'/0'/8888'/1'/0'/0'/0'",
+      "messageKind": "personal",
+      "messageLabel": "32-byte digest as raw bytes",
+      "confirmation": {
+        "required": true
+      },
+      "devicePrompts": [
+        "UnknownDerivationPath",
+        "Other",
+        "Other"
+      ],
+      "signMs": 14656,
+      "signature": {
+        "produced": true
+      },
+      "localVerification": "ok",
+      "automatic": {
+        "source": "protocol",
+        "buttonRequests": [
+          "UnknownDerivationPath",
+          "Other",
+          "Other"
+        ]
+      },
+      "signatureVerifiedAgainstDerivedAddress": true,
+      "observed": {
+        "display": "hex-message",
+        "screens": 3,
+        "confirmations": 3
+      },
+      "status": "pass",
+      "durationMs": 46553,
+      "outcome": "signed_and_verified"
+    },
+    {
+      "id": "safety.workflow",
+      "group": "safety-workflow",
+      "title": "temporary safety-check relaxation: consent, apply, use, restore",
+      "status": "pass",
+      "durationMs": 158568,
+      "details": {
+        "initialLevel": "Strict",
+        "changed": true,
+        "restored": true,
+        "finalLevel": "Strict",
+        "buttonRequests": {
+          "applyPrompt": [
+            "ProtectCall"
+          ],
+          "restore": [
+            "ProtectCall"
+          ]
+        }
+      },
+      "outcome": "ok"
+    }
+  ],
+  "analysis": {
+    "pathAcceptance": [
+      {
+        "id": "path8",
+        "path": "m/44'/60'/0'/8888'/1'/0'/0'/0'",
+        "result": "accepted_with_device_warning",
+        "prompts": [
+          "PassphraseEntry",
+          "UnknownDerivationPath"
+        ]
+      }
+    ],
+    "signing": [
+      {
+        "id": "sign.test.family8.personal.digest32",
+        "status": "pass",
+        "outcome": "signed_and_verified",
+        "verified": true,
+        "localVerification": "ok",
+        "display": "hex-message",
+        "observed": {
+          "display": "hex-message",
+          "screens": 3,
+          "confirmations": 3
+        },
+        "devicePrompts": [
+          "UnknownDerivationPath",
+          "Other",
+          "Other"
+        ],
+        "signMs": 14656,
+        "conditions": {
+          "safetyChecks": "PromptTemporarily"
+        }
+      }
+    ],
+    "rotation": []
+  }
+}

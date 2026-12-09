@@ -1,0 +1,19 @@
+PASS m1-0-wa replacement path: prepared (variantOf) -> sign.intent -> op.signed, persisted before any submission
+  observed: attempt 0: variant 1 accepted; replacement (+25% fees) ACCEPTED (the original had been accepted just before)
+PASS M1.0a at most one variant is ever included (they share a nonce)
+PASS M1.0b the exposed key is retired afterwards and no variant is treated as safely dead before retirement is final
+PASS M1.0c every signed variant stays attached to the key
+  observed: the included variant was the ORIGINAL (the bundler had already bundled it)
+PASS M1 the bundler ACCEPTED a +25% fee replacement for the same sender and nonce after accepting the original (whether it displaced the original in the pool is not established by this test: see the observed line for which variant was included)
+PASS m2-0-wa replacement path: prepared (variantOf) -> sign.intent -> op.signed, persisted before any submission
+  observed: attempt 0: variant 1 accepted; +1% replacement refused (rejected: replacement underpriced)
+PASS M2a the under-priced replacement was refused as an explicit REJECTION by bundler policy (not a transport failure)
+PASS M2b the refusal is recorded as rejected; the signature is still treated as disclosed (exposed)
+PASS M2 observed a bundler-policy refusal of an under-priced replacement
+PASS m2-direct-wa replacement path: prepared (variantOf) -> sign.intent -> op.signed, persisted before any submission
+PASS M2c the account has NO such limitation: the same +1% variant submitted directly is included
+  observed: two operations of the same sender (lane 0 / lane 7, keys 0xb3Be13… and 0x5E9A2C…): accepted / accepted
+PASS M3 both operations (distinct authorities and lanes) were accepted by the bundler and included; both signers retired
+
+12 PASS, 0 FAIL
+exit 0

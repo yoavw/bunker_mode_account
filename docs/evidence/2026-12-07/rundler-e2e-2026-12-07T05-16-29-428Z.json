@@ -1,0 +1,503 @@
+{
+  "env": {
+    "when": "2026-12-07T05:16:29.428Z",
+    "implementation": "minimal",
+    "geth": "Geth/v1.17.11-stable-8f1cb155/linux-amd64/go1.27.4",
+    "dockerImages": [
+      "bunker-rundler=ffdc5fca2d55",
+      "bunker-geth=052f659141f5"
+    ],
+    "supportedEntryPoints": [
+      "0x433709009B8330FDa32311DF1C2AFA402eD8D009"
+    ],
+    "entryPointCodeHash": "0x14ee3fe0191de027aecf20ffd7dbd985f5023b898fa429485d2dfe2286b42750",
+    "chainId": 1337,
+    "contracts": {
+      "implementation": "0xb7278a61aa25c888815afc32ad3cc52ff24fe575",
+      "factory": "0xcd8a1c3ba11cf5ecfa6267617243239504a98d90",
+      "reverter": "0x82e01223d51eb87e16a03e24687edf0f294da6f1"
+    }
+  },
+  "results": [
+    {
+      "id": "S0",
+      "title": "negative control: an account that reads TIMESTAMP in validation is REJECTED (the bundler really enforces ERC-7562 in this configuration)",
+      "rpc": {
+        "accepted": false,
+        "error": "-32502 account uses banned opcode: TIMESTAMP"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "S1",
+      "title": "counterfactual account deployed by the first UserOp (initCode) and rotated in the same operation; conservative default bound",
+      "userOpHash": "0x403590cda31c88d2ce3089ea1b20902501a17c8f757f4ded35bfce8617afbd06",
+      "gas": {
+        "verificationGasLimit": "400000",
+        "callGasLimit": "18305",
+        "preVerificationGas": "49292"
+      },
+      "rpc": {
+        "accepted": true,
+        "hashReturned": "0x403590cda31c88d2ce3089ea1b20902501a17c8f757f4ded35bfce8617afbd06",
+        "hashMatches": true
+      },
+      "hashMatchesEntryPoint": true,
+      "included": true,
+      "onChain": {
+        "success": true,
+        "actualGasUsed": "293030",
+        "txHash": "0x6df9e5c4f3408cd6c9947e38389b1ae9ccff23eb7768402f2244ed6afc5b2dc1",
+        "block": "274"
+      },
+      "gasPlan": {
+        "pvg": "49292",
+        "cgl": "18305",
+        "vgl": "400000",
+        "vglBound": "400000",
+        "vglBundlerEstimate": "293397"
+      },
+      "accountDeployed": true,
+      "keyStates": {
+        "0x97d8e2245Ec545B090f8b4933477D24087F4eE3E": 2,
+        "0x3f94dc30cF3D99E641410a28dFefBD49c4e8079B": 1,
+        "0x494c19495F47BC1af2535BB1b9b37e0099580386": 1
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "S2",
+      "title": "consecutive rotations 2..4 on the same account (each op waits for the previous inclusion; each signed by the then-active key)",
+      "rotations": [
+        {
+          "i": 2,
+          "rpcAccepted": true,
+          "included": true,
+          "success": true,
+          "gasUsed": "117101",
+          "vgl": "120000"
+        },
+        {
+          "i": 3,
+          "rpcAccepted": true,
+          "included": true,
+          "success": true,
+          "gasUsed": "117127",
+          "vgl": "120000"
+        },
+        {
+          "i": 4,
+          "rpcAccepted": true,
+          "included": true,
+          "success": true,
+          "gasUsed": "117101",
+          "vgl": "120000"
+        }
+      ],
+      "keyStates": {
+        "0x97d8e2245Ec545B090f8b4933477D24087F4eE3E": 2,
+        "0x494c19495F47BC1af2535BB1b9b37e0099580386": 2,
+        "0xa8dAed09d31A125aBaf14aD64a404638c6a3319E": 2,
+        "0x5642eed4F15efd8865427247d315a94aE40cd781": 2,
+        "0xb9d65e423deed87DD876438d18C9b341B4C83Db4": 1,
+        "0x3f94dc30cF3D99E641410a28dFefBD49c4e8079B": 1
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "S2b",
+      "title": "an op signed by a key that is not active yet (its installing rotation is not included) is refused by the bundler",
+      "rpc": {
+        "accepted": false,
+        "error": "-32507 Invalid account signature"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "S3",
+      "title": "application execution reverts but the key rotation persists (receipt success=false)",
+      "userOpHash": "0xc7fc8ffb30fbf547d7db9663552d6e6f213690bee89295a19192018e305dab93",
+      "gas": {
+        "verificationGasLimit": "120000",
+        "callGasLimit": "100000",
+        "preVerificationGas": "47984"
+      },
+      "rpc": {
+        "accepted": true,
+        "hashReturned": "0xc7fc8ffb30fbf547d7db9663552d6e6f213690bee89295a19192018e305dab93",
+        "hashMatches": true
+      },
+      "hashMatchesEntryPoint": true,
+      "included": true,
+      "onChain": {
+        "success": false,
+        "actualGasUsed": "138843",
+        "txHash": "0x49a2f3de4a1d4be08db166fcb8a4df7f2bdd90905d0a0a399388c9cb47cc0be5",
+        "block": "290"
+      },
+      "estimateOfRevertingCalldata": "-32521 execution reverted",
+      "keyStates": {
+        "0x9CEDa697144C54C4bFC37b44CaDeA7B496C9e33C": 2,
+        "0xA38A6ed2B599c90950d947B3A99F31f83630a52E": 1
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "S4",
+      "title": "recovery op by the emergency key: rotates itself in validation and retires two never-used keys (0->2) in execution; the requested states are verified after inclusion",
+      "userOpHash": "0xafff9acb7e110b182b3a2575c6b0e7a41656928df6cc72b4c065b44bd7d39686",
+      "gas": {
+        "verificationGasLimit": "120000",
+        "callGasLimit": "63477",
+        "preVerificationGas": "47732"
+      },
+      "rpc": {
+        "accepted": true,
+        "hashReturned": "0xafff9acb7e110b182b3a2575c6b0e7a41656928df6cc72b4c065b44bd7d39686",
+        "hashMatches": true
+      },
+      "hashMatchesEntryPoint": true,
+      "included": true,
+      "onChain": {
+        "success": true,
+        "actualGasUsed": "175525",
+        "txHash": "0x6402c84126bc9793d6c2a1e9f156020a1ab19249b85a5a5c3d57f1399cffec2c",
+        "block": "303"
+      },
+      "gasPlan": {
+        "pvg": "47732",
+        "cgl": "63477",
+        "vgl": "120000",
+        "vglBound": "120000",
+        "vglBundlerEstimate": "86154"
+      },
+      "keyStates": {
+        "0x61D4144f51530B22D16b8b5eDFfee9b46DBc150e": 2,
+        "0xee62b9b0f0e739BF11a6275Aeea65f6C2498E02d": 1,
+        "0x57e64e38b6b2Af995edad9E2472734548d7378A3": 2,
+        "0x2cA28Aa9aDF59d08CbF2335C9eBf3c939781054a": 2,
+        "0x53a50F34df2fFC11B80FA3193cAF407e46E2014c": 1
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "S5",
+      "title": "any active key may retire another active key (1->2): the documented equal-authority property (D3); signed with the personal_sign type (v 31/32)",
+      "userOpHash": "0x21bc7258e300673d2721ea5b38036ea10c896ac114d1af4c483dc02c754c0eb9",
+      "gas": {
+        "verificationGasLimit": "120000",
+        "callGasLimit": "15560",
+        "preVerificationGas": "47360"
+      },
+      "rpc": {
+        "accepted": true,
+        "hashReturned": "0x21bc7258e300673d2721ea5b38036ea10c896ac114d1af4c483dc02c754c0eb9",
+        "hashMatches": true
+      },
+      "hashMatchesEntryPoint": true,
+      "included": true,
+      "onChain": {
+        "success": true,
+        "actualGasUsed": "116948",
+        "txHash": "0xdae7d48a7014a06bcbe18a2ed59914c2a3e4f46442faec6252ef8bab252bbbe0",
+        "block": "304"
+      },
+      "gasPlan": {
+        "pvg": "47360",
+        "cgl": "15560",
+        "vgl": "120000",
+        "vglBound": "120000",
+        "vglBundlerEstimate": "65059"
+      },
+      "keyStates": {
+        "0x53a50F34df2fFC11B80FA3193cAF407e46E2014c": 2,
+        "0xF276d5E7D1A24c9BF0398c3Dd381B4f0959Aa759": 1,
+        "0xee62b9b0f0e739BF11a6275Aeea65f6C2498E02d": 2
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "S6",
+      "title": "idempotent retirement: the list contains two already-retired keys (2->2) and one never-used key (0->2)",
+      "userOpHash": "0x68baed83a35f40b5ddb65efb750dd884162f67f113db42b2159eb2f6b3d66709",
+      "gas": {
+        "verificationGasLimit": "120000",
+        "callGasLimit": "41955",
+        "preVerificationGas": "48116"
+      },
+      "rpc": {
+        "accepted": true,
+        "hashReturned": "0x68baed83a35f40b5ddb65efb750dd884162f67f113db42b2159eb2f6b3d66709",
+        "hashMatches": true
+      },
+      "hashMatchesEntryPoint": true,
+      "included": true,
+      "onChain": {
+        "success": true,
+        "actualGasUsed": "139630",
+        "txHash": "0xe116864718fdcd29a272b1ccef208003ee5b83310626e6eb6b766d9f12eaefd7",
+        "block": "318"
+      },
+      "gasPlan": {
+        "pvg": "48116",
+        "cgl": "41955",
+        "vgl": "120000",
+        "vglBound": "120000",
+        "vglBundlerEstimate": "65117"
+      },
+      "keyStates": {
+        "0x27DCd0cdA15563379f16beE211e71F9eE770067f": 2,
+        "0x791DA63FC7040a277Df03878e2Cf6DaDA3C9C2cA": 2,
+        "0xe7060eD436dFfeF0AE89FE482E04b472DC2c9303": 2,
+        "0x218b1faDEd0172336C6F295961b71BC9c0Eb1bC6": 2,
+        "0x0AeEB987d6b210aFd3Fa956026900DB8Bb18a6E8": 1
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "S6b",
+      "title": "recovery whose retirement execution fails: the emergency key is still rotated (validation), the requested retirement did NOT happen, and the retry signed by the replacement signer retires the keys (state 2 verified)",
+      "first": {
+        "userOpHash": "0x738e790bc48296142f32513c813c2c497dc38d5c3c11b314498cafd7d9e997fd",
+        "gas": {
+          "verificationGasLimit": "120000",
+          "callGasLimit": "30000",
+          "preVerificationGas": "48080"
+        },
+        "rpc": {
+          "accepted": true,
+          "hashReturned": "0x738e790bc48296142f32513c813c2c497dc38d5c3c11b314498cafd7d9e997fd",
+          "hashMatches": true
+        },
+        "hashMatchesEntryPoint": true,
+        "included": true,
+        "onChain": {
+          "success": false,
+          "actualGasUsed": "151899",
+          "txHash": "0x231077c104032212f31d99deb36bd63772f11095dde6344431fd524508021369",
+          "block": "331"
+        },
+        "gasPlan": {
+          "pvg": "48080",
+          "cgl": "90586",
+          "vgl": "120000",
+          "vglBound": "120000",
+          "vglBundlerEstimate": "86194"
+        }
+      },
+      "keyStatesAfterFirst": {
+        "0x13f79a87Fd599b082ff9eC3Cd5278eCeE00d5dfB": 2,
+        "0x894e7Ab64faF43F91Cb02deC30fE9714Df629dDc": 1,
+        "0x41Dd2B0788cb69DA68eCf76D815836Ea7E55c349": 0,
+        "0x1587109B8D575A8389bCdbba8C3Fc37f043B64f2": 0,
+        "0x52f4eeBc4D45F3b60152AF4AE297898749305508": 0
+      },
+      "retry": {
+        "userOpHash": "0xddca2da6587c05e93818a95a00666c12c93bad4fff279c88bbfd88c0bfbbcc55",
+        "gas": {
+          "verificationGasLimit": "120000",
+          "callGasLimit": "90586",
+          "preVerificationGas": "48092"
+        },
+        "rpc": {
+          "accepted": true,
+          "hashReturned": "0xddca2da6587c05e93818a95a00666c12c93bad4fff279c88bbfd88c0bfbbcc55",
+          "hashMatches": true
+        },
+        "hashMatchesEntryPoint": true,
+        "included": true,
+        "onChain": {
+          "success": true,
+          "actualGasUsed": "182860",
+          "txHash": "0xf926f6a3336ecb9b8874776891ebcdf7801627305cb7f61aa14041091f6fdc06",
+          "block": "332"
+        },
+        "gasPlan": {
+          "pvg": "48092",
+          "cgl": "90586",
+          "vgl": "120000",
+          "vglBound": "120000",
+          "vglBundlerEstimate": "65109"
+        }
+      },
+      "keyStatesAfterRetry": {
+        "0x894e7Ab64faF43F91Cb02deC30fE9714Df629dDc": 2,
+        "0xE292F45bDdBC5ef39642229A0b5e1202374E38e0": 1,
+        "0x41Dd2B0788cb69DA68eCf76D815836Ea7E55c349": 2,
+        "0x1587109B8D575A8389bCdbba8C3Fc37f043B64f2": 2,
+        "0x52f4eeBc4D45F3b60152AF4AE297898749305508": 2
+      },
+      "verdict": "PASS"
+    },
+    {
+      "id": "S7",
+      "title": "invalid signatures, unsupported signature types, malformed rotation parameters and retired authorities are all refused at the bundler RPC",
+      "rotationBeforeRetiredTests": {
+        "included": true,
+        "success": true
+      },
+      "cases": [
+        {
+          "name": "signed by an unknown key",
+          "accepted": false,
+          "error": "-32507 Invalid account signature"
+        },
+        {
+          "name": "replacement signer is an already active key",
+          "accepted": false,
+          "error": "-32507 Invalid account signature"
+        },
+        {
+          "name": "dirty upper bits in the replacement-signer word (malformed structure)",
+          "accepted": false,
+          "error": "-32500 validation reverted: [reason]: AA23 reverted"
+        },
+        {
+          "name": "replacement signer is the zero address",
+          "accepted": false,
+          "error": "-32507 Invalid account signature"
+        },
+        {
+          "name": "66-byte signature (trailing byte)",
+          "accepted": false,
+          "error": "-32507 Invalid account signature"
+        },
+        {
+          "name": "unsupported v = 29",
+          "accepted": false,
+          "error": "-32507 Invalid account signature"
+        },
+        {
+          "name": "empty signature",
+          "accepted": false,
+          "error": "-32507 Invalid account signature"
+        },
+        {
+          "name": "callData is BaseAccount.execute (no rotation parameters)",
+          "accepted": false,
+          "error": "-32500 validation reverted: [reason]: AA23 reverted"
+        },
+        {
+          "name": "signed by a RETIRED key (its rotation is included)",
+          "accepted": false,
+          "error": "-32507 Invalid account signature"
+        },
+        {
+          "name": "replacement signer is a retired key",
+          "accepted": false,
+          "error": "-32507 Invalid account signature"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "S8a",
+      "title": "verificationGasLimit: ground truth (real signature) vs local simulation with a dummy key + state override vs the bundler estimate",
+      "rows": [
+        {
+          "conservativeBound": "120000",
+          "trueMinimumVerificationGas": "74649",
+          "localSimulationDummyKeyStateOverride": "74649",
+          "bundlerEstimate": "85948",
+          "bundlerUndercount": "-11299",
+          "preVerificationGas": "45804",
+          "callGasLimit": "18304"
+        }
+      ],
+      "cause": "Rundler's estimator rewrites accountGasLimits/fees for every probe (VerificationGasEstimationHelper._setVerificationGas), which changes the userOpHash, so ANY signature fails and the account always takes the cheap failure path; its estimate therefore equals the failure-path gas for valid, invalid and state-overridden signatures alike. Accounts whose success path costs much more than the failure path (this one, by design: storage writes only on success) are undercounted.",
+      "tolerance": "binary search resolution is 100 gas: local simulation must be within [-100, +300] of the true minimum",
+      "verdict": "PASS"
+    },
+    {
+      "id": "S8b",
+      "title": "real operations with each strategy: RPC acceptance vs inclusion",
+      "trials": [
+        {
+          "strategy": "bundler estimate as is",
+          "verificationGasLimit": "85948",
+          "rpcAccepted": true,
+          "included": true,
+          "success": true
+        },
+        {
+          "strategy": "conservative bound (default)",
+          "verificationGasLimit": "120000",
+          "rpcAccepted": true,
+          "included": true,
+          "success": true
+        },
+        {
+          "strategy": "local simulation + 10% (optional)",
+          "verificationGasLimit": "82113",
+          "rpcAccepted": true,
+          "included": true,
+          "success": true
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "S8c",
+      "title": "counterfactual first operation: smallest verificationGasLimit by twin-account simulation (deployment + rotation); twin simulation proves deployment and validation cost only, not execution by the real account",
+      "rows": [
+        {
+          "localSimulationWithTwin": "256398",
+          "conservativeBound": "400000"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "id": "S8d",
+      "title": "recovery operations retiring k never-used keys during execution: callGasLimit from the bundler estimate (the retirement cost lives there, verificationGasLimit is independent of k)",
+      "rows": [
+        {
+          "retiredKeys": 1,
+          "estimatedCallGasLimit": "36367",
+          "verificationGasLimit": "120000",
+          "included": true,
+          "success": true,
+          "actualGasUsed": "151093",
+          "allRetired": true
+        },
+        {
+          "retiredKeys": 2,
+          "estimatedCallGasLimit": "63477",
+          "verificationGasLimit": "120000",
+          "included": true,
+          "success": true,
+          "actualGasUsed": "175551",
+          "allRetired": true
+        },
+        {
+          "retiredKeys": 4,
+          "estimatedCallGasLimit": "117697",
+          "verificationGasLimit": "120000",
+          "included": true,
+          "success": true,
+          "actualGasUsed": "224366",
+          "allRetired": true
+        },
+        {
+          "retiredKeys": 8,
+          "estimatedCallGasLimit": "226135",
+          "verificationGasLimit": "120000",
+          "included": true,
+          "success": true,
+          "actualGasUsed": "322037",
+          "allRetired": true
+        },
+        {
+          "retiredKeys": 16,
+          "estimatedCallGasLimit": "443017",
+          "verificationGasLimit": "120000",
+          "included": true,
+          "success": true,
+          "actualGasUsed": "522825",
+          "allRetired": true
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ]
+}

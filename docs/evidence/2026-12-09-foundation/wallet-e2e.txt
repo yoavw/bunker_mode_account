@@ -1,0 +1,36 @@
+PASS W1a prepare: review contains replacement key, digest and max fee; bundler estimate (dummy signature) only raised values
+PASS W1x independent verifier: same userOpHash, signature recovers to the signer, replacement matches, no blocking finding
+PASS W1b signature is 65 bytes with v 31/32 and recovers to the signer
+PASS W1c journal order: intent and signature persisted before submission
+PASS W1d bundler accepted the signed operation
+PASS W1e included, execution succeeded, signer retired (observed), replacement active
+PASS W1f finality is reported separately (depth heuristic on the dev chain, labelled)
+PASS W2a prepare works with no bundler at all (local bounds, simulation fallback)
+PASS W2b direct handleOps sent by the submission EOA
+PASS W2c outer transaction succeeded within the computed gas limit
+PASS W2d included and rotation observed
+PASS W2e retransmitting the same signed operation after inclusion is a no-op (no device, no tx)
+PASS W3a after a failed device call and restart: key possibly exposed, operation signing_unresolved, listed as unresolved
+PASS W3b preparing a second operation that reuses the reserved replacement key for another unresolved operation is refused
+PASS W4a replacement keeps nonce, replacement signer and calldata; fees raised
+PASS W4b both signed variants stay attached to the exposed key
+PASS W4c one variant included; the superseded one reports nonce consumed and is NOT treated as safely dead until retirement is final
+PASS W4d the exposed key is retired (observed) and no signed variant remains pending afterwards
+PASS W5a retiring the replacement and the emergency key (lock-out) is refused
+PASS W5b a replacement known to have signed (outside this journal) is refused although its on-chain state is 0
+PASS W5c addKeys of a state-0 foreign key prepares with a warning (state was read from the chain, not assumed)
+PASS W6 two independently active keys on two nonce lanes rotate in parallel
+PASS W7a window discovery reads authoritative states: rotating 0 active, emergency 0 active, others 0
+PASS W7b with a journal the next index is the lowest untouched; without one a gap is added (state 0 is not proof of never-signed)
+PASS W7c an active key that is not derivable is reported as foreign, never assumed usable
+PASS W8a the computed outer gas limit covers the real minimum for a call that burns its whole callGasLimit
+PASS W8b outer tx succeeds at the computed limit; the burning execution reverted while the rotation persisted (reported)
+PASS W8c a limit equal to verification + call gas (no 64/63, calldata or overhead) fails: the bound is not trivially satisfied
+PASS W10a an upgrade call is flagged SECURITY and the outcome check reports it unpredictable
+PASS W10b after the migration: included, but under an unknown implementation NO key state is interpreted and no retirement is claimed (not recorded as retired)
+PASS W10c when the new implementation is explicitly allowed (a second supported implementation) the same state is interpreted: retired
+PASS W10d an implementation can also be recognized by its runtime code hash
+PASS W9 EOA key: encrypted by default; plaintext only with explicit opt-in; wrong passphrase fails; correct one restores it; never a bunker authority
+
+33 PASS, 0 FAIL
+exit 0

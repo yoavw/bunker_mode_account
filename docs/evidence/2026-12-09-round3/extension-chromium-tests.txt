@@ -1,0 +1,54 @@
+PASS X0 setup in real Chromium: configuration, password-protected submission EOA and software signer stored, account deployed from the signing window, deposit made
+PASS X1 full lifecycle through the bundler in the signing window: prepared → intent → signature saved → device released → submitted → INCLUDED; journal order is the shared core's
+PASS X1b the wallet page shows the journal's durability ("strict": the browser confirmed it) and the operation as included with the signer retired
+PASS X2 window killed right after the intent was committed (before the device answered): after restart the operation is signing_unresolved, the key possibly exposed, no signature, no submission
+PASS X3 window killed after the device returned a signature but BEFORE it was saved: the signature is lost, conservatively (intent without result: unresolved, exposed), nothing was submitted anywhere
+PASS X4 window killed right after the signature was saved: the journal holds the signature and nothing was submitted yet
+PASS X5 after restart the signed operation is retransmitted through the bundler WITHOUT any device, any password or any new signing intent
+PASS X6 reconciliation (wallet page and service worker alike) finds the retransmitted operation INCLUDED and the signer retired
+PASS X7 after a full browser restart the journal, the configuration and the vault are intact: unresolved operations still listed, chain verifies
+PASS X8 two signing windows: while one owns the hardware session (hung inside the signing lifecycle) the other is refused AT CONNECT ("owns the hardware session"): no device contact, no derivation, no intent
+PASS X9 when the holder is killed the browser releases the hardware and account locks; the other window then connects and signs (against a fresh journal view that includes the first window's intent)
+PASS X10 the signing intent cannot be saved (quota): nothing signed, the device is not asked, the user is told
+PASS X11 the device signed but the signature cannot be saved: an emergency copy is offered locally, NOTHING is submitted, the device is not asked again, the key stays possibly exposed and the operation unresolved
+PASS X15 vault record is versioned PBKDF2-SHA256 ≥ 600000 + AES-256-GCM; chrome.storage.session holds nothing; chrome.storage.local holds only check counters; the mnemonic is nowhere in clear
+PASS X16 a wrong vault password is refused without side effects
+PASS X17 direct submission: a wrong password is refused, the right one unlocks the EOA in this page only and sends exactly ONE outer transaction; INCLUDED
+PASS X18 the service worker is terminated (CDP) while a lifecycle is running: signing and submission in the window complete regardless; the next message restarts the worker, which reconciles from the journal
+PASS X19 journal import: the same export and an older export change nothing ("already contained"); a DIFFERENT history is REFUSED (divergence) and nothing is written; newer local entries are never discarded
+PASS X21a the wallet journal starts with its init entry (identity bound to the wallet id and journal id) and the configuration holds the matching binding
+PASS X21 journal database DELETED while the configuration survives: the wallet page shows RECOVERY REQUIRED, the database is NOT recreated (not by the page, the signing window or the service worker), the signing window refuses, the worker reports recovery-required
+PASS X21b explicit restoration: an export SHORTER than what this installation recorded is refused (it would discard newer signing history); a malformed or foreign one is refused; the full export restores the journal and the wallet works again
+PASS X22 journal TRUNCATED (last two entries removed) while the head witness survives: detected as a rollback, signing refused, what remains can be exported first, a damaged database is replaced only on explicit confirmation, and restoration brings back every entry
+PASS X23 journal database present but EMPTIED (unexpected empty storage for an existing wallet): refused as a rollback ("EMPTY"), then restored from the export
+PASS X24 a DIFFERENT journal database (another identity) in the place of this wallet's journal: refused as an identity mismatch, nothing is signed from it, and the right export replaces it only on explicit confirmation
+PASS X25 import validation (C6/C8): hash-valid journals with a malformed security event, an unknown event type or a malformed signed operation are REFUSED and nothing is written
+PASS X26 identity fields are locked after initialisation; an RPC on another chain id, an RPC with the same chain id but ANOTHER GENESIS, and a bundler on another chain are all refused and the stored configuration is unchanged
+PASS X27 a stale window (loaded before another window changed the configuration) cannot overwrite it: its save is refused with the revision conflict, the newer value stands
+PASS X28 a signing request created for a different wallet identity is refused by the signing window
+PASS X29 the observation worker checks the RPC's chain identity first: with an RPC that has the same chain id but another genesis it reads nothing for the journal and appends nothing (state "wrong-chain")
+PASS X30 deployment and deposit were sent through the shared EOA path: each has its exact serialized bytes in the journal BEFORE the result entry, and a recorded result
+PASS X31 two wallet pages depositing at the same instant with the same submission EOA: each outcome is either "deposited" (verified from the EntryPoint's Deposited event and the balance) or refused by the shared lock; at least one succeeds; never a nonce collision (all deposit nonces distinct)
+PASS X32 killed BEFORE the outer transaction was persisted: no outer transaction exists anywhere (nothing to retransmit, said so); the explicit direct submission then creates exactly ONE and the operation is included
+PASS X33 killed AFTER the outer transaction was persisted but BEFORE it was sent: the exact bytes are in the journal and nothing is on chain; a new direct submission creates NOTHING new; retransmission (no unlock) sends the IDENTICAL transaction: same hash on chain, same bytes in the journal, operation included
+PASS X34 killed while the RPC request was in flight: after restart the identical bytes are what exists; retransmission neither creates a second outer transaction nor consumes another nonce; the operation is included
+PASS X35 killed after the RPC accepted it but BEFORE the result was recorded: after restart the identical bytes are what exists; retransmission neither creates a second outer transaction nor consumes another nonce; the operation is included
+PASS X36 unsigned export in the signing window: the file has NO signature field, the canonical hash is shown and equals the journal's, exporting appended nothing (no intent, no device), and the INDEPENDENT verifier CLI accepts the file and prints the same userOpHash
+PASS X37 the SIGNED export is gated behind an explicit acknowledgement; once acknowledged it carries the real signature (and says so)
+PASS X38 triple-click on Connect: exactly ONE connection is made (the other clicks are refused: "in progress" / not allowed in this state)
+PASS X39 while a signing request is in flight every other action (prepare, release, abandon, connect, a second sign, any submission, export) is REFUSED by the handlers even with the buttons force-enabled: state stays "signing", the journal gains nothing, the device is not released
+PASS X40 after signing: abandon, a second sign, prepare, connect and release are refused (a signed operation is never "abandoned" or re-signed in this window); a double-click on Submit sends ONE submission
+PASS X20 production build: permissions are exactly alarms/storage/unlimitedStorage, no static host permissions, strict extension CSP, no remote script, no scripted-fake-device or crash-point code, no Node built-in imports; the test build is the only one with localhost host permissions
+PASS X41 killed AFTER the deployment was mined but BEFORE the account was recorded: the plan was persisted first (pendingDeploy), the account was not yet bound; the next load verifies the chain (code, pinned implementation, both keys active) and BINDS it (config + journal "account.bound"); nothing is deployed twice
+PASS X46 deployment transaction persisted but never broadcast (context killed): the page says the stored transaction is retransmittable and how; a hash that is not a recorded EOA transaction is refused; the identical stored bytes are retransmitted with NO unlock; once mined the next load binds the account; one deployment transaction in total
+PASS X12 fake Trezor over WebUSB in the extension: consent asked, temporary Prompt applied, signature saved, Strict restored (read back) BEFORE any submission, device reports Strict at the "signed" state
+PASS X13 declined consent: no ApplySettings is ever sent to the (fake) Trezor and nothing is signed
+PASS X14 fake Trezor unplugged during signing (transport failure): UNKNOWN outcome recorded (sign.error, possibly exposed), explicit warning that Strict could not be restored, no library "Session background error"
+PASS X14b after the unplug during signing the safety marker (restore-unconfirmed) remains, the wallet page flags it, and the next hardware session is blocked until it is acknowledged; acknowledging clears it
+PASS X42 on EVERY failure path (preparation error, intent not saved, journal conflict, signature not saved) the Trezor is restored to Strict and read back, the safety marker is cleared, the hardware lock is dropped and the "device session open" banner is gone; the original outcome state is kept
+PASS X43 the per-account signing lock is held elsewhere: signing is refused ("lock-busy"), nothing is signed, and the Trezor is nevertheless restored to Strict and the hardware lock dropped
+PASS X44 two Trezor windows: the second is refused at connect while the first owns the device and never touches it (no fake device created, no consent); after the first releases (Strict restored) the second connects, relaxes, releases and restores
+PASS X45 window killed while it owned a relaxed Trezor: the browser dropped its locks (no hardware lock held) but a persistent non-secret marker remains and the wallet page flags it; the next hardware session is BLOCKED with restore guidance (no device contact) until acknowledged; after acknowledgement a normal session runs and clears the marker
+
+51 PASS, 0 FAIL
+exit 0

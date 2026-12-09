@@ -1,0 +1,9 @@
+CLI <scratch>/old/packages/cli/dist/src/main.js
+deploy                                 2 derivation(s), 0 signature request(s)
+rotate (first ordinary operation)      2 derivation(s), 1 signature request(s)
+rotate (steady state)                  2 derivation(s), 1 signature request(s)
+keys add --key next                    3 derivation(s), 1 signature request(s)
+keys list                              3 derivation(s), 0 signature request(s)
+keys list --verbose                    2 derivation(s), 0 signature request(s)
+status                                 no device contact (no summary line)
+ops                                    no device contact (no summary line)

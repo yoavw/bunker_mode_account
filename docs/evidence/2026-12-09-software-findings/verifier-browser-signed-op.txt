@@ -1,0 +1,13 @@
+PASS page loaded
+PASS CSP blocks a fetch to the local node (page cannot call out)
+PASS CSP blocks image loads from the network
+PASS report 0 (signed-op.json) shows the four distinct values
+PASS report 0 two independent hash computations AGREE
+PASS report 0 shows the replacement signing key
+PASS report 0 shows gas and fees
+PASS report 0 userOpHash equals the wallet's (0x36b49f248c…)
+PASS report 0 shows /SIGNER IDENTITY NOT VERIFIED/
+PASS no network request was issued by the page (other than the two deliberate CSP probes)
+PASS the browser logged the CSP refusals of the probes
+
+11 PASS, 0 FAIL

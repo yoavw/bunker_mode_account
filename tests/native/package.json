@@ -1,0 +1,25 @@
+{
+  "name": "bunker-native-feasibility",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EIP-8141 native-client tests for the optional native extension of the Bunker Mode account (pinned: EIP-8141 revision f1bcca1b, reth bogota-devnet-2 image).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "viem": "2.58.10",
+    "@bunker/core": "0.0.1"
+  },
+  "scripts": {
+    "env:up": "bash env/up.sh",
+    "env:down": "bash env/down.sh",
+    "feasibility": "node test/feasibility.mjs",
+    "account": "node test/account.mjs",
+    "measure:gas": "node test/measure-4337-gas.mjs",
+    "measure:verify": "node test/measure-verify-gas.mjs",
+    "measure:units": "node test/measure-unit-costs.mjs",
+    "fit:limits": "node test/fit-verify-limits.mjs"
+  }
+}
