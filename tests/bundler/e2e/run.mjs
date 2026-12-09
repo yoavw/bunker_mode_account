@@ -7,10 +7,10 @@ import { execSync } from 'node:child_process';
 import { keccak256, toHex, concat, pad, encodeFunctionData, decodeEventLog, hexToBigInt, getAddress } from 'viem';
 import * as L from './lib.mjs';
 import { effectiveVerificationGasLimit, verificationGasBound as minimalBound, SCHEDULE_PRAGUE } from '@bunker/core';
-import { nativeVerificationGasBound, effectiveNativeVerificationGasLimit } from '@bunker/core/native';
-// the combined implementation's bounds live in the optional native extension
-const verificationGasBound = (o) => (o.implementation === 'native' ? nativeVerificationGasBound(o) : minimalBound(o));
-const effectiveLimit = (o) => (o.implementation === 'native' ? effectiveNativeVerificationGasLimit(o) : effectiveVerificationGasLimit(o));
+// the combined implementation's bounds live in the optional native extension: loaded ONLY when IMPL=native, so the ERC-4337-only tree (no native directories) runs this file unchanged
+const nativeGas = L.IMPL === 'native' ? await import('@bunker/core/native') : undefined;
+const verificationGasBound = (o) => (o.implementation === 'native' ? nativeGas.nativeVerificationGasBound(o) : minimalBound(o));
+const effectiveLimit = (o) => (o.implementation === 'native' ? nativeGas.effectiveNativeVerificationGasLimit(o) : effectiveVerificationGasLimit(o));
 const SCHEDULE = SCHEDULE_PRAGUE; // this environment is a Prague-schedule chain (geth); the schedule is a required argument
 
 const results = [];

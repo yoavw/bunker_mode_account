@@ -61,7 +61,7 @@ npm ci --include=dev
 npm run build                          # TypeScript packages, in dependency order
 npm test                               # unit tests of every package (no network, no docker)
 (cd contracts && forge build && forge test)     # Solidity tests, real EntryPoint v0.9.0
-bash scripts/check-native-removal.sh   # ERC-4337-only tree builds and passes without any native/ directory, using the already-installed node_modules (a fresh `npm ci` after deleting native/ would also need `tests/native` removed from the root workspaces and the lockfile regenerated: not implemented or tested); its last step needs `pip install 'eth-hash[pycryptodome]==0.8.0' 'eth-keys==0.8.0'`
+bash scripts/check-native-removal.sh   # builds an isolated copy of the tracked files without any native/ directory (workspaces and package exports adjusted, lockfile reduced and checked against the original, clean `npm ci`, workspace resolution proven to stay inside the copy), then builds and tests it; needs network for the install and `pip install 'eth-hash[pycryptodome]==0.8.0' 'eth-keys==0.8.0'` for its last step
 (cd packages/extension && node build.mjs)       # production extension -> packages/extension/dist
 (cd packages/verifier && npm run build:html)    # single-file offline verifier page
 ```

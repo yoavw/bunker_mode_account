@@ -1,4 +1,4 @@
-// @bunker/wallet: ERC-4337 only. The optional EIP-8141 extension is never imported here.
+// @bunker/wallet: ERC-4337 only. No optional extension is ever imported here.
 export * from './types.ts';
 export * from './userop.ts';
 export * from './chain.ts';
