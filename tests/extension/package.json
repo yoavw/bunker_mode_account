@@ -5,6 +5,14 @@
   "description": "Real-Chromium tests of the Bunker Mode extension (docker Chromium, extension loaded, dev chain + Rundler, software signer and scripted fake Trezor). Not hardware evidence.",
   "type": "module",
   "license": "MIT",
-  "dependencies": { "@bunker/core": "0.0.1", "@bunker/wallet": "0.0.1", "puppeteer-core": "24.1.0", "viem": "2.58.10" },
-  "scripts": { "test": "node run.mjs" }
+  "dependencies": {
+    "@bunker/core": "0.0.1",
+    "@bunker/wallet": "0.0.1",
+    "puppeteer-core": "24.1.0",
+    "viem": "2.58.10"
+  },
+  "scripts": {
+    "test": "node run.mjs",
+    "test:recovery-prep": "node recovery-prep.mjs"
+  }
 }

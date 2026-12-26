@@ -1,0 +1,1 @@
+{ "manifest_version": 3, "name": "inject-probe", "version": "1", "content_scripts": [{ "matches": ["file:///*", "http://127.0.0.1/*", "http://localhost/*"], "js": ["cs.js"], "world": "MAIN", "run_at": "document_start" }] }

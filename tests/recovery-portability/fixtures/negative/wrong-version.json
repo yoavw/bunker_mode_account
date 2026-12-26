@@ -1,0 +1,27 @@
+{
+ "version": 4,
+ "id": "1d249f1b-d201-4159-bc14-f4dc0ead0b4d",
+ "address": "008aeeda4d805471df9b2a5b0f38a0c3bcba786b",
+ "crypto": {
+  "cipher": "aes-128-ctr",
+  "ciphertext": "84ab9326a758ad44ab49560d8115fc815b8d1c4236a74da14b5fa3b0b26ced46",
+  "cipherparams": {
+   "iv": "27d904551ab9e5874609b5a526682b86"
+  },
+  "kdf": "scrypt",
+  "kdfparams": {
+   "dklen": 32,
+   "n": 131072,
+   "p": 1,
+   "r": 8,
+   "salt": "190e1d4a19365c42a2a1f47f50435d81"
+  },
+  "mac": "b4ae768c299fa8a979b6146abc953c57f9ea2a40534f2c17accc3a8d7e1dc3ae"
+ },
+ "x-bunker": {
+  "format": "bunker-recovery-key/1",
+  "role": "emergency",
+  "createdAt": "2026-12-10T00:00:00Z",
+  "note": "fixture"
+ }
+}

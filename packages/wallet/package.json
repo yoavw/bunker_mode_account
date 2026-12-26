@@ -15,8 +15,9 @@
   },
   "dependencies": {
     "@bunker/core": "0.0.1",
-    "viem": "2.58.10",
-    "@scure/bip39": "1.6.0"
+    "@scure/bip39": "1.6.0",
+    "ox": "0.14.67",
+    "viem": "2.58.10"
   },
   "devDependencies": {
     "@types/node": "22.15.0",

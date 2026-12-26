@@ -1,0 +1,12 @@
+{
+  "format": "bunker-recovery-descriptor/1",
+  "origin": {
+    "tool": "fixture",
+    "version": "1"
+  },
+  "chain": {
+    "chainId": 1337
+  },
+  "account": "0x00000000000000000000000000000000000000AC",
+  "extensions": {}
+}

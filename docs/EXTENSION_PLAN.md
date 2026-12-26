@@ -11,7 +11,7 @@ Status: **design rationale for milestone 1 (steps 1-6), which is implemented; th
 | `@bunker/signer-trezor` | WebUSB entry exists (`./browser`), real wire protocol, scripted fake device | none for transport; the safety-check lifecycle lives partly in the CLI shell (`openTrezor`) |
 | Ledger | CLI shell (`openLedger`) uses `@ledgerhq/hw-transport-node-hid`; `tests/hardware` bundles `hw-transport-webhid`/`webusb` as diagnostics | the Ledger Ethereum-app wrapper is inside the CLI package and prints with `say()` |
 | CLI hardware wrappers | `packages/cli/src/signers.ts` mixes device logic and terminal I/O | UI must become callbacks/events, not `say`/`ask` |
-| Verifier / recovery | static, independent, already bundled to single-file HTML (verifier) | the independent static **recovery app** is a separate deliverable (below); the recovery tool exists as a CLI (`@bunker/recovery`), the browser page does not |
+| Verifier / recovery | static, independent, already bundled to single-file HTML (verifier) | the independent static **recovery app** is a separate deliverable (below); the recovery tool exists as a CLI (`@bunker/recovery`); an experimental browser page now also exists (`docs/recovery/RELEASE.md`) |
 
 ## 2. Principle: one core, thin shells, platform ports
 
@@ -74,7 +74,7 @@ Every step after `op.signed` is a function of the journal (`loadSigned`, `submit
 4. **Extension skeleton (MV3, Chromium)**: service worker, popup, signing window, options (RPC/bundler/chain), vault (submission EOA), software signer, read-only status/exposure/history views from the journal, `chrome.alarms` reconciliation.
 5. **Hardware**: Trezor (WebUSB) then Ledger (WebHID) in the signing window with the fake-device test harness; physical test instructions for the maintainer (`docs/HARDWARE_COMPATIBILITY.md` records what was run).
 6. **Browser test suite** (below) green in CI-equivalent local run.
-7. *(next milestones, not in scope now)* standalone operation breadth (ERC-20, arbitrary calls, ERC-1271 registration, recovery/upgrade), then dapp integration (EIP-1193 provider, content script treated as untrusted); the **independent static recovery application** (single-file, built on `@bunker/recovery` logic with the browser Trezor/Ledger transports, expected-address list import already supported by the verifier) as its own deliverable in parallel.
+7. *(next milestones, not in scope now)* standalone operation breadth (ERC-20, arbitrary calls, ERC-1271 registration, recovery/upgrade), then dapp integration (EIP-1193 provider, content script treated as untrusted); the **independent static recovery application** *(delivered since as an experimental release: `docs/recovery/RELEASE.md`)* (single-file, built on `@bunker/recovery` logic with the browser Trezor/Ledger transports, expected-address list import already supported by the verifier) as its own deliverable in parallel.
 
 ## 8. Automated browser tests (Chromium, extension loaded; Firefox where the harness allows)
 

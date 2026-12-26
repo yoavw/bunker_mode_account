@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler",
+    "strict": true, "noUncheckedIndexedAccess": true, "verbatimModuleSyntax": true, "skipLibCheck": true,
+    "allowImportingTsExtensions": true, "rewriteRelativeImportExtensions": true, "resolveJsonModule": true,
+    "outDir": "dist-ts", "rootDir": ".", "declaration": false, "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": ["node"]
+  },
+  "include": ["src", "test", "test-hook"]
+}

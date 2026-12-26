@@ -5,8 +5,8 @@ import { privateKeyToAccount } from 'viem/accounts';
 import { getUserOpHash, signUserOpHash, encodeRotateAndExecute, encodeRetireKeysCall, encodeAddKeysCall, ENTRYPOINT_V09, pack128 } from '@bunker/core';
 
 export const CHAIN_ID = 1337;
-export const GETH = 'http://127.0.0.1:8545';
-export const BUNDLER = 'http://127.0.0.1:3000';
+export const GETH = process.env.BUNKER_TEST_GETH ?? 'http://127.0.0.1:8545'; // overridable so a second dev chain can run beside the default one
+export const BUNDLER = process.env.BUNKER_TEST_BUNDLER ?? 'http://127.0.0.1:3000';
 export const chain = defineChain({ id: CHAIN_ID, name: 'dev', nativeCurrency: { name: 'ETH', symbol: 'ETH', decimals: 18 }, rpcUrls: { default: { http: [GETH] } } });
 export const pub = createPublicClient({ chain, transport: http(GETH) });
 export const funder = privateKeyToAccount('0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80'); // public dev key, genesis-funded

@@ -83,7 +83,7 @@ Evidence levels are kept separate: *implemented*, *auto-tested*, *physically har
 - [ ] Pending-exposure state machine, finality tracking
 - [ ] Standalone submit-userop CLI
 ## Phase 3 CLI · Phase 4 extension · Phase 5 recovery tool · Phase 6 review
-- [x] CLI, extension harness and the CLI recovery tool were implemented later (see the sections from 2026-12-08 on). [ ] The **independent static browser recovery app** is **not started**. [ ] Phase 6 review: no independent audit has been done.
+- [x] CLI, extension harness and the CLI recovery tool were implemented later (see the sections from 2026-12-08 on). [x] An **experimental** independent static browser recovery app exists (`docs/recovery/RELEASE.md`; not audited). [ ] Phase 6 review: no independent audit has been done.
 
 ## Cross-cutting
 - [x] Pin dependency versions, single root lockfile (npm workspaces)
@@ -192,7 +192,7 @@ Evidence levels are kept separate: *implemented*, *auto-tested*, *physically har
 - [x] Independent expected-address list: `bunker-recover export-addresses` + `bunker-verify --expected-list` + offline page box; strict, identity-bound, origin informational (`docs/VERIFIER.md`); the ordinary wallet cannot use it
 - [x] Decisions recorded: cached replacement keys deferred (live derivation mandatory); reusable CLI hardware session deferred (no daemon/IPC; revisit in the extension architecture)
 - [x] Browser-extension implementation plan for the first milestone: `docs/EXTENSION_PLAN.md` (plan only; nothing implemented)
-- [ ] Browser extension milestone 1 (platform-free core + async journal ports, IndexedDB backend, signing-lifecycle orchestrator, vault, Chromium hardware, browser tests); static browser recovery application (required deliverable)
+- [ ] Browser extension milestone 1 (platform-free core + async journal ports, IndexedDB backend, signing-lifecycle orchestrator, vault, Chromium hardware, browser tests); static browser recovery application (delivered as an experimental release: `docs/recovery/RELEASE.md`)
 - [~] Physical retest incl. the new items (`docs/HARDWARE_RETEST.md`): done for the CLI at that revision; the browser extension was exercised physically afterwards (`docs/evidence/2026-12-09-interactive-browser`), the chooser/authorization workflow was then verified physically (`docs/evidence/2026-12-09-chooser-regression`); the locked-Ledger retry is untested on hardware
 
 

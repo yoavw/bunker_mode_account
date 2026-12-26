@@ -28,7 +28,11 @@ export interface ExtConfig {
   /** set once, when the account is deployed (and recorded in the journal as `account.bound`) */
   account?: Address;
   /** written BEFORE the deployment transaction is sent: an interruption between deployment and recording the account is resumable */
-  pendingDeploy?: { account: Address; salt: Hex; rot: Address; emg: Address };
+  pendingDeploy?: { account: Address; salt: Hex; rot: Address; emg: Address; /** `emg` is an EXTERNALLY supplied emergency authority (public address only, no derivation) */ emgExternal?: boolean; emgLabel?: string };
+  /** the ordered initial key list passed to createAccount (recorded when the account is bound): with an external emergency address the account is not recomputable from the seed alone */
+  initialKeys?: Address[];
+  /** recovery keys generated in this extension: ONLY the address and non-secret metadata (never a secret). An address may be authorised only when `backupVerified` is true. */
+  recoveryKeys?: Array<{ address: Address; label?: string; createdAt: string; backupVerified: boolean; verifiedAt?: string }>;
 }
 export const SCHEDULES: Record<string, GasSchedule> = { prague: SCHEDULE_PRAGUE, eip8037: SCHEDULE_EIP8037 };
 /** the software signer is for local development chains only (the same rule as the CLI) */
@@ -62,7 +66,7 @@ export const feesOf = (c: ExtConfig): W.FeePolicy => ({ maxPriorityFeePerGas: Bi
 export const finalityOf = (c: ExtConfig): W.Finality => (c.finalityDepth ? { kind: 'depth', depth: BigInt(c.finalityDepth) } : { kind: 'tag' });
 /** The pinned allowlist from initialisation. An implementation never becomes trusted because a factory reports it: only the user's explicit pin at initialisation (compared with the factory then) does that. */
 export const policyOf = (c: ExtConfig): W.ImplementationPolicy => { const id = needIdentity(c); if (!id.implementations.length) throw new Error('no implementation is pinned: refusing to interpret key states'); return { addresses: id.implementations }; };
-export function bookOf(c: ExtConfig, j: W.ExposureJournal): W.AddressBook { return new W.AddressBook({ recorded: c.addresses, journal: W.journalAssociations(j.ledger()) }); }
+export function bookOf(c: ExtConfig, j: W.ExposureJournal): W.AddressBook { const led = j.ledger(); return new W.AddressBook({ recorded: c.addresses, journal: W.journalAssociations(led), external: Object.fromEntries([...led.authorities.values()].map((a) => [a.address.toLowerCase(), a.label])) }); }
 export const locks = (): W.LockPort => W.webLocks();
 export const short = (h: string): string => `${h.slice(0, 10)}…${h.slice(-6)}`;
 

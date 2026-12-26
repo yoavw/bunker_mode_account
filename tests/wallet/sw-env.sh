@@ -20,7 +20,7 @@ if [ -r "$_SW_MN" ]; then
 else
   unset BUNKER_TEST_MNEMONIC; echo "NOTE: no mnemonic yet for profile '$SW_PROFILE': run  node tests/wallet/gen-mnemonic.mjs $SW_PROFILE  then source this file again" >&2
 fi
-if [ -f "$BUNKER_HOME/config.json" ]; then ACCOUNT="$(node "$BUNKER_REPO/packages/cli/dist/src/main.js" account 2>/dev/null || true)"; export ACCOUNT; EOA="$(node "$BUNKER_REPO/packages/cli/dist/src/main.js" eoa address 2>/dev/null || true)"; export EOA; fi
+if [ -f "$BUNKER_HOME/config.v2.json" ] || [ -f "$BUNKER_HOME/config.json" ]; then ACCOUNT="$(node "$BUNKER_REPO/packages/cli/dist/src/main.js" account 2>/dev/null || true)"; export ACCOUNT; EOA="$(node "$BUNKER_REPO/packages/cli/dist/src/main.js" eoa address 2>/dev/null || true)"; export EOA; fi
 bunker()         { node "$BUNKER_REPO/packages/cli/dist/src/main.js" "$@"; }
 bunker-verify()  { node "$BUNKER_REPO/packages/verifier/dist/src/cli.js" "$@"; }
 bunker-recover() { node "$BUNKER_REPO/packages/recovery/dist/src/main.js" "$@"; }

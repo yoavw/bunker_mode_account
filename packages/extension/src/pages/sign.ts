@@ -8,6 +8,8 @@
 // the handlers enforce them independently.
 // The plan the user reviewed is frozen at preparation (`approved`): signing and submission act on exactly that operation, and the window refuses to act on anything else.
 import { createWalletClient, encodeFunctionData, http, defineChain, formatEther, type Address, type Hex } from 'viem';
+import { isAddress, bytesToHex } from 'viem';
+import { privateKeyToAddress } from 'viem/accounts';
 import { encodeAddKeysCall, encodeRetireKeysCall, bunkerPathString, Role, type BunkerKeyId, type Call } from '@bunker/core';
 import { W, bookOf, feesOf, finalityOf, loadConfig, locks, needIdentity, openJournal, policyOf, recordAddresses, SCHEDULES, short, DEV_CHAIN_IDS, verifiedClient, isRecovery, type ExtConfig } from '../common/ctx.ts';
 import { kvGet } from '../common/db.ts';
@@ -16,6 +18,7 @@ import { openLedger, openSoftware, openTrezor, type Opened } from '../common/sig
 import { acknowledgeMarker, claimHardware, INTERRUPTED_GUIDANCE, InterruptedSession } from '../common/hwsession.ts';
 import { bindDeployedAccount, estimateDeployment, planDeployment, resumeDeployment } from '../common/wallet.ts';
 import { download, signedJson, unsignedJson, VERIFY_HELP } from '../common/exports.ts';
+import { checkExternalAuthority } from '../common/recovery.ts';
 import { applyStorageFaults, conflictBeforeIntent, crashAroundSend, crashBeforeAppend, crashPoint, fakeTrezorFromUrl } from '../common/test-hooks.ts';
 
 const q = new URLSearchParams(location.search);
@@ -34,27 +37,31 @@ const hint = (e: unknown): string => {
 
 type State = 'loading' | 'error' | 'journal-unavailable' | 'recovery-required' | 'interrupted' | 'idle' | 'connecting' | 'connected' | 'connect-failed' | 'preparing' | 'prepared' | 'prepare-failed' | 'released'
   | 'signing' | 'signed' | 'rejected' | 'conflict' | 'lock-busy' | 'storage-error' | 'preflight-refused' | 'persist-failed' | 'unusable' | 'unknown-outcome' | 'abandoned' | 'ended'
-  | 'submitting' | 'monitoring' | 'included' | 'pending' | 'deploy-ready' | 'deploying' | 'deployed' | 'deploy-failed';
-type Action = 'connect' | 'prepare' | 'sign' | 'release' | 'abandon' | 'submit-bundler' | 'submit-direct' | 'retransmit-direct' | 'replace-outer' | 'deploy' | 'ack-interrupted' | 'export-unsigned' | 'export-signed';
+  | 'submitting' | 'monitoring' | 'included' | 'pending' | 'deploy-ready' | 'deploying' | 'deployed' | 'deploy-failed' | 'external-pending' | 'export-ready' | 'export-written' | 'export-done';
+type Action = 'export-external' | 'import-signature' | 'export-key' | 'verify-export' | 'connect' | 'prepare' | 'sign' | 'release' | 'abandon' | 'submit-bundler' | 'submit-direct' | 'retransmit-direct' | 'replace-outer' | 'deploy' | 'ack-interrupted' | 'export-unsigned' | 'export-signed';
 /** the retryable ends: the device is already released and the operation can be started over with a new connection */
 const RETRY: State[] = ['connect-failed', 'prepare-failed', 'released', 'rejected', 'conflict', 'lock-busy', 'storage-error', 'preflight-refused'];
-const HAS_PLAN: State[] = ['prepared', 'released', 'rejected', 'conflict', 'lock-busy', 'storage-error', 'preflight-refused', 'prepare-failed', 'signed', 'monitoring', 'pending', 'included', 'persist-failed', 'unusable', 'unknown-outcome', 'abandoned', 'ended', 'submitting'];
+const HAS_PLAN: State[] = ['external-pending', 'prepared', 'released', 'rejected', 'conflict', 'lock-busy', 'storage-error', 'preflight-refused', 'prepare-failed', 'signed', 'monitoring', 'pending', 'included', 'persist-failed', 'unusable', 'unknown-outcome', 'abandoned', 'ended', 'submitting'];
 const ALLOWED: Record<Action, State[]> = {
   'connect': ['idle', ...RETRY, 'abandoned'],
   'prepare': ['connected'],
   'sign': ['prepared'],
-  'release': ['connected', 'prepared'],
-  'abandon': ['connected', 'prepared', ...RETRY],
+  'release': ['connected', 'prepared', 'export-ready'],
+  'abandon': ['connected', 'prepared', 'export-ready', ...RETRY],
+  'export-external': ['prepared'], 'import-signature': ['external-pending'], 'export-key': ['export-ready'], 'verify-export': ['export-written'],
   'submit-bundler': ['signed', 'pending', 'monitoring'], 'submit-direct': ['signed', 'pending', 'monitoring'], 'retransmit-direct': ['signed', 'pending', 'monitoring'], 'replace-outer': ['signed', 'pending', 'monitoring'],
   'deploy': ['deploy-ready', 'deploy-failed'],
   'ack-interrupted': ['interrupted'],
   'export-unsigned': HAS_PLAN, 'export-signed': ['signed', 'monitoring', 'pending', 'included', 'submitting'],
 };
-const BUTTON: Record<string, Action> = { connect: 'connect', prepare: 'prepare', sign: 'sign', release: 'release', abandon: 'abandon', 'submit-bundler': 'submit-bundler', 'submit-direct': 'submit-direct', 'retransmit-direct': 'retransmit-direct', 'replace-outer': 'replace-outer', deploy: 'deploy', 'ack-interrupted': 'ack-interrupted', 'export-unsigned': 'export-unsigned', 'export-signed': 'export-signed' };
+const BUTTON: Record<string, Action> = { 'export-external': 'export-external', 'import-signature': 'import-signature', 'export-key': 'export-key', 'verify-export': 'verify-export', connect: 'connect', prepare: 'prepare', sign: 'sign', release: 'release', abandon: 'abandon', 'submit-bundler': 'submit-bundler', 'submit-direct': 'submit-direct', 'retransmit-direct': 'retransmit-direct', 'replace-outer': 'replace-outer', deploy: 'deploy', 'ack-interrupted': 'ack-interrupted', 'export-unsigned': 'export-unsigned', 'export-signed': 'export-signed' };
 
-interface Req { id: string; type: 'deploy' | 'send' | 'rotate' | 'addKey' | 'retire'; walletId?: string; rev?: number; params: { to?: Address; valueWei?: string; data?: Hex; key?: number | 'next'; address?: Address; role?: 'rotating' | 'emergency' }; }
+interface Req { id: string; type: 'deploy' | 'send' | 'rotate' | 'addKey' | 'retire' | 'addExternal' | 'exportKey'; walletId?: string; rev?: number; params: { to?: Address; valueWei?: string; data?: Hex; key?: number | 'next'; address?: Address; role?: 'rotating' | 'emergency'; /** explicit EXTERNAL signing: the authority that will authenticate this operation */ signerAddress?: Address; /** deploy: an externally supplied emergency authority (public address only) */ emergencyAddress?: Address; label?: string; confirmed?: boolean; /** exportKey: the user explicitly asked for the UNPROTECTED raw key instead of the encrypted keystore (default: keystore) */ raw?: boolean; /** exportKey: the user explicitly asked to export a key that was never authorised (neither recorded nor known to the account) */ allowUnauthorized?: boolean }; }
+interface ExportPlan { id: BunkerKeyId; address: Address; path: string; role: 'emergency' | 'rotating'; keystore?: string; raw: boolean; /** neither in this wallet's records nor known to the account: exported only on an explicit request, with an acknowledgement */ neverAuthorised: boolean }
+let rawHeld: Uint8Array | undefined; // the raw key between the user's explicit request and "I have saved it" (page memory only; never stored, never copied to the clipboard, never logged)
+const clearRaw = (): void => { W.wipe(rawHeld); rawHeld = undefined; ($('ek-raw-out') as HTMLTextAreaElement).value = ''; show('ek-raw-box', false); };
 interface Approved { hash: Hex; plan: W.Plan }
-interface S { cfg: ExtConfig; journal: W.ExposureJournal; client: W.Client; req: Req; opened?: Opened; hw?: W.HeldLock; plan?: W.Plan; approved?: Approved; signed?: W.SignedUserOp; exposedWarning?: boolean }
+interface S { cfg: ExtConfig; journal: W.ExposureJournal; client: W.Client; req: Req; opened?: Opened; hw?: W.HeldLock; plan?: W.Plan; approved?: Approved; signed?: W.SignedUserOp; exposedWarning?: boolean; external?: boolean; exportPlan?: ExportPlan }
 let S = undefined as unknown as S; let state: State = 'loading'; let busy: Action | undefined;
 
 const setState = (s: State) => { state = s; document.body.dataset.state = s; syncUi(); };
@@ -64,7 +71,7 @@ function syncUi() {
   const soft = S?.opened?.signer.kind === 'software';
   show('banner', open); $('banner').textContent = !open ? '' : soft ? 'SOFTWARE SIGNER UNLOCKED: the decrypted seed is held in this window\'s memory (development chains only; JavaScript gives no guarantee that memory is wiped). It is dropped when you sign, reject, abandon or press "Release". Close this window only after that.' : 'DEVICE SESSION OPEN: the hardware is in use by this window (a Trezor\'s safety checks may be temporarily relaxed). It is released when you sign, reject, abandon or press "Release device now". Do not close this window with the device in this state.';
 }
-const signGate = (): boolean => !S?.exposedWarning || ($('allow-exposed') as HTMLInputElement).checked;
+const signGate = (): boolean => !S?.external && (!S?.exposedWarning || ($('allow-exposed') as HTMLInputElement).checked);
 
 /** Run ONE action: allowed from the current state, and never while another action is running. */
 async function act(a: Action, fn: () => Promise<void>): Promise<void> {
@@ -119,6 +126,7 @@ async function connect() {
     } else if (id.signer === 'trezor') S.opened = await openTrezor(ui, await fakeTrezorFromUrl(q));
     else S.opened = await openLedger(ui);
     log(`signer ready: ${S.opened.signer.kind}`); setState('connected');
+    if (S.req.type === 'exportKey') await prepareExport();
   } catch (e) { log(`could not connect the signer: ${errText(e)}${hint(e)}`); await finish('connect-failed'); }
 }
 
@@ -128,17 +136,26 @@ async function prepare() {
   try {
     await refreshConfig(); const client = S.client;
     const role = req.params.role === 'emergency' ? Role.emergency : Role.rotating;
-    const book = bookOf(S.cfg, journal);
     let exposureWarning = false;
+    if (req.params.signerAddress && !isAddress(req.params.signerAddress)) throw new Error('the external signer address is not an address');
+    S.external = !!req.params.signerAddress;
+    if (req.type === 'addExternal') {
+      // an EXTERNALLY supplied authority: only the public address; validated on the authoritative on-chain state (0), confirmed by the user's typed text on the wallet page; registered as a known external authority
+      if (!req.params.confirmed) throw new Error('the typed confirmation for an external authority is missing: create the request from the wallet page');
+      const a = await checkExternalAuthority(S.cfg, req.params.address!, [], client);
+      if (!journal.ledger().authorities.has(a.toLowerCase())) await W.registerAuthority(journal, { address: a, origin: S.cfg.recoveryKeys?.some((k) => k.address.toLowerCase() === a.toLowerCase()) ? 'recovery-key' : 'external', label: req.params.label, account: cfg.account!, note: 'authorised with addExternal', ...(S.cfg.recoveryKeys?.some((k) => k.address.toLowerCase() === a.toLowerCase() && k.backupVerified) ? { backupVerified: true } : {}) });
+    }
+    const book = bookOf(S.cfg, journal); // after a possible registration above, so the review labels the new external authority
     const doPrepare = () => W.prepareNextOperation({
       client, journal, book, derive: (x) => S.opened!.signer.getAddress(x), onRecord: recordAddresses(S.cfg),
       account: cfg.account!, chainId: id.chainId, family: id.family, index: id.index, entryPoint: id.entryPoint, schedule: SCHEDULES[S.cfg.schedule]!, implementations: policyOf(S.cfg),
-      fees: feesOf(S.cfg), bundlerUrl: S.cfg.bundlerUrl, role,
+      fees: feesOf(S.cfg), bundlerUrl: S.cfg.bundlerUrl, role, signerAddress: req.params.signerAddress,
       onChosen: ({ exposure }) => { if (exposure && (exposure.status === 'possibly_exposed' || exposure.status === 'exposed_pending')) exposureWarning = true; },
       calls: async ({ nextIdx, derive }): Promise<Call[]> => {
         if (req.type === 'send') return [{ target: req.params.to!, value: BigInt(req.params.valueWei ?? '0'), data: req.params.data ?? '0x' }];
         if (req.type === 'addKey') { const k = req.params.key === 'next' || req.params.key === undefined ? nextIdx + 1 : req.params.key; return [encodeAddKeysCall(cfg.account!, [await derive(kid(cfg, Role.rotating, k))])]; }
         if (req.type === 'retire') return [encodeRetireKeysCall(cfg.account!, [req.params.address!])];
+        if (req.type === 'addExternal') return [encodeAddKeysCall(cfg.account!, [req.params.address!])];
         return [];
       },
     });
@@ -150,6 +167,8 @@ async function prepare() {
     $('review').textContent = W.formatReview(plan.prepared.review, { signerKind: S.opened!.signer.kind, submission: `through the bundler ${S.cfg.bundlerUrl ?? '(none configured)'} or directly by the submission EOA` });
     ($('hash-out') as HTMLInputElement).value = plan.prepared.userOpHash; show('export-box');
     S.exposedWarning = exposureWarning; show('exposed-warning', exposureWarning); ($('allow-exposed') as HTMLInputElement).checked = false;
+    show('external-box', S.external);
+    if (S.external) log(`EXTERNAL SIGNING with ${plan.chosen.address}${plan.chosen.id ? '' : ' (an authority this wallet does not derive)'}: the wallet will not ask any signer; record the intent, export the request, sign elsewhere, import the signature.`);
     log(`prepared ${plan.prepared.userOpHash}`); setState('prepared');
   } catch (e) { log(`could not prepare: ${errText(e)}`); await finish('prepare-failed'); }
 }
@@ -170,6 +189,97 @@ async function abandon() {
     } catch (e) { verdict = `could not record the abandonment (${errText(e)}); the operation stays "prepared" in the journal`; next = 'ended'; }
   }
   await finish(next); log(verdict);
+}
+
+/** EXTERNAL SIGNING, step 1: the signing INTENT is made durable (compare-and-append, preflight on a fresh view), and only then is the unsigned request shown and downloaded. */
+async function exportExternal() {
+  const a = approvedOk(); if (!a || !S.external) { log('refused: there is no reviewed operation prepared for external signing in this window'); return; }
+  try {
+    await refreshConfig();
+    const req = await W.beginExternalSigning(S.client, S.journal, a.plan.prepared, { locks: locks() });
+    const text = `${JSON.stringify(req, null, 2)}\n`; ($('external-request') as HTMLTextAreaElement).value = text; download(`external-signing-${a.hash.slice(2, 12)}.json`, text);
+    log(`signing intent recorded; unsigned request exported (hash ${a.hash}). The authority ${a.plan.chosen.address} is recorded as possibly exposed: the wallet cannot know whether a signature gets produced. Sign the 32-byte hash with personal_sign elsewhere, then paste the signature below.`);
+    await releaseAll(); setState('external-pending');
+  } catch (e) {
+    const m = e instanceof W.PreflightError || e instanceof W.JournalConflict || e instanceof W.JournalNotDurable || e instanceof W.JournalWriteError || e instanceof W.WitnessDegraded;
+    log(`${m ? 'nothing was exported and no intent was recorded' : 'could not export'}: ${errText(e)}`); await finish('preflight-refused');
+  }
+}
+/** EXTERNAL SIGNING, step 2: verify (canonical hash, 65 bytes, v, recovered authority == the expected ACTIVE authority, unchanged operation) and persist the signature BEFORE anything may be submitted. */
+async function importSignature() {
+  const a = approvedOk(); if (!a || !S.external) { log('refused: no external-signing request in this window'); return; }
+  try {
+    await refreshConfig(); const id = needIdentity(S.cfg);
+    const input = W.parseSignatureInput(($('sig-in') as HTMLTextAreaElement).value);
+    S.signed = await W.importExternalSignature(S.client, S.journal, a.hash, input, { chainId: id.chainId, account: S.cfg.account!, entryPoint: id.entryPoint, implementations: policyOf(S.cfg), locks: locks() });
+    ($('sig-in') as HTMLTextAreaElement).value = '';
+    log(`signature ACCEPTED for ${a.hash}: it recovers to the expected active authority ${a.plan.chosen.address}, the operation is unchanged, and it was saved to the journal before anything is submitted.`); setState('signed');
+  } catch (e) {
+    if (e instanceof W.SignaturePersistError) { ($('emergency-sig') as HTMLTextAreaElement).value = e.signature; show('persist-fail'); log(`${errText(e)}`); setState('persist-failed'); return; }
+    log(`signature NOT accepted: ${errText(e)}`); // state unchanged: another signature can be pasted
+  }
+}
+
+// ---- export of a derived key (software test signer, development chains only): encrypted keystore, then the SAVED file is verified by selecting it again
+async function prepareExport() {
+  const { cfg, req } = S; const id = needIdentity(cfg);
+  try {
+    if (id.signer !== 'software' || !DEV_CHAIN_IDS.has(id.chainId) || !(S.opened?.signer instanceof W.SoftwareSeedSigner)) throw new Error('only the software TEST signer on a development chain can export a derived key; a hardware signer never exports a private key, seed, xpub or chain code');
+    if (req.params.role !== 'emergency') throw new Error('this window exports the EMERGENCY authority only (a rotating key needs the CLI with --allow-rotating)');
+    const key = Number(req.params.key); if (!Number.isInteger(key) || key < 0) throw new Error('the key index is not a non-negative integer');
+    const kidv = kid(cfg, Role.emergency, key); const path = bunkerPathString(kidv); const address = await S.opened.signer.getAddress(kidv);
+    const recorded = cfg.addresses[path]; if (recorded && recorded.toLowerCase() !== address.toLowerCase()) throw new Error(`the key derived for ${path} is ${address} but this wallet's records say ${recorded}: a different seed than the one this wallet was set up with. Nothing was exported`);
+    let st: number | undefined; try { st = await W.readKeyState(S.client, cfg.account!, address); } catch { /* unknown */ }
+    const neverAuthorised = !recorded && !st;
+    if (neverAuthorised && req.params.allowUnauthorized !== true) throw new Error(`${address} (${path}) is neither in this wallet's records nor known to the account on chain: it cannot be shown to be the key you intend. Refusing. To export a key that was never authorised (to authorise it later), request that explicitly on the wallet page ("allow a never-authorised key")`);
+    const raw = req.params.raw === true;
+    S.exportPlan = { id: kidv, address, path, role: 'emergency', raw, neverAuthorised };
+    show('ek-keystore-ui', !raw); show('ek-keystore-ui2', !raw); show('ek-raw-verify-ui', raw); show('ek-unauth-box', neverAuthorised);
+    ($('ek-confirm-label') as HTMLElement).textContent = raw ? 'type exactly "export raw key"' : 'type exactly "export"';
+    ($('export-key') as HTMLButtonElement).textContent = raw ? 'Show the UNPROTECTED raw private key once' : 'Write the encrypted keystore (download)';
+    $('export-key-summary').textContent = `address     ${address}\naccount     ${cfg.account}  (chain ${id.chainId})\nrole        emergency, key index ${key}\nderivation  ${path}\nrecorded    ${recorded ? 'yes, matches the derived address' : 'no record (the account state is the only evidence)'}\non chain    ${st === 1 ? 'ACTIVE' : st === 2 ? 'RETIRED' : 'never authorised (state 0)'}${neverAuthorised ? '\n\nNEVER AUTHORISED: this key is NOT an authority of this account (it is not recorded and the account does not know it). Exporting it does not make it one; if you authorise it later, it is a key derived from the same seed as this signer (availability, not protection against a seed compromise).' : ''}${raw ? '\n\nRAW EXPORT (explicitly requested): the UNPROTECTED private key will be shown ONCE in a read-only field. Anyone who sees it controls the key. It is not stored, not copied to the clipboard and not logged. The encrypted keystore is the safer default.' : ''}\n\nSame-seed keys protect against LOSS of the signer, not against COMPROMISE of its seed: a key derived from the same seed falls with it. For protection against a compromised seed use an independent authority (wallet page, section 7).\nExporting is NOT recorded as an on-chain exposure and the wallet cannot vouch for the confidentiality of the copy. The key is never displayed.`;
+    setState('export-ready');
+  } catch (e) { log(`cannot export: ${errText(e)}`); await finish('connect-failed'); }
+}
+async function exportKey() {
+  const plan = S.exportPlan; const sw = S.opened?.signer; if (!plan || !(sw instanceof W.SoftwareSeedSigner)) { log('refused: nothing to export in this window'); return; }
+  const pw = ($('ek-pw') as HTMLInputElement).value; const pw2 = ($('ek-pw2') as HTMLInputElement).value; ($('ek-pw') as HTMLInputElement).value = ''; ($('ek-pw2') as HTMLInputElement).value = '';
+  const typed = ($('ek-confirm') as HTMLInputElement).value; ($('ek-confirm') as HTMLInputElement).value = '';
+  const want = plan.raw ? 'export raw key' : 'export';
+  if (typed !== want) { log(`refused: type exactly "${want}" to confirm`); return; }
+  if (plan.neverAuthorised && !($('ek-unauth-ack') as HTMLInputElement).checked) { log('refused: tick the acknowledgement that this key is NOT an authority of this account'); return; }
+  if (!plan.raw && (!pw || pw !== pw2)) { log('refused: the two passwords are empty or differ'); return; }
+  const key = sw.exportPrivateKey(plan.id);
+  try {
+    if (plan.raw) { clearRaw(); rawHeld = key.slice(); ($('ek-raw-out') as HTMLTextAreaElement).value = W.formatRawKey(key); show('ek-raw-box'); }
+    else {
+      const { json } = W.encryptKeystore(key, pw, { account: S.cfg.account, chainId: needIdentity(S.cfg).chainId, role: plan.role, path: plan.path, createdAt: new Date().toISOString() });
+      plan.keystore = json; ($('ek-out') as HTMLTextAreaElement).value = json; download(`bunker-emergency-key-${plan.address.slice(2, 10)}.json`, json);
+    }
+  } finally { W.wipe(key); }
+  try { await W.recordExport(S.journal, { kind: plan.raw ? 'raw' : 'keystore', source: 'software-derived', address: plan.address, account: S.cfg.account, role: plan.role, path: plan.path, verified: false }); } catch (e) { log(`the export record could not be written (${errText(e)})`); }
+  await releaseAll(); // the seed is dropped from this window now: only the exported copy remains
+  log(plan.raw ? 'the RAW key is displayed once below. Write it down or store it offline, then press "I have saved it": it is cleared from this window. Then paste the saved copy into the verification field to confirm it derives the expected address. The seed was released from this window.'
+    : 'the encrypted keystore was written (downloaded). Now select the DOWNLOADED file below and enter its password to verify the saved backup. The seed was released from this window.'); setState('export-written');
+}
+async function verifyExport() {
+  const plan = S.exportPlan; if (!plan) return;
+  try {
+    let a: string;
+    if (plan.raw) {
+      const t = ($('ek-verify-raw') as HTMLInputElement).value; ($('ek-verify-raw') as HTMLInputElement).value = '';
+      if (!t.trim()) { log('paste the raw key you saved first'); return; }
+      const k = W.parseRawKey(t); try { a = privateKeyToAddress(bytesToHex(k)); } finally { W.wipe(k); }
+    } else {
+      const f = ($('ek-file') as HTMLInputElement).files?.[0]; const pw = ($('ek-verify-pw') as HTMLInputElement).value; ($('ek-verify-pw') as HTMLInputElement).value = '';
+      if (!f) { log('select the downloaded keystore file first'); return; }
+      a = W.keystoreAddress(await f.text(), pw);
+    }
+    if (a.toLowerCase() !== plan.address.toLowerCase()) throw new Error(`the ${plan.raw ? 'value' : 'file'} ${plan.raw ? 'derives' : 'decrypts to'} ${a}, not ${plan.address}`);
+    await W.recordExport(S.journal, { kind: plan.raw ? 'raw' : 'keystore', source: 'software-derived', address: plan.address, account: S.cfg.account, role: plan.role, path: plan.path, verified: true });
+    clearRaw();
+    $('result').textContent = `VERIFIED: the ${plan.raw ? 'raw key you saved' : 'file you saved'} ${plan.raw ? 'derives' : 'decrypts to'} ${plan.address} (${plan.path}). Keep it ${plan.raw ? '' : 'and its password '}somewhere independent of this browser.`; setState('export-done');
+  } catch (e) { log(`verification failed: ${errText(e)}. The copy is not (yet) a verified backup; try again or export again.`); }
 }
 
 async function sign() {
@@ -285,13 +395,17 @@ async function deploy() {
 async function deriveForDeploy() {
   const { cfg, client } = S; const id = needIdentity(cfg);
   try {
-    const rot = await S.opened!.signer.getAddress(kid(cfg, Role.rotating, 0)); const emg = await S.opened!.signer.getAddress(kid(cfg, Role.emergency, 0));
+    const rot = await S.opened!.signer.getAddress(kid(cfg, Role.rotating, 0));
+    // an EXTERNALLY supplied emergency authority replaces the derived emergency key: only its public address (no derivation, no secret, no signature from it)
+    const extArg = S.req.params.emergencyAddress;
+    if (extArg && !S.req.params.confirmed) throw new Error('the typed confirmation for the external emergency authority is missing: create the request from the wallet page');
+    const emg = extArg ? await checkExternalAuthority(cfg, extArg, [rot]) : await S.opened!.signer.getAddress(kid(cfg, Role.emergency, 0));
     await releaseAll(); // the device is not needed any more: restore, then release
     const plan = await planDeployment(client, cfg, rot, emg);
     const cost = await estimateDeployment(client, cfg, rot, emg, (await eoaAddress()) as Address | undefined).catch((e) => `could not estimate the deployment cost: ${errText(e)}`);
-    $('review').textContent = `rotating key  ${rot}  ${bunkerPathString(kid(cfg, Role.rotating, 0))}\nemergency key ${emg}  ${bunkerPathString(kid(cfg, Role.emergency, 0))}\naccount       ${plan.account}  (factory ${id.factory})\n${typeof cost === 'string' ? cost : `\nDEPLOYMENT TRANSACTION (paid by the submission EOA ${cost.payer ?? '(none created yet)'}${cost.payerBalance !== undefined ? `, balance ${formatEther(cost.payerBalance)} ETH` : ''}):\n  estimated gas ${cost.gasEstimate}, authorized gas limit ${cost.gasLimit}\n  fee cap ${cost.maxFeePerGas} wei/gas (priority ${cost.maxPriorityFeePerGas}, current base fee ${cost.baseFee})\n  expected cost ≈ ${formatEther(cost.expectedFeeWei)} ETH; MAXIMUM AUTHORIZED FEE ${formatEther(cost.maxFeeWei)} ETH${cost.payerBalance !== undefined && cost.payerBalance < cost.maxFeeWei ? '\n  WARNING: the submission EOA balance is below the maximum authorized fee' : ''}\n  (estimates; the figures are recomputed when the transaction is built)`}`;
+    $('review').textContent = `rotating key  ${rot}  ${bunkerPathString(kid(cfg, Role.rotating, 0))}\n${extArg ? `EXTERNAL emergency authority ${emg}${S.req.params.label ? ` "${S.req.params.label}"` : ''}  (supplied by you: no derivation path, no key held or requested by this wallet; the account address is not recomputable from the seed alone: keep the recovery descriptor)` : `emergency key ${emg}  ${bunkerPathString(kid(cfg, Role.emergency, 0))}`}\naccount       ${plan.account}  (factory ${id.factory})\n${typeof cost === 'string' ? cost : `\nDEPLOYMENT TRANSACTION (paid by the submission EOA ${cost.payer ?? '(none created yet)'}${cost.payerBalance !== undefined ? `, balance ${formatEther(cost.payerBalance)} ETH` : ''}):\n  estimated gas ${cost.gasEstimate}, authorized gas limit ${cost.gasLimit}\n  fee cap ${cost.maxFeePerGas} wei/gas (priority ${cost.maxPriorityFeePerGas}, current base fee ${cost.baseFee})\n  expected cost ≈ ${formatEther(cost.expectedFeeWei)} ETH; MAXIMUM AUTHORIZED FEE ${formatEther(cost.maxFeeWei)} ETH${cost.payerBalance !== undefined && cost.payerBalance < cost.maxFeeWei ? '\n  WARNING: the submission EOA balance is below the maximum authorized fee' : ''}\n  (estimates; the figures are recomputed when the transaction is built)`}`;
     // persisted BEFORE the deployment transaction exists: an interruption between deployment and binding is resumable
-    await (await import('../common/ctx.ts')).updateConfig((c) => { if (c.account) throw new Error('this wallet already has an account'); c.pendingDeploy = { account: plan.account, salt: plan.salt, rot, emg }; });
+    await (await import('../common/ctx.ts')).updateConfig((c) => { if (c.account) throw new Error('this wallet already has an account'); c.pendingDeploy = { account: plan.account, salt: plan.salt, rot, emg, ...(extArg ? { emgExternal: true, emgLabel: S.req.params.label } : {}) }; });
     setState('deploy-ready');
   } catch (e) {
     // nothing was planned or persisted yet (the plan is written only after BOTH keys were derived): release everything and return to the retryable state, so Connect starts over
@@ -322,13 +436,16 @@ async function main() {
       show('step-deploy'); show('step-prepare', false); show('step-sign', false); show('step-submit', false);
       const resumed = await resumeDeployment(client, journal, cfg).catch((e) => `could not resume the pending deployment: ${errText(e)}`); if (resumed) log(resumed);
     } else if (!cfg.account) { log('this wallet has no account yet: deploy it first'); setState('error'); return; }
+    if (req.type === 'exportKey') { show('step-prepare', false); show('step-sign', false); show('step-submit', false); show('export-key-box'); }
     for (const [id, a] of Object.entries(BUTTON)) { const b = document.getElementById(id); if (!b) continue; b.onclick = () => void act(a, async () => {
-      if (a === 'connect') { await connect(); if (S.opened && req.type === 'deploy') await deriveForDeploy(); } else if (a === 'prepare') await prepare(); else if (a === 'sign') await sign(); else if (a === 'release') await release();
+      if (a === 'connect') { await connect(); if (S.opened && req.type === 'deploy') await deriveForDeploy(); } else if (a === 'export-external') await exportExternal(); else if (a === 'import-signature') await importSignature(); else if (a === 'export-key') await exportKey(); else if (a === 'verify-export') await verifyExport(); else if (a === 'prepare') await prepare(); else if (a === 'sign') await sign(); else if (a === 'release') await release();
       else if (a === 'abandon') await abandon(); else if (a === 'deploy') await deploy(); else if (a === 'export-unsigned') await exportUnsigned(); else if (a === 'export-signed') await exportSigned();
       else if (a === 'ack-interrupted') { await acknowledgeMarker(); show('interrupted', false); log('acknowledged: the interrupted-session marker was cleared'); setState('idle'); }
       else await submit(a);
     }); }
     ($('allow-exposed') as HTMLInputElement).onchange = syncUi;
+    ($('ek-raw-saved') as HTMLButtonElement).onclick = () => { clearRaw(); log('the raw key was cleared from this window'); };
+    window.addEventListener('pagehide', clearRaw);
     window.addEventListener('beforeunload', (ev) => { if (S.opened || busy === 'sign') { ev.preventDefault(); ev.returnValue = ''; } });
     setState('idle');
   } catch (e) { log(`error: ${errText(e)}`); setState('error'); }

@@ -1,0 +1,57 @@
+{
+ "format": "bunker-recovery-descriptor/1",
+ "createdAt": "2026-12-10T12:00:00Z",
+ "origin": {
+  "tool": "python-fixture",
+  "version": "1"
+ },
+ "chain": {
+  "chainId": 1337
+ },
+ "factory": "0xfafafafafafafafafafafafafafafafafafafafa",
+ "account": "0x63d9669779ac00d7b0a63d0c0c0ac4db9dc1d8ac",
+ "implementation": {
+  "address": "0x1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b"
+ },
+ "counterfactual": {
+  "salt": "0x6b435dfeb97d536ace77a23c27aa5328a89689f08a2031a05b5af7ae565abc3e",
+  "initialKeys": [
+   "0x1111111111111111111111111111111111111111",
+   "0x2222222222222222222222222222222222222222"
+  ]
+ },
+ "derivation": {
+  "spec": 2,
+  "family": 0,
+  "index": 0
+ },
+ "authorities": [
+  {
+   "address": "0x1111111111111111111111111111111111111111",
+   "kind": "derived",
+   "role": "rotating",
+   "path": "m/44'/60'/0'/9999'/1337'/0'/1'/0'"
+  },
+  {
+   "address": "0x2222222222222222222222222222222222222222",
+   "kind": "external",
+   "label": "cold storage"
+  }
+ ],
+ "hints": {
+  "highWater": {
+   "rotating": 0
+  },
+  "observedAtBlock": 1,
+  "complete": false
+ },
+ "extensions": {
+  "anything": [
+   1,
+   2,
+   {
+    "x": "y"
+   }
+  ]
+ }
+}

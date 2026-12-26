@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>probe</title><body>probe<script>
+window.__probe = (async () => {
+  const r = { href: location.href, origin: location.origin, isSecureContext, protocol: location.protocol };
+  r.usb = typeof navigator.usb; r.hid = typeof navigator.hid; r.subtle = typeof crypto?.subtle; r.ethereum = typeof window.ethereum;
+  r.serial = typeof navigator.serial;
+  try { localStorage.setItem('probe-ls', String(Date.now())); r.ls = 'ok'; } catch (e) { r.ls = String(e); }
+  try { const db = await new Promise((res, rej) => { const q = indexedDB.open('probe', 1); q.onupgradeneeded = () => q.result.createObjectStore('s'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+    const tx = db.transaction('s', 'readwrite', { durability: 'strict' }); tx.objectStore('s').put(Date.now(), 'k'); await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); r.idb = 'ok'; r.idbDurability = tx.durability; db.close(); } catch (e) { r.idb = String(e); }
+  try { r.persisted = await navigator.storage.persisted(); r.persistGranted = await navigator.storage.persist(); } catch (e) { r.persist = String(e); }
+  try { const e = await navigator.storage.estimate(); r.quota = e.quota; } catch (e) { r.quota = String(e); }
+  r.fetch = {};
+  for (const [name, url] of [['rpc8545', 'http://127.0.0.1:8545'], ['bundler3000', 'http://127.0.0.1:3000']]) {
+    try { const x = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: name.startsWith('rpc') ? 'eth_chainId' : 'eth_supportedEntryPoints', params: [] }) }); r.fetch[name] = 'status ' + x.status + ' ' + (await x.text()).slice(0, 60); } catch (e) { r.fetch[name] = 'ERROR ' + e.message; }
+  }
+  const race = (p) => Promise.race([p, new Promise((res) => setTimeout(() => res('PENDING (no chooser UI in headless: never resolves)'), 3000))]);
+  try { r.usbRequest = String(await race(navigator.usb.requestDevice({ filters: [{ vendorId: 0x1209, productId: 0x53c1 }] }).then(() => 'resolved'))); } catch (e) { r.usbRequest = e.name + ': ' + e.message; }
+  try { r.hidRequest = String(await race(navigator.hid.requestDevice({ filters: [{ vendorId: 0x2c97 }] }).then((d) => 'resolved ' + d.length))); } catch (e) { r.hidRequest = e.name + ': ' + e.message; }
+  r.lsReadBack = localStorage.getItem('probe-ls');
+  return r;
+})();
+</script>

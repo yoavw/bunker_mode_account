@@ -50,7 +50,7 @@ Discovery behaviour of the library:
 * Never infer that a family is unused from the absence of transaction history on its conventional EOA: it may hold bunker accounts, or credentials of other schemes and chains.
 * Discovery is **bounded** and explicit: the caller names a family (default 0) and an index; the key scan per role is a sliding scan over `key` indices that stops after a gap of consecutive unused (state 0) indices (default 2) with a hard cap (default 64) (`packages/wallet/src/discovery.ts`). It never scans unboundedly.
 * One (family, index, role) can have **several simultaneously active keys** (additional authorities added with `addKeys`, or pending replacements). The authoritative state is `keys(address)` on-chain; `KeyAuthorized`/`KeyRetired` events only help find addresses the scan would miss. An active key that is not derivable in the scan is reported as foreign, never assumed usable. A state-0 key is not automatically safe (its public key may have been exposed by an unresolved operation).
-* The recovery workflow is in `RECOVERY.md`. The CLI recovery tool exists and was run physically on both devices (CLI, user-performed); the independent static browser recovery application is **not written**.
+* The recovery workflow is in `RECOVERY.md`. The CLI recovery tool exists and was run physically on both devices (CLI, user-performed); an experimental independent static browser recovery page now exists (`packages/recovery-app`; status, evidence and limitations: `docs/recovery/RELEASE.md`).
 
 ## Known limitations
 

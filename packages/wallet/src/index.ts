@@ -21,3 +21,7 @@ export * from './identity.ts';
 export * from './sweep.ts';
 export * from './estimate/index.ts';
 export * from './implementation.ts';
+export * from './keystore.ts';
+export * from './authority.ts';
+export * from './external-signing.ts';
+export * from './descriptor.ts';

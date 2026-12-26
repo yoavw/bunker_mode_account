@@ -1,0 +1,50 @@
+{
+  "format": "bunker-recovery-descriptor/1",
+  "origin": {
+    "tool": "fixture",
+    "version": "1"
+  },
+  "chain": {
+    "chainId": 1337,
+    "genesisHash": "0x1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "entryPoint": "0x433709009B8330FDa32311DF1C2AFA402eD8D009",
+  "factory": "0x00000000000000000000000000000000000000fa",
+  "account": "0x00000000000000000000000000000000000000AC",
+  "implementation": {
+    "codeHash": "0x3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "counterfactual": {
+    "salt": "0x2222222222222222222222222222222222222222222222222222222222222222",
+    "initialKeys": [
+      "0x0000000000000000000000000000000000000001",
+      "0x00000000000000000000000000000000000000eE"
+    ]
+  },
+  "derivation": {
+    "spec": 2,
+    "family": 0,
+    "index": 0
+  },
+  "authorities": [
+    {
+      "address": "0x0000000000000000000000000000000000000001",
+      "kind": "derived",
+      "role": "rotating",
+      "path": "m/44'/60'/0'/9999'/1337'/0'/1'/0'"
+    },
+    {
+      "address": "0x00000000000000000000000000000000000000eE",
+      "kind": "external",
+      "label": "cold storage"
+    }
+  ],
+  "hints": {
+    "highWater": {
+      "rotating": 0
+    },
+    "observedAtBlock": 12,
+    "complete": false
+  },
+  "extensions": {}
+}

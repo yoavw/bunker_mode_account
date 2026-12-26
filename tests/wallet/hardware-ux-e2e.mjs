@@ -24,7 +24,7 @@ const exec = (e, args, input = '') => { const r = spawnSync('bash', ['-c', 'exec
 const run = (args, input = '', extra = {}) => exec({ ...base, ...extra }, args, input);
 const SW = ['--insecure-software-seed'];
 const counts = (o) => { const m = o.match(/(\d+) address derivation\(s\), (\d+) signature request\(s\)/); return m ? [Number(m[1]), Number(m[2])] : null; };
-const cfgPath = join(home, 'config.json');
+const cfgPath = join(home, 'config.v2.json');
 const readCfg = () => JSON.parse(readFileSync(cfgPath, 'utf8'));
 const writeCfg = (c) => writeFileSync(cfgPath, JSON.stringify(c, null, 2));
 
@@ -69,8 +69,8 @@ const prov = (label, args, re, not) => { const x = run([...args, '--yes', ...SW]
 // ---- 3. read-only commands need no hardware
 {
   const home2 = mkdtempSync(join(tmpdir(), 'bunker-hwux-ro-'));
-  copyFileSync(cfgPath, join(home2, 'config.json')); copyFileSync(join(home, 'journal.jsonl'), join(home2, 'journal.jsonl'));
-  const c2 = JSON.parse(readFileSync(join(home2, 'config.json'), 'utf8')); c2.signer = 'ledger'; writeFileSync(join(home2, 'config.json'), JSON.stringify(c2));
+  copyFileSync(cfgPath, join(home2, 'config.v2.json')); copyFileSync(join(home, 'journal.jsonl'), join(home2, 'journal.jsonl'));
+  const c2 = JSON.parse(readFileSync(join(home2, 'config.v2.json'), 'utf8')); c2.signer = 'ledger'; writeFileSync(join(home2, 'config.v2.json'), JSON.stringify(c2));
   const noMnemonic = { ...process.env, BUNKER_HOME: home2 }; delete noMnemonic.BUNKER_TEST_MNEMONIC; delete noMnemonic.BUNKER_INSECURE_SOFTWARE_SEED;
   const kl = exec(noMnemonic, ['keys', 'list']);
   check('H7', 'keys list works with NO hardware and no mnemonic (signer configured as a Ledger that is not connected): authoritative states, associations labelled as local records, no device summary', kl.code === 0 && /READ-ONLY, no hardware contacted/.test(kl.out) && /ACTIVE/.test(kl.out) && /association: locally recorded, NOT re-verified now/.test(kl.out) && !/device summary/.test(kl.out) && /NOT an exhaustive discovery/.test(kl.out), kl.out);
@@ -79,14 +79,14 @@ const prov = (label, args, re, not) => { const x = run([...args, '--yes', ...SW]
   const rd = exec(noMnemonic, ['keys', 'list', '--rederive']);
   check('H9', '--rederive is the explicit way to contact the device: with none connected it fails instead of silently falling back to records', rd.code !== 0 && /Ledger|BUNKER_TEST_MNEMONIC|No Ledger/i.test(rd.out), rd.out);
   // a key that no local record associates with a path (legacy wallet, key authorised elsewhere) is reported as such, never misclassified
-  const c3 = JSON.parse(readFileSync(join(home2, 'config.json'), 'utf8')); delete c3.addresses[addedPath]; writeFileSync(join(home2, 'config.json'), JSON.stringify(c3));
+  const c3 = JSON.parse(readFileSync(join(home2, 'config.v2.json'), 'utf8')); delete c3.addresses[addedPath]; writeFileSync(join(home2, 'config.v2.json'), JSON.stringify(c3));
   const unk = exec(noMnemonic, ['keys', 'list']);
   check('H10', 'an active key without a local association is reported as "NO derivation path known locally" with the explicit discovery option (not as foreign, not as controlled)', new RegExp(`ACTIVE\\s+${addedAddr[1]}\\s+\\[NO derivation path known locally`, 'i').test(unk.out) && /--rederive/.test(unk.out) && /not necessarily|may be a key of this wallet/i.test(unk.out) && /further ACTIVE key\(s\) without one/.test(unk.out), unk.out);
   const found = exec({ ...base, BUNKER_HOME: home2 }, ['keys', 'list', '--rederive', ...SW].map((x) => x));
   // home2 has signer 'ledger' in its config but the software flag overrides the backend only for software configs: use a software copy instead
-  const c4 = JSON.parse(readFileSync(join(home2, 'config.json'), 'utf8')); c4.signer = 'software'; writeFileSync(join(home2, 'config.json'), JSON.stringify(c4));
+  const c4 = JSON.parse(readFileSync(join(home2, 'config.v2.json'), 'utf8')); c4.signer = 'software'; writeFileSync(join(home2, 'config.v2.json'), JSON.stringify(c4));
   const found2 = exec({ ...base, BUNKER_HOME: home2 }, ['keys', 'list', '--rederive', ...SW]);
-  check('H11', '--rederive derives on the device, finds the unassociated key by the bounded scan, labels associations as re-derived just now, and records them', new RegExp(`${addedPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+${addedAddr[1]}\\s+ACTIVE\\s+\\[association: re-derived on the device just now\\]`, 'i').test(found2.out) && /mode: device contacted/.test(found2.out) && (counts(found2.out)?.[0] ?? 0) >= 3 && !/MISMATCH/.test(found2.out) && !!JSON.parse(readFileSync(join(home2, 'config.json'), 'utf8')).addresses[addedPath], found2.out);
+  check('H11', '--rederive derives on the device, finds the unassociated key by the bounded scan, labels associations as re-derived just now, and records them', new RegExp(`${addedPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+${addedAddr[1]}\\s+ACTIVE\\s+\\[association: re-derived on the device just now\\]`, 'i').test(found2.out) && /mode: device contacted/.test(found2.out) && (counts(found2.out)?.[0] ?? 0) >= 3 && !/MISMATCH/.test(found2.out) && !!JSON.parse(readFileSync(join(home2, 'config.v2.json'), 'utf8')).addresses[addedPath], found2.out);
   // wrong seed against the records
   const wrong = exec({ ...base, BUNKER_HOME: home2, BUNKER_TEST_MNEMONIC: OTHER }, ['keys', 'list', '--rederive', ...SW]);
   check('H12', 'wrong seed/passphrase: --rederive reports every MISMATCH against the local records, exits non-zero, and changes nothing', /MISMATCH/.test(wrong.out) && wrong.code === 1, wrong.out);

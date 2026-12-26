@@ -5,10 +5,11 @@ import { createPublicClient, createWalletClient, defineChain, formatEther, http,
 import { accountSaltPreimage, bunkerPathString, Role, ENTRYPOINT_V09, encodeAddKeysCall, encodeRetireKeysCall, SCHEDULE_PRAGUE, SCHEDULE_EIP8037, type BunkerKeyId, type Call, type GasSchedule } from '@bunker/core';
 import * as W from '@bunker/wallet';
 import * as WN from '@bunker/wallet/node';
-import { ensureDir, loadConfig, paths, saveConfig, type Config } from './config.ts';
+import { assertNoWallet, ensureDir, guardLayout, loadConfig, paths, saveConfig, writeSecretFile, type Config } from './config.ts';
 import { ask, askHidden, confirmTyped, say, warn } from './io.ts';
 import { openSigner, type OpenedSigner } from './signers.ts';
-import { mkdirSync as _mk, writeFileSync as _wf } from 'node:fs';
+import * as R from './recovery.ts';
+import { existsSync, mkdirSync as _mk, writeFileSync as _wf } from 'node:fs';
 import { dirname as _dn } from 'node:path';
 import { parseAbi } from 'viem';
 
@@ -33,19 +34,26 @@ const HELP = `bunker: Bunker Mode ERC-4337 account, command line
             [--signer ledger|trezor|software] [--entry-point ADDR] [--priority-fee-gwei X] [--fee-multiplier 2] [--finality-depth N]
   eoa       create [--passphrase-env VAR | --unattended-plaintext] | address | show | export | sweep [--to ADDR (default: the account)] [--token A,B] [--erc721 ADDR:ID,…] [--erc1155 ADDR:ID,…] [--drain | --reserve-wei N] [--execute] | delete
   account    print the account address only
-  deploy    deploy the account through the factory, paid by the submission EOA (keys derived on the device)
+  deploy    [--emergency-address ADDR [--label L]]  deploy the account through the factory, paid by the submission EOA (keys derived on the device). --emergency-address authorises an EXTERNALLY supplied address
+            (public address only: no key, no signature) instead of the derived emergency key; the account address then depends on it (see docs/recovery/R1B_STATUS.md)
   deposit   --amount ETH   fund the account's EntryPoint deposit from the submission EOA
   status    account, keys, deposit, nonce, submission EOA, unresolved operations and pending exposure
   send      [--export FILE] [--no-submit] [--allow-eoa-recipient] [--require-fallback] [--check-fallback] --to ADDR [--value ETH] [--data 0x] [--role rotating|emergency] [--signer-key N] [--lane N] [--call-gas N] [--pvg N] (explicit limits when estimation is unavailable) [--via bundler|direct] [--yes] [--no-wait]
   rotate    rotation only (same as send with no calls)
-  keys      list [--rederive [--scan-gap N, default 4]] [--verbose] | prederive [--count N] [--role normal|emergency|both] [--clear] | verify --role normal|emergency --key N | add --key N|next [--role rotating] | retire --address ADDR   (add/retire are self-calls inside a rotating operation, checked by the lock-out check)
+  keys      export --role emergency --key N --out FILE [--raw] [--password-env VAR] [--allow-unauthorized]   (SOFTWARE test signer on a development chain only; encrypted Web3 keystore by default; hardware REFUSES; --allow-rotating for role rotating)
+            add --address ADDR [--label L]   authorise an EXTERNALLY supplied authority (public address only; typed confirmation; never asks it to sign)
+            list [--rederive [--scan-gap N, default 4]] [--record-external [--label L]] [--verbose] | prederive [--count N] [--role normal|emergency|both] [--clear] | verify --role normal|emergency --key N | add --key N|next [--role rotating] | retire --address ADDR   (add/retire are self-calls inside a rotating operation, checked by the lock-out check)
             'list' is read-only and contacts no hardware; --rederive re-derives on the device and compares with the local records. 'prederive' derives PUBLIC addresses in advance (nothing signed).
   submit    HASH [--via bundler|direct] [--bundler URL] [--beneficiary ADDR] [--outer-gas N] [--outer-max-fee-wei N] [--outer-priority-wei N] [--replace-outer]   retransmit the SAME signed operation (no device, no new signature): again, through another bundler, or directly
   replace   HASH [--yes]   FEE-ONLY replacement of an unresolved operation: same nonce, replacement signer and calls; needs one device confirmation; changed calls = a new send
   export    HASH --out FILE [--with-signature]   write the operation JSON for the independent verifier (unsigned by default)
+  send/rotate/keys add/keys retire ... --signer-address ADDR --export-unsigned FILE   EXTERNAL SIGNING: authenticate with an active authority this wallet need not control; records the signing intent, writes the unsigned request, signs nothing
+  import-signature HASH (--signature 0x… | --file FILE)   verify (hash, 65 bytes, v, recovered authority, unchanged operation) and persist an externally produced signature; then "bunker submit HASH"
+  recovery-key create --out FILE [--raw-out FILE] [--label L] [--account-assoc] [--password-env VAR] | verify --file FILE | list   an INDEPENDENT recovery key (encrypted backup verified from the saved file before it may be authorised)
+  recovery-descriptor export --out FILE   public descriptor of the account (no secrets; no signer needed)
   ops       [--verbose | --porcelain]  list operations (concise by default) and key exposure from the journal
   reconcile [HASH] [--watch SECONDS] [--fallback-after SECONDS]   observe the chain; optional automatic direct fallback
-Global: --allow-pending-exposed, --insecure-software-seed (dev chain only), --passphrase-env VAR (submission EOA passphrase), --home DIR`;
+Global: --password-env VAR (passwords are never accepted on the command line), --allow-pending-exposed, --insecure-software-seed (dev chain only), --passphrase-env VAR (submission EOA passphrase), --home DIR`;
 
 function chainOf(cfg: Config) { return defineChain({ id: cfg.chainId, name: `chain-${cfg.chainId}`, nativeCurrency: { name: 'native', symbol: 'ETH', decimals: 18 }, rpcUrls: { default: { http: [cfg.rpcUrl] } } }); }
 const publicClient = (cfg: Config): W.Client => createPublicClient({ chain: chainOf(cfg), transport: http(cfg.rpcUrl) }) as W.Client;
@@ -68,6 +76,16 @@ async function guardChain(cfg: Config): Promise<void> {
   if (!cfg.chainFingerprint) { const fp = await fingerprintOf(cfg); if (fp) { cfg.chainFingerprint = fp; saveConfig(cfg); } return; }
   let b; try { b = await client.getBlock({ blockNumber: BigInt(cfg.chainFingerprint.block) }); } catch { b = null; }
   if (!b || b.hash !== cfg.chainFingerprint.hash) throw new Error(`this state directory (${paths().dir}) belongs to a DIFFERENT chain than the one the RPC serves (block ${cfg.chainFingerprint.block} differs): the chain was probably reset. Its journal, addresses and account are stale. Delete the directory (or use a new BUNKER_HOME) and start again with init; do not reuse it`);
+}
+/**
+ * The account recorded in the configuration must be the account that the recorded initial key list and salt compute to (the factory's CREATE2 address). A PRE-format-2 binary's `bunker deploy` knows
+ * nothing about an externally supplied emergency authority: on such a wallet it deploys a DIFFERENT account (derived keys only) and overwrites `account` in the configuration (docs/recovery/JOURNAL_COMPAT.md).
+ * This version then refuses to continue on a configuration whose account no longer matches the recipe it recorded at deployment. A wallet without a recorded recipe (made by an older version) is unaffected.
+ */
+async function guardAccount(cfg: Config): Promise<void> {
+  if (!cfg.account || !cfg.initialKeys?.length) return;
+  const predicted = await publicClient(cfg).readContract({ address: cfg.factory, abi: W.factoryAbi, functionName: 'getAddress', args: [cfg.initialKeys, cfg.salt] }) as Address;
+  if (predicted.toLowerCase() !== cfg.account.toLowerCase()) throw Object.assign(new Error(`the configuration (${paths().config}) names account ${cfg.account}, but the initial key list and salt recorded when this wallet was created compute to ${predicted}. The configuration was changed after deployment (an older version's \`deploy\` does this on a wallet with an externally supplied emergency authority: it creates a different account). Refusing to operate. Restore "account" to ${predicted} in the configuration (and never run an older binary on this directory), or use a new BUNKER_HOME`), { name: 'ConfigAccountMismatch' }); // the name lets best-effort commands (descriptor, key export) re-throw instead of treating it as an unreachable RPC
 }
 const saltOf = (cfg: Config): Hex => keccak256(toBytes(accountSaltPreimage(cfg.family, cfg.index)));
 const kid = (cfg: Config, role: number, key: number): BunkerKeyId => ({ family: cfg.family, chainId: cfg.chainId, index: cfg.index, role: role as 0 | 1, key });
@@ -99,6 +117,12 @@ async function openJournal(): Promise<W.ExposureJournal> {
   const store = new WN.FileStore(paths().journal, { onRecovered: (i) => warn(`journal: a damaged tail (${i.discardedBytes} bytes) from an interrupted write was cut off and saved to ${i.savedTo}`) });
   return new W.ExposureJournal(store);
 }
+/** Prominent warning (never a refusal): the journal holds records for an account that is not this wallet's. */
+function warnForeign(cfg: Config, journal: W.ExposureJournal): void {
+  if (!cfg.account) return;
+  const f = WN.foreignAccountRecords(journal.store.readAll(), cfg.account);
+  if (f.length) warn(`WARNING: the journal contains ${f.length} record(s) for a DIFFERENT account (${[...new Set(f.map((x) => x.account))].join(', ')}; entries ${f.map((x) => x.seq).join(', ')}) than this wallet's ${cfg.account}. An older bunker binary was probably run in this directory (see docs/recovery/JOURNAL_COMPAT.md section 7). Nothing is refused and nothing is removed; keys named in those records are treated as exposed. Do not use an older binary here`);
+}
 const short = (h: string) => `${h.slice(0, 10)}…${h.slice(-6)}`;
 const viaOf = (cfg: Config, f: Flags): 'bundler' | 'direct' => ((str(f, 'via') ?? (cfg.bundlerUrl ? 'bundler' : 'direct')) === 'direct' ? 'direct' : 'bundler');
 const reviewOpts = (cfg: Config, f: Flags, signerKind: string): W.ReviewOptions => ({ signerKind, submission: viaOf(cfg, f) === 'direct' ? 'directly: handleOps sent by the submission EOA; no bundler is contacted (not even for estimation)' : `through the bundler ${str(f, 'bundler') ?? cfg.bundlerUrl ?? '(none configured)'}` });
@@ -109,7 +133,8 @@ function bookOf(cfg: Config, journal: W.ExposureJournal): W.AddressBook {
   cfg.addresses ??= {};
   const pre = cfg.account ? W.validPrederived(cfg.prederived, { account: cfg.account, chainId: cfg.chainId, family: cfg.family, index: cfg.index }) : { entries: {}, dropped: 0 };
   if (pre.reason || pre.dropped) warn(`prepared addresses: ${pre.reason ?? `${pre.dropped} entr${pre.dropped === 1 ? 'y' : 'ies'} outside this wallet's namespace or malformed`} (ignored; \`bunker keys prederive --clear\` removes them)`);
-  return new W.AddressBook({ recorded: cfg.addresses, journal: W.journalAssociations(journal.ledger()), prederived: pre.entries });
+  const led = journal.ledger();
+  return new W.AddressBook({ recorded: cfg.addresses, journal: W.journalAssociations(led), prederived: pre.entries, external: Object.fromEntries([...led.authorities.values()].map((a) => [a.address.toLowerCase(), a.label])) });
 }
 const PATH_RE = /^m\/44'\/60'\/(\d+)'\/9999'\/(\d+)'\/(\d+)'\/(\d+)'\/(\d+)'$/;
 /** Key discovery lives in the shared wallet library (W.discoverWithBook); this wrapper only persists the address records after a live derivation. */
@@ -121,9 +146,10 @@ async function discover(cfg: Config, client: W.Client, book: W.AddressBook, deri
 }
 
 async function cmdInit(f: Flags) {
-  ensureDir();
   const sched = SCHEDULES[need(f, 'schedule')];
   if (!sched) throw new Error(`--schedule must be one of ${Object.keys(SCHEDULES).join(', ')} (there is no default: the verification-gas bound belongs to one gas schedule)`);
+  assertNoWallet(); // before anything is created or written
+  ensureDir();
   const cfg: Config = {
     version: 1, chainId: num(f, 'chain-id', NaN), rpcUrl: need(f, 'rpc'), bundlerUrl: str(f, 'bundler'), entryPoint: (str(f, 'entry-point') as Address | undefined) ?? ENTRYPOINT_V09, schedule: sched,
     factory: need(f, 'factory') as Address, salt: '0x', family: num(f, 'family', 0), index: num(f, 'index', 0), signer: (str(f, 'signer') as Config['signer'] | undefined) ?? 'ledger',
@@ -202,24 +228,42 @@ async function cmdEoa(sub: string | undefined, f: Flags) {
 }
 
 async function cmdDeploy(f: Flags) {
-  const cfg = loadConfig(); const client = publicClient(cfg); const opened = await openSigner(cfg, { insecureSoftwareSeed: f['insecure-software-seed'] === true });
+  const cfg = loadConfig();
+  if (!cfg.account && WN.existingWallet(paths().dir).journalEntries) throw new Error(`${paths().dir} has a journal with entries but its configuration names no account: this directory already holds a wallet. Refusing to deploy a new account into it: use a new BUNKER_HOME`);
+  const client = publicClient(cfg); const opened = await openSigner(cfg, { insecureSoftwareSeed: f['insecure-software-seed'] === true });
   try {
-    const rot = await opened.signer.getAddress(kid(cfg, Role.rotating, 0)); const emg = await opened.signer.getAddress(kid(cfg, Role.emergency, 0));
-    const keys = [rot, emg];
-    await releaseDevice(opened); // both addresses are known: no further device interaction is needed (a Trezor returns to Strict before the review and the network steps)
+    const extArg = str(f, 'emergency-address');
+    const rot = await opened.signer.getAddress(kid(cfg, Role.rotating, 0));
+    // an EXTERNALLY supplied emergency authority replaces the derived emergency key: only its public address is needed (no derivation, no secret, no signature)
+    const emg = extArg ? undefined : await opened.signer.getAddress(kid(cfg, Role.emergency, 0));
+    await releaseDevice(opened); // the derivations are done: no further device interaction is needed (a Trezor returns to Strict before the review and the network steps)
+    let external: { address: Address; label?: string } | undefined;
+    if (extArg) {
+      let eoaAddr: Address | undefined; try { eoaAddr = WN.eoaInfo(paths().eoa).address; } catch { /* none yet */ }
+      external = await R.acceptExternalAuthority(cfg, f, { address: extArg, derived: [rot, ...Object.values(cfg.addresses ?? {})], submissionEoa: eoaAddr, plan: [rot] }); // no chain state to read: the account does not exist yet
+    }
+    const keys: Address[] = external ? [rot, external.address] : [rot, emg!];
     const predicted = await client.readContract({ address: cfg.factory, abi: W.factoryAbi, functionName: 'getAddress', args: [keys, cfg.salt] });
-    say(`rotating key  ${rot}  ${bunkerPathString(kid(cfg, Role.rotating, 0))}\nemergency key ${emg}  ${bunkerPathString(kid(cfg, Role.emergency, 0))}\naccount       ${predicted}  (factory ${cfg.factory})`);
+    if (cfg.account && cfg.account.toLowerCase() !== predicted.toLowerCase()) throw new Error(`this wallet directory already has account ${cfg.account}; these keys would create a DIFFERENT account (${predicted}) and replace it in the configuration. Refusing: use a new BUNKER_HOME for a second account`);
+    say(`rotating key  ${rot}  ${bunkerPathString(kid(cfg, Role.rotating, 0))}\n${external ? `EXTERNAL emergency authority ${external.address}${external.label ? `  "${external.label}"` : ''}  (supplied by you: no derivation path, no key held or requested by this wallet)` : `emergency key ${emg}  ${bunkerPathString(kid(cfg, Role.emergency, 0))}`}\naccount       ${predicted}  (factory ${cfg.factory})`);
+    if (external) say('NOTE: with an external emergency address the account address is NOT recomputable from the seed alone: it depends on the initial key list [rotating(0), external] and the salt, which `bunker recovery-descriptor export` records explicitly. Keep that descriptor.');
     W.assertNotBunkerAuthority((await eoaSession(f)).address, keys);
-    if ((await client.getCode({ address: predicted })) && (await client.getCode({ address: predicted })) !== '0x') { say('already deployed'); cfg.account = predicted; saveConfig(cfg); return; }
-    if (!(await confirmTyped('Deploy the account with these two keys?'))) return;
+    const finish = async (record: boolean): Promise<void> => {
+      cfg.account = predicted; cfg.initialKeys = keys; // (an account that already existed keeps the earlier behaviour: no address records are written for it, so the stale-record guards work as before)
+      if (record) { (cfg.addresses ??= {})[bunkerPathString(kid(cfg, Role.rotating, 0))] = rot; if (emg) cfg.addresses[bunkerPathString(kid(cfg, Role.emergency, 0))] = emg; }
+      saveConfig(cfg);
+      if (external) { const j = await openJournal(); try { await W.registerAuthority(j, { address: external.address, origin: 'external', label: external.label, account: predicted, note: 'initial emergency authority supplied at account creation', ...(cfg.recoveryKeys?.some((k) => k.address.toLowerCase() === external!.address.toLowerCase()) ? { backupVerified: true } : {}) }); } finally { j.store.close(); } }
+    };
+    if ((await client.getCode({ address: predicted })) && (await client.getCode({ address: predicted })) !== '0x') { say('already deployed'); await finish(false); return; }
+    if (!(await confirmTyped(external ? 'Deploy the account with the rotating key and the external emergency authority?' : 'Deploy the account with these two keys?'))) return;
     const s = await eoaSession(f);
     const wallet = createWalletClient({ account: s.account, chain: chainOf(cfg), transport: http(cfg.rpcUrl) });
     const hash = await wallet.writeContract({ address: cfg.factory, abi: W.factoryAbi, functionName: 'createAccount', args: [keys, cfg.salt] });
     const r = await client.waitForTransactionReceipt({ hash });
     if (r.status !== 'success') throw new Error(`deployment transaction ${hash} reverted`);
     const states = await W.readKeyStates(client, predicted, keys);
-    if (states[rot.toLowerCase()] !== 1 || states[emg.toLowerCase()] !== 1) throw new Error('deployed, but the keys are not active as expected: do not use this account');
-    cfg.account = predicted; (cfg.addresses ??= {})[bunkerPathString(kid(cfg, Role.rotating, 0))] = rot; cfg.addresses[bunkerPathString(kid(cfg, Role.emergency, 0))] = emg; saveConfig(cfg);
+    if (keys.some((k) => states[k.toLowerCase()] !== 1)) throw new Error('deployed, but the keys are not active as expected: do not use this account');
+    await finish(true);
     say(`deployed ${predicted} in ${hash}; both keys read back as active (observed at the chain tip, not finalized)`);
     say('Funding: the account has TWO separate funding destinations.\n  - the EntryPoint DEPOSIT pays the gas of operations: `bunker deposit --amount ETH` (from the submission EOA)\n  - the account\'s own BALANCE is what its calls can spend (send ETH to the account address directly); the EntryPoint can also draw a missing prefund from it\n  `bunker status` shows both.');
   } finally { await releaseDevice(opened); }
@@ -235,9 +279,29 @@ async function cmdDeposit(f: Flags) {
   await client.waitForTransactionReceipt({ hash: h }); say(`deposited in ${h}`);
 }
 
+/**
+ * Authorities WITHOUT a derivation path: ACTIVE keys discovered on chain (known as external, or unknown) and every registered external authority / recovery key with its authoritative state.
+ * Display only: this wallet never selects any of them for routine operations and never falls back to them.
+ */
+async function printExternal(cfg: Config, client: W.Client, book: W.AddressBook, journal: W.ExposureJournal, d: W.Discovery | null, printForeign = true): Promise<void> {
+  const led = journal.ledger(); const shown = new Set<string>();
+  for (const a of d?.foreignActive ?? []) {
+    shown.add(a.toLowerCase()); const x = book.externalOf(a);
+    if (!printForeign || book.ofAddress(a)) continue; // a derived key found by its record (or printed by the caller): not repeated here
+    say(x ? `  EXTERNAL authority ${a}${x.label ? `  "${x.label}"` : ''}  ACTIVE  [no derivation path; supplied by the user; never selected for routine operations]` : `  ACTIVE key with no derivation path known locally: ${a}  (run \`bunker keys list --rederive\` to search for it on the device)`);
+  }
+  for (const r of led.authorities.values()) {
+    if (shown.has(r.address.toLowerCase())) continue;
+    let st: string; try { const n = await W.readKeyState(client, cfg.account!, r.address); st = n === 1 ? 'ACTIVE' : n === 2 ? 'retired' : 'not authorised (state 0)'; } catch { st = 'state unreadable'; }
+    say(`  EXTERNAL authority ${r.address}${r.label ? `  "${r.label}"` : ''}  ${st}  [${r.origin === 'recovery-key' ? 'generated recovery key' : r.origin}; no derivation path]`);
+  }
+  for (const k of cfg.recoveryKeys ?? []) if (!led.authorities.has(k.address.toLowerCase())) say(`  recovery key ${k.address}${k.label ? `  "${k.label}"` : ''}  ${k.backupVerified ? 'backup verified' : 'backup NOT verified'}; not authorised on this account`);
+}
+
 async function cmdStatus(f: Flags) {
   const cfg = loadConfig(); const client = publicClient(cfg); const journal = await openJournal();
   try {
+    warnForeign(cfg, journal);
     say(`chain ${cfg.chainId}  rpc ${cfg.rpcUrl}  bundler ${cfg.bundlerUrl ?? '(none: direct submission only)'}  schedule ${cfg.schedule}`);
     say(`derivation family ${cfg.family}, bunker account index ${cfg.index}`);
     if (!cfg.account) { say('no account deployed yet'); return; }
@@ -249,8 +313,8 @@ async function cmdStatus(f: Flags) {
     const d = await discover(cfg, client, book, null).catch((e) => { warn(`discovery from the local records failed (${(e as Error).message}); run \`bunker keys list --rederive\``); return null; });
     if (d) {
       for (const k of d.keys.filter((x) => x.state !== 0)) say(`  ${k.id.role === Role.emergency ? 'EMERGENCY' : 'normal   '} key ${bunkerPathString(k.id)}  ${k.address}  ${k.state === 1 ? 'ACTIVE' : k.state === 2 ? 'retired' : 'unknown'}`);
-      d.foreignActive.forEach((a) => say(`  ACTIVE key with no derivation path known locally: ${a}  (run \`bunker keys list --rederive\` to search for it on the device)`));
     }
+    await printExternal(cfg, client, book, journal, d);
     try { const e = WN.eoaInfo(paths().eoa); say(`submission EOA ${e.address} (${e.mode}) balance ${formatEther(await client.getBalance({ address: e.address }))}`); } catch { say('submission EOA: not created'); }
     for (const n of await W.reconcileAllKeys(client, journal, await policyOf(cfg, client), finalityOf(cfg))) say(`  note: ${n}`);
     printLedger(journal);
@@ -316,6 +380,10 @@ async function planSubmission(cfg: Config, f: Flags, client: W.Client, journal: 
 async function releaseDevice(opened: OpenedSigner): Promise<void> { try { await opened.close(); } catch (e) { warn(`closing the device session failed (${(e as Error).message}); the signature and the journal are unaffected. If this is a Trezor, check its safety checks (Settings > Safety checks) or unplug and replug it.`); } }
 
 async function runOperation(cfg: Config, f: Flags, opts: { calls: (ctx: { client: W.Client; opened: OpenedSigner; d: W.Discovery; cfg: Config; nextIdx: number; journal: W.ExposureJournal; derive: (id: BunkerKeyId) => Promise<Address> }) => Promise<Call[]>; role: number }) {
+  const signerAddr = str(f, 'signer-address'); const exportFile = str(f, 'export-unsigned');
+  if (!!signerAddr !== !!exportFile) throw new Error('--signer-address ADDR and --export-unsigned FILE go together: external signing exports the unsigned operation for the named authority (nothing is signed here)');
+  if (signerAddr && !isAddress(signerAddr)) throw new Error('--signer-address must be an address');
+  if (exportFile && existsSync(exportFile)) throw new Error(`${exportFile} already exists: an existing file is never overwritten`);
   const client = publicClient(cfg); const journal = await openJournal(); const opened = await openSigner(cfg, { insecureSoftwareSeed: f['insecure-software-seed'] === true });
   try {
     const book = bookOf(cfg, journal);
@@ -325,6 +393,7 @@ async function runOperation(cfg: Config, f: Flags, opts: { calls: (ctx: { client
       account: cfg.account!, chainId: cfg.chainId, family: cfg.family, index: cfg.index, entryPoint: cfg.entryPoint, schedule: cfg.schedule, implementations: await policyOf(cfg, client), fees: feePolicy(cfg),
       bundlerUrl: f['no-bundler-estimate'] === true || viaOf(cfg, f) === 'direct' ? undefined : cfg.bundlerUrl, // direct submission never contacts a bundler, not even for optional estimation
       lane: BigInt(num(f, 'lane', 0)), gas: { callGasLimit: str(f, 'call-gas') ? BigInt(str(f, 'call-gas')!) : undefined, preVerificationGas: str(f, 'pvg') ? BigInt(str(f, 'pvg')!) : undefined },
+      signerAddress: signerAddr ? getAddress(signerAddr) : undefined,
       role: opts.role, signerKey: f['signer-key'] !== undefined ? Number(str(f, 'signer-key')) : undefined, // --signer-key N selects which ACTIVE key signs (--key is the key `keys add` authorises)
       onChosen: ({ chosen: c, exposure: pending, ledger: led }) => {
         if (pending && (pending.status === 'possibly_exposed' || pending.status === 'exposed_pending')) {
@@ -350,6 +419,14 @@ async function runOperation(cfg: Config, f: Flags, opts: { calls: (ctx: { client
     const { prepared, chosen, nextAddr } = plan;
     say(`\n${W.formatReview(prepared.review, reviewOpts(cfg, f, opened.signer.kind))}\n`);
     if (str(f, 'export')) { exportOp(str(f, 'export')!, W.fieldsOf(prepared.unsigned)); say(`unsigned operation written to ${str(f, 'export')} (no signature in it). Independent check, offline:\n  ${verifierHint(cfg, str(f, 'export')!, chosen.address, nextAddr)}`); }
+    if (signerAddr) { // EXTERNAL SIGNING: the named authority is never contacted; nothing is signed here
+      warn(`EXTERNAL SIGNING with ${chosen.address}${chosen.id ? '' : ' (an authority this wallet does not derive)'}: this records that a signature MAY be produced (the authority is then treated as possibly exposed), and exports the complete unsigned operation. It will be RETIRED by this operation and replaced by ${nextAddr}.`);
+      if (f.yes !== true && !(await confirmTyped('Record the signing intent and write the unsigned request?'))) { await journal.append('op.abandoned', { userOpHash: prepared.userOpHash }); say('nothing exported'); return; }
+      const req = await W.beginExternalSigning(client, journal, prepared, {}); // the INTENT is durable BEFORE the file exists
+      writeSecretFile(exportFile!, `${JSON.stringify(req, (_k, v) => (typeof v === 'bigint' ? v.toString() : v), 2)}\n`);
+      say(`signing intent recorded; unsigned request written to ${exportFile} (mode 0600).\n  hash to sign   ${prepared.userOpHash}   (personal_sign over these 32 raw bytes, key ${chosen.address})\n  independent check, offline:\n  ${verifierHint(cfg, exportFile!, chosen.address, nextAddr)}\nThen: bunker import-signature ${prepared.userOpHash} --signature 0x…   (or --file FILE). This wallet cannot know whether a signature was produced; until ${chosen.address} is retired it is recorded as possibly exposed.`);
+      return;
+    }
     const session = await planSubmission(cfg, f, client, journal, prepared);
     if (f.yes !== true && !(await confirmTyped(`Sign this operation with ${signerWord(opened.signer.kind)}?`))) { await journal.append('op.abandoned', { userOpHash: prepared.userOpHash }); say('not signed'); return; }
     let signed;
@@ -456,10 +533,18 @@ async function cmdKeysList(cfg: Config, f: Flags) {
       const ex = l.keys.get(k.address.toLowerCase());
       say(`  ${k.id.role === Role.emergency ? 'EMERGENCY' : 'normal   '}  ${bunkerPathString(k.id)}  ${k.address}  ${k.state === 1 ? 'ACTIVE ' : k.state === 2 ? 'retired' : 'unknown'}  [association: ${assocText(book.lookup(k.id)?.provenance)}]${ex ? `  [exposure: ${ex.status === 'possibly_exposed' ? 'possibly exposed (a signing was attempted)' : ex.status === 'exposed_pending' ? 'exposed (a signature exists)' : `retired, ${W.confirmationLabel(ex)}`}]` : ''}`);
     }
-    for (const a of d.foreignActive) {
-      const x = book.ofAddress(a);
-      say(x ? `  ACTIVE  ${a}  ${x.path}  [association: ${assocText(x.provenance)}]` : `  ACTIVE  ${a}  [NO derivation path known locally: not in the address record, the journal or the prepared addresses. It may be a key of this wallet that was authorised elsewhere, or someone else's. Nothing is assumed: ${rederive ? 'it was not found in the scanned window' : 'run `bunker keys list --rederive` to search the device for it'}]`);
+    if (f['record-external'] === true) { // a discovered ACTIVE address with no known path is recorded as a labelled "known external authority" (journal format 2); nothing on chain changes
+      const label = str(f, 'label'); let n = 0;
+      for (const a of d.foreignActive) { if (book.ofAddress(a) || book.externalOf(a)) continue; await W.registerAuthority(journal, { address: a, origin: 'discovered', label, account: cfg.account, note: 'active on chain, no derivation path known to this wallet' }); n++; }
+      say(n ? `${n} discovered authority address(es) recorded as KNOWN EXTERNAL authorities (labelled; this proves nothing about who controls them)` : 'nothing to record');
     }
+    const bookNow = bookOf(cfg, journal); // after a possible --record-external
+    for (const a of d.foreignActive) {
+      const x = bookNow.ofAddress(a); const ext = bookNow.externalOf(a);
+      if (ext && !x) say(`  EXTERNAL authority ${a}${ext.label ? `  "${ext.label}"` : ''}  ACTIVE  [no derivation path; supplied by the user; never selected for routine operations]`);
+      else say(x ? `  ACTIVE  ${a}  ${x.path}  [association: ${assocText(x.provenance)}]` : `  ACTIVE  ${a}  [NO derivation path known locally: not in the address record, the journal or the prepared addresses. It may be a key of this wallet that was authorised elsewhere, or someone else's. Nothing is assumed: ${rederive ? 'it was not found in the scanned window' : 'run `bunker keys list --rederive` to search the device for it'}]`);
+    }
+    await printExternal(cfg, client, bookNow, journal, d, false);
     for (const e of mismatches) warn(`MISMATCH ${e.path}: the device derived ${e.live} but the ${e.source === 'prederived' ? 'prepared (pre-derived)' : e.source === 'recorded' ? 'locally recorded' : e.source} record says ${e.earlier}. Different seed, passphrase or device, or a damaged/altered record. Do not authorise anything until this is explained.`);
     if (mismatches.length) process.exitCode = 1;
     const prep = W.validPrederived(cfg.prederived, { account: cfg.account!, chainId: cfg.chainId, family: cfg.family, index: cfg.index });
@@ -478,7 +563,7 @@ async function cmdKeysList(cfg: Config, f: Flags) {
     if (shownRows.length) {
       say(verbose ? 'replacement-key reservations (all, including historical):' : 'OUTSTANDING replacement-key reservations (a key named as the replacement of an unresolved operation: not offered for any other operation):');
       say('  (a reservation is released only after a DEFINITIVE signing rejection when no other operation names the key; otherwise it stays, and a key that ever signed is never reused)');
-      for (const { r, st: stn } of shownRows) { const st = stn === null ? 'unreadable' : ['0 (unused on-chain)', '1 (active)', '2 (retired)'][stn] ?? '?'; const refs = r.referencedBy.map((h) => `${short(h)} (${l.ops.get(h)?.status})`).join(', ') || 'no operation'; say(`  ${r.role === Role.emergency ? 'EMERGENCY' : 'normal   '}  ${bunkerPathString({ family: r.family, chainId: r.chainId, index: r.index, role: r.role as 0 | 1, key: r.key })}  ${r.address}  on-chain state ${st}  referenced by ${refs}`); }
+      for (const { r, st: stn } of shownRows) { const st = stn === null ? 'unreadable' : ['0 (unused on-chain)', '1 (active)', '2 (retired)'][stn] ?? '?'; const refs = r.referencedBy.map((h) => `${short(h)} (${l.ops.get(h)?.status})`).join(', ') || 'no operation'; say(`  ${r.external ? 'EXTERNAL  ' : r.role === Role.emergency ? 'EMERGENCY' : 'normal   '}  ${r.external ? '(no derivation path)' : bunkerPathString({ family: r.family!, chainId: r.chainId!, index: r.index!, role: r.role as 0 | 1, key: r.key! })}  ${r.address}  on-chain state ${st}  referenced by ${refs}`); }
     }
     const active = d.keys.filter((k) => k.state === 1);
     say(`${active.filter((k) => k.id.role === Role.rotating).length} active normal key(s) and ${active.filter((k) => k.id.role === Role.emergency).length} active emergency key(s) with a known derivation path${d.foreignActive.length ? `; ${d.foreignActive.length} further ACTIVE key(s) without one` : ''}. This is NOT an exhaustive discovery: ${rederive ? `a bounded scan was made on the device (up to ${num(f, 'scan-gap', 4)} consecutive untouched indices beyond the last used one per role; a key placed further away, for example by the recovery tool with a larger gap, needs a larger --scan-gap)` : 'only paths known locally were examined'}.`);
@@ -548,6 +633,22 @@ async function cmdKeysPrederive(cfg: Config, f: Flags) {
 }
 
 /** Fee-only replacement (decision U8): same nonce, same replacement signer, same calls; fees raised. Everything else must be unchanged, so whichever signed variant lands produces the same signing-authority state. */
+/**
+ * `keys add --address ADDR`: authorise an EXTERNALLY supplied authority inside an ordinary rotating operation. Only the public address is needed: it is validated (format, checksum, non-zero, unique, not the
+ * submission EOA, not one of this wallet's derived keys, a verified recovery key if it is one, authoritative on-chain state 0), the user types the confirmation, the address is registered as a known external
+ * authority, and the addKeys call is signed by an ordinary ACTIVE derived key. The new authority is never asked for anything.
+ */
+async function keysAddExternal(cfg: Config, f: Flags) {
+  if (!cfg.account) throw new Error('no account yet: run `bunker deploy`');
+  const client = publicClient(cfg); const journal = await openJournal(); let ext: { address: Address; label?: string };
+  try {
+    const book = bookOf(cfg, journal); let eoaAddr: Address | undefined; try { eoaAddr = WN.eoaInfo(paths().eoa).address; } catch { /* none */ }
+    ext = await R.acceptExternalAuthority(cfg, f, { address: need(f, 'address'), derived: [...new Set([...Object.values(cfg.addresses ?? {}), ...Object.values(book.all())])], submissionEoa: eoaAddr, client });
+    await W.registerAuthority(journal, { address: ext.address, origin: cfg.recoveryKeys?.some((k) => k.address.toLowerCase() === ext.address.toLowerCase()) ? 'recovery-key' : 'external', label: ext.label, account: cfg.account, note: 'authorised with keys add --address', ...(cfg.recoveryKeys?.some((k) => k.address.toLowerCase() === ext.address.toLowerCase() && k.backupVerified) ? { backupVerified: true } : {}) });
+  } finally { journal.store.close(); }
+  return runOperation(cfg, f, { role: Role.rotating, calls: async () => [encodeAddKeysCall(cfg.account!, [ext.address])] });
+}
+
 async function cmdReplace(hash: Hex, f: Flags) {
   const cfg = loadConfig(); const client = publicClient(cfg); const journal = await openJournal(); const opened = await openSigner(cfg, { insecureSoftwareSeed: f['insecure-software-seed'] === true });
   try {
@@ -595,7 +696,9 @@ async function main() {
   const [c, sub] = cmd;
   const chainFree = new Set(['init', undefined, 'help', 'ops', 'export']);
   const eoaLocal = c === 'eoa' && (sub === 'create' || sub === 'address' || sub === 'export' || sub === 'delete');
-  if (!chainFree.has(c) && !eoaLocal && c !== 'account') await guardChain(loadConfig());
+  const bestEffort = c === 'recovery-key' || c === 'recovery-descriptor' || (c === 'keys' && sub === 'export'); // these guard the chain themselves, only when they read it
+  if (!chainFree.has(c) && !eoaLocal && !bestEffort && c !== 'account') { const g = loadConfig(); await guardChain(g); await guardAccount(g); }
+  if (c === 'ops' || c === 'export') guardLayout(); // journal-only commands: no configuration is needed, but an ambiguous layout is refused
   switch (c) {
     case 'init': return cmdInit(flags);
     case 'eoa': return cmdEoa(sub, flags);
@@ -616,6 +719,8 @@ async function main() {
       if (sub === 'list') return cmdKeysList(cfg, flags);
       if (sub === 'prederive') return cmdKeysPrederive(cfg, flags);
       if (sub === 'verify') return cmdKeysVerify(cfg, flags);
+      if (sub === 'export') return R.keysExport(flags, { publicClient, openJournal, guard: async (g) => { await guardChain(g); await guardAccount(g); } });
+      if (sub === 'add' && str(flags, 'address')) return keysAddExternal(cfg, flags);
       if (sub === 'add') return runOperation(cfg, flags, { role: Role.rotating, calls: async ({ derive, nextIdx }) => {
         // `--key next`: the first index above everything this wallet used, skipping the replacement signer of this very operation (nextIdx)
         const k = str(flags, 'key') === 'next' ? nextIdx + 1 : num(flags, 'key', NaN);
@@ -623,7 +728,7 @@ async function main() {
         return [encodeAddKeysCall(cfg.account!, [await derive(kid(cfg, flags.role === 'emergency' ? Role.emergency : Role.rotating, k))])]; // derived live in this command: recorded, counted as controlled, and labelled as live in the review
       } });
       if (sub === 'retire') return runOperation(cfg, flags, { role: Role.rotating, calls: async () => { const a = need(flags, 'address'); if (!isAddress(a)) throw new Error('--address must be an address'); return [encodeRetireKeysCall(cfg.account!, [getAddress(a)])]; } });
-      throw new Error('keys: list | prederive | verify --role normal|emergency --key N | add --key N | retire --address ADDR');
+      throw new Error('keys: list | prederive | verify --role normal|emergency --key N | add --key N | add --address ADDR | export --role emergency --key N --out FILE | retire --address ADDR');
     }
     case 'submit': {
       const cfg = loadConfig(); const client = publicClient(cfg); const journal = await openJournal();
@@ -631,6 +736,9 @@ async function main() {
       return;
     }
     case 'replace': return cmdReplace(sub as Hex, flags);
+    case 'recovery-key': { if (sub === 'create') return R.recoveryKeyCreate(flags); if (sub === 'verify') return R.recoveryKeyVerify(flags); if (sub === 'list') return R.recoveryKeyList(); throw new Error('recovery-key: create --out FILE [--raw-out FILE] [--label L] [--account-assoc] | verify --file FILE | list'); }
+    case 'recovery-descriptor': { if (sub !== 'export') throw new Error('recovery-descriptor: export --out FILE'); return R.descriptorExport(flags, { publicClient, openJournal, guard: async (g) => { await guardChain(g); await guardAccount(g); } }); }
+    case 'import-signature': return R.importSignature(sub as Hex, flags, { publicClient, openJournal, policyOf });
     case 'export': {
       const cfg = loadConfig(); const journal = await openJournal();
       try {
@@ -644,6 +752,7 @@ async function main() {
     case 'ops': {
       const journal = await openJournal();
       try {
+        { const rc = WN.resolveConfig(paths().dir, { migrate: false }).config as unknown as Config | undefined; if (rc?.account && flags.porcelain !== true) warnForeign(rc, journal); }
         const l = journal.ledger(); const verbose = flags.verbose === true;
         if (flags.porcelain === true) { for (const o of l.ops.values()) say(`${o.userOpHash} ${o.status} ${o.signer} ${o.next} ${o.nonce}`); return; } // stable, undecorated: hash status signer next nonce (status = the internal journal status)
         const all = [...l.ops.values()];

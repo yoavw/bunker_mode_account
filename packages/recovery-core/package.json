@@ -1,0 +1,40 @@
+{
+  "name": "@bunker/recovery-core",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Independent, security-critical library of the static Bunker Mode recovery application. R1: read-only (hashing, signatures, ABI, discovery, implementation trust, descriptors, key import, session). R2a: planning, verification, review, portable operation artifact, replacement authorities and the designated signing modules (src/sign/*, explicit allowlist). WITHOUT importing @bunker/core, @bunker/wallet, @bunker/cli, @bunker/recovery, @bunker/signers-hw or @bunker/verifier at runtime (checked by test/boundary.test.ts and scripts/check-boundary.mjs). R3a: the `./submit` subpath submits (bundler, direct), verifies completion and resumes signed operations; the root entry and every other subpath send only read-only queries.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./dist/src/index.js",
+    "./plan": "./dist/src/plan/index.js",
+    "./artifact": "./dist/src/artifact/index.js",
+    "./sign": "./dist/src/sign/index.js",
+    "./replacement": "./dist/src/replacement/index.js",
+    "./submit": "./dist/src/submit/index.js"
+  },
+  "dependencies": {
+    "@bunker/signer-trezor": "0.0.1",
+    "@scure/bip32": "1.7.0",
+    "@scure/bip39": "1.6.0",
+    "ox": "0.14.67",
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@bunker/core": "0.0.1",
+    "@bunker/verifier": "0.0.1",
+    "@bunker/wallet": "0.0.1",
+    "@types/node": "22.15.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "gen:implementations": "node scripts/gen-implementation-hashes.mjs",
+    "check:boundary": "node scripts/check-boundary.mjs",
+    "test": "tsc -p . && node --test dist/test/*.test.js dist/test/oracle/*.test.js"
+  }
+}

@@ -3,7 +3,7 @@
 // conversion; docs/SIGNATURE_FORMAT.md). Nothing in `estimate/` may import this module (checked by test/import-graph.test.ts).
 import type { Address, Hex } from 'viem';
 import { HDKey } from 'viem/accounts';
-import { bytesToHex } from 'viem';
+import { bytesToHex, hexToBytes } from 'viem';
 import { privateKeyToAddress } from 'viem/accounts';
 import { bunkerPath, signUserOpHash, parseSignature, recoverSigner, SECP256K1_N, type BunkerKeyId } from '@bunker/core';
 import { mnemonicToSeedSync as _m } from './bip39.ts';
@@ -57,6 +57,12 @@ export class SoftwareSeedSigner implements Signer {
     return bytesToHex(k.privateKey);
   }
   async getAddress(id: BunkerKeyId): Promise<Address> { return privateKeyToAddress(this.pk(id)); }
+  /**
+   * EXPORT of one derived private key (32 bytes). A method of THIS class only, deliberately NOT part of the `Signer` interface: a hardware signer can never offer it, and generic code that
+   * holds a `Signer` cannot reach it. Used only by the explicit, user-initiated emergency-key export (CLI `keys export`, the extension's export window), which is restricted to the software
+   * test signer on development chains. The caller must wipe the returned bytes and must never log, print or store them unencrypted by default.
+   */
+  exportPrivateKey(id: BunkerKeyId): Uint8Array { return hexToBytes(this.pk(id)); }
   async personalSignDigest(id: BunkerKeyId, userOpHash: Hex): Promise<RawSignature> {
     const sig = await signUserOpHash(this.pk(id), userOpHash, 'personal');
     return { r: (`0x${sig.slice(2, 66)}`) as Hex, s: (`0x${sig.slice(66, 130)}`) as Hex, v: parseInt(sig.slice(130), 16) - 4 };

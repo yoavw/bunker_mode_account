@@ -135,7 +135,7 @@ export async function planDeployment(client: W.Client, c: ExtConfig, rot: Addres
  * Bind a DEPLOYED account to this wallet: set once in the configuration, recorded in the journal. Safe to call again after an interruption between the deployment and this step. The account
  * must exist on chain with both initial keys active under the PINNED implementation; an account already bound can never be changed.
  */
-export async function bindDeployedAccount(client: W.Client, journal: W.ExposureJournal, c: ExtConfig, a: { account: Address; salt: Hex; rot: Address; emg: Address }): Promise<void> {
+export async function bindDeployedAccount(client: W.Client, journal: W.ExposureJournal, c: ExtConfig, a: { account: Address; salt: Hex; rot: Address; emg: Address; emgExternal?: boolean; emgLabel?: string }): Promise<void> {
   const id = needIdentity(c);
   const code = await client.getCode({ address: a.account }); if (!code || code === '0x') throw new Error('the account is not deployed (yet)');
   const impl = await W.readImplementation(client, a.account, { addresses: id.implementations }); if (!impl.recognized) throw new Error(impl.reason ?? 'implementation not recognised');
@@ -144,11 +144,13 @@ export async function bindDeployedAccount(client: W.Client, journal: W.ExposureJ
   await journal.sync();
   if (!journal.store.readAll().some((e) => e.type === 'account.bound')) await journal.append('account.bound', { account: a.account });
   else if ((journal.store.readAll().find((e) => e.type === 'account.bound')!.data as { account: string }).account.toLowerCase() !== a.account.toLowerCase()) throw new Error('a different account is already bound in the journal');
+  // an externally supplied emergency authority is registered (journal format 2) BEFORE the configuration binds the account, so a resumed binding finds it
+  if (a.emgExternal && !journal.ledger().authorities.has(a.emg.toLowerCase())) await W.registerAuthority(journal, { address: a.emg, origin: c.recoveryKeys?.some((k) => k.address.toLowerCase() === a.emg.toLowerCase()) ? 'recovery-key' : 'external', label: a.emgLabel, account: a.account, note: 'initial emergency authority supplied at account creation', ...(c.recoveryKeys?.some((k) => k.address.toLowerCase() === a.emg.toLowerCase() && k.backupVerified) ? { backupVerified: true } : {}) });
   await updateConfig((n) => {
     if (n.account && n.account.toLowerCase() !== a.account.toLowerCase()) throw new Error(`this wallet is already bound to account ${n.account}`);
-    n.account = a.account; n.pendingDeploy = undefined;
+    n.account = a.account; n.pendingDeploy = undefined; n.initialKeys = [a.rot, a.emg];
     n.addresses[bunkerPathString({ family: id.family, chainId: id.chainId, index: id.index, role: Role.rotating, key: 0 })] = a.rot;
-    n.addresses[bunkerPathString({ family: id.family, chainId: id.chainId, index: id.index, role: Role.emergency, key: 0 })] = a.emg;
+    if (!a.emgExternal) n.addresses[bunkerPathString({ family: id.family, chainId: id.chainId, index: id.index, role: Role.emergency, key: 0 })] = a.emg;
   });
 }
 /** Resume an interrupted deployment: if the pending account exists on chain, bind it. Returns what happened, never throws for "not deployed". */

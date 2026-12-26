@@ -30,8 +30,9 @@ const sameFields = (a: OpFields | undefined, b: OpFields): boolean => !!a && can
 export const signingLockName = (chainId: number, account: Address): string => `bunker:sign:${chainId}:${account.toLowerCase()}`;
 
 /** Re-check chain and journal state immediately before asking for a signature. Reduces, and cannot eliminate, races with other installations. The journal view must be fresh (see signPrepared). */
-export async function preflight(client: Client, journal: ExposureJournal, p: PreparedOperation): Promise<void> {
+export async function preflight(client: Client, journal: ExposureJournal, p: PreparedOperation, opts: { /** the EXTERNAL-signing flow: the signing authority has no derivation path and no Signer is involved */ external?: boolean } = {}): Promise<void> {
   const reasons: string[] = [];
+  if (!p.signer.id && !opts.external) throw new PreflightError([`the signing authority ${p.signer.address} has no derivation path: a Signer cannot sign for it. Use the external-signing flow (export the unsigned operation, sign elsewhere, import the signature)`]);
   const impl = await readImplementation(client, p.account, p.implementations);
   if (!impl.recognized) throw new PreflightError([impl.reason ?? 'the account implementation is not recognized']);
   const s = await readKeyState(client, p.account, p.signer.address);
@@ -93,7 +94,7 @@ async function signLocked(client: Client, journal: ExposureJournal, signer: Sign
   const note = (type: string, data: unknown, opts?: { expectedLength?: number }) => journal.append(type, data, opts).catch(() => undefined);
   let raw;
   try {
-    raw = await signer.personalSignDigest(p.signer.id, p.userOpHash);
+    raw = await signer.personalSignDigest(p.signer.id!, p.userOpHash);
   } catch (e) {
     if (e instanceof SignerCancelled) {
       await note('sign.cancelled', { userOpHash: p.userOpHash, signer: p.signer.address, reason: e.message });

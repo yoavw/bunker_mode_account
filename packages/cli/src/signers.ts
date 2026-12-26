@@ -87,13 +87,26 @@ function counted(o: OpenedSigner): OpenedSigner {
 export async function openSigner(cfg: Pick<Config, 'signer'> & { chainId?: number }, flags: { insecureSoftwareSeed?: boolean }): Promise<OpenedSigner> { return counted(await openRaw(cfg, flags)); }
 /** The software seed signer works only on local development chains: a mnemonic pasted by mistake cannot be used against a production network. */
 export const DEV_CHAIN_IDS = new Set([1337, 31337, 1338]);
-async function openRaw(cfg: Pick<Config, 'signer'> & { chainId?: number }, flags: { insecureSoftwareSeed?: boolean }): Promise<OpenedSigner> {
-  if (cfg.signer === 'ledger') return openLedger();
-  if (cfg.signer === 'trezor') return openTrezor();
+/** The checks every use of the software seed signer must pass (explicit flag, development chain only, a mnemonic in the environment). Returns the mnemonic. */
+function softwareMnemonic(cfg: Pick<Config, 'signer'> & { chainId?: number }, flags: { insecureSoftwareSeed?: boolean }): string {
   if (!flags.insecureSoftwareSeed && process.env.BUNKER_INSECURE_SOFTWARE_SEED !== '1') throw new Error('the software seed signer keeps the seed in this process and offers none of the protection of a hardware wallet: pass --insecure-software-seed to use it (dev chain and tests only)');
   if (cfg.chainId !== undefined && !DEV_CHAIN_IDS.has(cfg.chainId)) throw new Error(`the software seed signer is for local development chains only (chain ids ${[...DEV_CHAIN_IDS].join(', ')}); this configuration is for chain ${cfg.chainId}`);
   const m = process.env.BUNKER_TEST_MNEMONIC;
   if (!m) throw new Error('set BUNKER_TEST_MNEMONIC (a TEST mnemonic) to use the software signer');
+  return m;
+}
+/**
+ * The software seed signer ITSELF (not the counting wrapper), for the explicit key-export command only. Same restrictions as every use of it: configuration says "software", an explicit flag,
+ * a development chain. A hardware configuration can never reach this function's result.
+ */
+export function openSoftwareForExport(cfg: Pick<Config, 'signer'> & { chainId?: number }, flags: { insecureSoftwareSeed?: boolean }): SoftwareSeedSigner {
+  if (cfg.signer !== 'software') throw new Error(`this wallet is configured for a ${cfg.signer} signer: a hardware device never exports a private key, seed, extended public key or chain code, and this command offers no way around that. Only the software TEST signer on a development chain can export a derived key`);
+  return new SoftwareSeedSigner(softwareMnemonic(cfg, flags));
+}
+async function openRaw(cfg: Pick<Config, 'signer'> & { chainId?: number }, flags: { insecureSoftwareSeed?: boolean }): Promise<OpenedSigner> {
+  if (cfg.signer === 'ledger') return openLedger();
+  if (cfg.signer === 'trezor') return openTrezor();
+  const m = softwareMnemonic(cfg, flags);
   const sw = new SoftwareSeedSigner(m);
   // TEST-ONLY fault injection (software signer only; there is no such hook on the hardware paths): rehearses device failure modes.
   //   reject        the user refuses on the device (definitive: no signature exists)

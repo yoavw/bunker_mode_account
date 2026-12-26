@@ -1,6 +1,6 @@
 # Interactive software-signer test of the CLI (local dev chain, disposable mnemonic)
 
-You run this yourself, **one step at a time**, and look at the reviews, status displays and results. It exercises the actual `bunker` CLI, the standalone verifier and the independent recovery tool with a **software signer** whose seed is a freshly generated **disposable** mnemonic. No hardware, no real funds, no production network.
+You run this yourself, **one step at a time**, and look at the reviews, status displays and results. It exercises the actual `bunker` CLI, the standalone verifier and the recovery CLI (usable without the wallet database, but built on the wallet libraries: not code-independent) with a **software signer** whose seed is a freshly generated **disposable** mnemonic. No hardware, no real funds, no production network.
 The hardware procedure (`HARDWARE_E2E.md`) comes afterwards and covers only device-specific integration; everything account-management related is exercised here.
 
 `tests/wallet/rehearse-doc.mjs` runs every command of this document literally (a different profile and mnemonic) as an *additional* check that the instructions work as written. It is not a substitute for doing the test yourself.

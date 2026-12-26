@@ -70,7 +70,10 @@ export function journalAssociations(l: Ledger): Record<string, Address> {
 
 export class AddressBook {
   private readonly liveMap = new Map<string, Address>();
-  constructor(private readonly src: { recorded: Record<string, Address>; journal?: Record<string, Address>; prederived?: Record<string, Address> }) {}
+  constructor(private readonly src: { recorded: Record<string, Address>; journal?: Record<string, Address>; prederived?: Record<string, Address>; /** authorities with NO derivation path (lower-case address → label): external, recovery keys, discovered */ external?: Record<string, string | undefined> }) {}
+  /** is this address a known external (path-less) authority? (labelling only; never `controlled`) */
+  externalOf(a: Address): { label?: string } | undefined { const e = this.src.external; if (!e || !Object.prototype.hasOwnProperty.call(e, a.toLowerCase())) return undefined; return { label: e[a.toLowerCase()] }; }
+  externals(): Record<string, string | undefined> { return { ...this.src.external }; }
 
   private earlier(path: string): { address: Address; source: Provenance } | undefined {
     const r = this.src.recorded[path]; if (r) return { address: r, source: 'recorded' };

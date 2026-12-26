@@ -65,7 +65,23 @@ export const signingAttemptText = (a: SigningAttempt): string => ({
 export interface KeyExposure { address: Address; account?: Address; status: ExposureStatus; operations: Hex[]; since: number; retiredBlock?: bigint; /** how retired_final was established: 'tag' = protocol finality as reported by the RPC; 'depth' = a confirmation-depth heuristic */ finalBasis?: 'tag' | 'depth'; /** the account's implementation was not a known bunker implementation when last checked: no conclusion about this key's state */ implementationUnrecognized?: string;
   /** 'recovered_from_unusable_signature': this address is NOT the key that was asked to sign. It was recovered from a signature a device returned for the requested key (wrong seed/passphrase/device or a wrong address record), so it DID sign the digest locally. The signature was discarded and never submitted. Nothing says it belongs to this wallet. */
   source?: 'recovered_from_unusable_signature' }
-export interface Reservation { address: Address; role: number; family: number; index: number; key: number; chainId: number; forOp?: Hex; at: number }
+/** `external` (journal format 2): a reservation of an address with NO derivation metadata (an externally supplied authority); the derivation fields are then absent. */
+export interface Reservation { address: Address; role?: number; family?: number; index?: number; key?: number; chainId?: number; forOp?: Hex; at: number; external?: boolean }
+
+/**
+ * THE JOURNAL FORMAT (decision D10). Format 1 = every entry type that existed before the recovery-preparation work. Format 2 adds ONLY these additive record types:
+ * `journal.format` (the marker), `authority.registered`, `export.recorded`, and id-less `key.reserved` (`external: true`). A writer appends `journal.format` {v: 2} immediately BEFORE the first
+ * format-2 record (`appendV2`), so a journal that never used a new feature stays byte-for-byte a format-1 journal. Readers: this version refuses (JournalUnsupportedFormat) a journal whose marker
+ * is newer than it understands, and `validateJournalContent` refuses unknown record types, so an IMPORT into an older implementation is refused rather than silently dropping records.
+ * (A pre-format-2 CLI that merely OPENS a journal file does not validate content: it ignores the new records. None of them changes an exposure or reservation decision it makes: the
+ * signing-safety records stay the original types, `sign.intent`/`op.signed`, see docs/recovery/R1B_STATUS.md.)
+ */
+export const JOURNAL_FORMAT = 2;
+export class JournalUnsupportedFormat extends Error { constructor(readonly found: number) { super(`this journal is format ${found}, newer than this software understands (format ${JOURNAL_FORMAT}): refusing to interpret it. Use a newer version of the wallet`); this.name = 'JournalUnsupportedFormat'; } }
+/** a known authority address that is NOT derived by this wallet, or a generated recovery key: public, non-secret metadata only */
+export interface AuthorityRecord { address: Address; origin: 'external' | 'recovery-key' | 'discovered'; label?: string; at: number; account?: Address; forOp?: Hex; backupVerified?: boolean; note?: string }
+/** the fact that a key was exported (never the key): no exposure flag, no claim about the confidentiality of the copy */
+export interface ExportRecord { at: number; kind: 'keystore' | 'raw'; source: 'software-derived' | 'recovery-key'; address: Address; account?: Address; role?: string; path?: string; verified: boolean }
 
 export interface Ledger {
   ops: Map<Hex, OperationRecord>;
@@ -75,6 +91,12 @@ export interface Ledger {
   eoaTxs: Map<Hex, EoaTx>;
   /** operations whose outcome is not known to be final: need attention at startup */
   unresolved: OperationRecord[];
+  /** journal format 2: authorities without derivation metadata (external, recovery keys, discovered), by lower-case address */
+  authorities: Map<string, AuthorityRecord>;
+  /** journal format 2: non-secret key-export records */
+  exports: ExportRecord[];
+  /** the highest `journal.format` marker seen (1 when there is none) */
+  format: number;
 }
 const lc = (s: string) => s.toLowerCase();
 
@@ -85,6 +107,7 @@ export function deriveLedger(entries: readonly JournalEntry[]): Ledger {
   const keys = new Map<string, KeyExposure>();
   const reservations = new Map<string, Reservation>();
   const eoaTxs = new Map<Hex, EoaTx>();
+  const authorities = new Map<string, AuthorityRecord>(); const exportsList: ExportRecord[] = []; let format = 1;
   // OBSERVATIONS (facts read from the chain at a block) from different contexts can be appended out of order: an older reading appended after a newer one must not undo it.
   // An observation carrying a block older than the newest one already applied to the same subject is ignored. (Entries without a block, from older journals, always apply.)
   const keyObs = new Map<string, bigint>(); const opObs = new Map<Hex, bigint>();
@@ -109,6 +132,9 @@ export function deriveLedger(entries: readonly JournalEntry[]): Ledger {
   for (const e of entries) {
     const d = e.data as D;
     switch (e.type) {
+      case 'journal.format': { const v = Number(d.v); if (v > JOURNAL_FORMAT) throw new JournalUnsupportedFormat(v); if (v > format) format = v; break; }
+      case 'authority.registered': { const k = lc(d.address); const prev = authorities.get(k); authorities.set(k, { ...(prev ?? {}), ...(d as AuthorityRecord), at: prev?.at ?? e.ts }); break; }
+      case 'export.recorded': exportsList.push({ ...(d as ExportRecord), at: e.ts }); break;
       case 'key.reserved': reservations.set(lc(d.address), { ...(d as Reservation), at: e.ts }); break;
       case 'key.released': reservations.delete(lc(d.address)); break;
       case 'op.prepared': {
@@ -192,7 +218,7 @@ export function deriveLedger(entries: readonly JournalEntry[]): Ledger {
     if (o.status === 'signing') o.status = 'signing_unresolved';
     if (['signing_unresolved', 'signed', 'submitted', 'reorged', 'bundle_reverted', 'included', 'included_reverted_execution', 'rotation_observed'].includes(o.status)) unresolved.push(o);
   }
-  return { ops, keys, reservations, eoaTxs, unresolved };
+  return { ops, keys, reservations, eoaTxs, unresolved, authorities, exports: exportsList, format };
 }
 
 /**
@@ -273,8 +299,8 @@ export function displayStatus(o: OperationRecord, keys: ReadonlyMap<string, KeyE
 /** Decodes a nonce into its lane (key, upper 192 bits) and sequence (lower 64 bits). */
 export const decodeNonce = (n: bigint): { lane: bigint; seq: bigint } => ({ lane: n >> 64n, seq: n & ((1n << 64n) - 1n) });
 /** Reservations with the operations that reference them. */
-export function reservationReport(l: Ledger): Array<{ address: Address; forOp?: Hex; referencedBy: Hex[]; role: number; family: number; chainId: number; index: number; key: number }> {
-  return [...l.reservations.values()].map((r) => ({ address: r.address, forOp: r.forOp, role: r.role, family: r.family, chainId: r.chainId, index: r.index, key: r.key, referencedBy: [...l.ops.values()].filter((o) => o.next.toLowerCase() === r.address.toLowerCase()).map((o) => o.userOpHash) }));
+export function reservationReport(l: Ledger): Array<{ address: Address; forOp?: Hex; referencedBy: Hex[]; role?: number; family?: number; chainId?: number; index?: number; key?: number; external?: boolean }> {
+  return [...l.reservations.values()].map((r) => ({ address: r.address, forOp: r.forOp, role: r.role, family: r.family, chainId: r.chainId, index: r.index, key: r.key, external: r.external, referencedBy: [...l.ops.values()].filter((o) => o.next.toLowerCase() === r.address.toLowerCase()).map((o) => o.userOpHash) }));
 }
 /** Releasable only if nothing could ever have been signed for the operation (definitive rejection) and no other operation still names this key as its replacement. */
 export function reservationReleasable(l: Ledger, address: Address, exceptOp: Hex): boolean {

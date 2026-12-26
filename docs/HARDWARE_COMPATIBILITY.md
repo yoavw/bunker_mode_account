@@ -62,4 +62,4 @@ Not tested at all: Ledger Nano X / Stax / Flex, Trezor One / Safe 3 / Safe 5 / S
 
 ## Still to be tested on hardware (after the wallet components exist)
 
-The locked-Ledger retry in the browser (the chooser flow itself is verified); browser direct submission and rejection/disconnection; the static recovery tool (not yet written) on both devices; other models and firmware; user-facing confirmation counts in the browser flows.
+The locked-Ledger retry in the browser (the chooser flow itself is verified); browser direct submission and rejection/disconnection; the static recovery page: its physical coverage (Ledger Nano S+, Trezor Model T, MetaMask; guided interface) is recorded in `docs/recovery/PHYSICAL_EVIDENCE.md`; other models and firmware; user-facing confirmation counts in the browser flows.

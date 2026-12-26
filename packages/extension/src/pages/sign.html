@@ -22,6 +22,21 @@
 <textarea id="export-out" rows="5" cols="100" readonly></textarea></section>
 <section id="step-deploy" hidden><button id="deploy" disabled>Deploy the account (submission EOA pays)</button> <label>Submission EOA password <input id="deploy-password" type="password"></label></section>
 <div id="persist-fail" class="err" hidden><b>The device signed, but the signature could not be saved.</b> It was NOT submitted anywhere and the device will not be asked again automatically. The key is recorded as possibly exposed. Emergency copy (keep it private; never paste it into a website):<br><textarea id="emergency-sig" rows="3" cols="80" readonly></textarea></div>
+<section id="external-box" hidden class="warn"><b>EXTERNAL SIGNER</b>: the named authority is never contacted by this wallet. Recording the intent says a signature MAY be produced (the authority is then treated as possibly exposed). Nothing is signed here.<br>
+<button id="export-external" disabled>Record the signing intent and export the unsigned request</button><br>
+<textarea id="external-request" rows="6" cols="100" readonly></textarea><br>
+<label>65-byte signature (0x…) or the JSON file content <textarea id="sig-in" rows="3" cols="100"></textarea></label><br>
+<button id="import-signature" disabled>Verify and import the signature</button></section>
+<section id="export-key-box" hidden class="warn"><b>EXPORT A DERIVED KEY</b> (software test signer, development chains only; a hardware signer never exports anything). The key is written as an encrypted Web3 keystore and the SAVED file is verified by selecting it again.<br>
+<pre id="export-key-summary"></pre>
+<span id="ek-keystore-ui"><label>backup password <input id="ek-pw" type="password"></label> <label>repeat <input id="ek-pw2" type="password"></label></span>
+<label id="ek-unauth-box" hidden class="err"><input type="checkbox" id="ek-unauth-ack"> I understand this key is NOT an authority of this account (never authorised): exporting it does not make it one</label>
+<label><span id="ek-confirm-label">type exactly "export"</span> <input id="ek-confirm" size="16"></label> <button id="export-key" disabled>Write the encrypted keystore (download)</button><br>
+<div id="ek-raw-box" class="err" hidden><b>RAW PRIVATE KEY: shown once.</b> Anyone who sees it controls the key. Do not copy it to the clipboard or a website; write it down or store it offline now.<br><textarea id="ek-raw-out" rows="2" cols="80" readonly></textarea><br><button id="ek-raw-saved">I have saved it: clear it</button></div>
+<span id="ek-keystore-ui2"><textarea id="ek-out" rows="3" cols="100" readonly placeholder="the encrypted keystore (also downloaded)"></textarea><br>
+<b>Verify the saved file:</b> <input id="ek-file" type="file"> <label>password <input id="ek-verify-pw" type="password"></label></span>
+<span id="ek-raw-verify-ui" hidden><b>Verify the saved copy:</b> <label>paste the raw key you saved (hidden) <input id="ek-verify-raw" type="password" size="70" autocomplete="off"></label></span>
+<button id="verify-export" disabled>Verify the saved copy</button></section>
 <pre id="result"></pre>
 <script type="module" src="sign.js"></script>
 </body></html>

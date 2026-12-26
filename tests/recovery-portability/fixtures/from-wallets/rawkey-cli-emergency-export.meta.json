@@ -1,0 +1,5 @@
+{
+  "file": "rawkey-cli-emergency-export.txt",
+  "address": "0xa62B4804f781b5b39b3Ed9d42c7b55b8cd536c95",
+  "source": "cli: keys export --raw"
+}

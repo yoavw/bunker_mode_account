@@ -44,6 +44,7 @@ The assumption (see [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md)): quantum com
 | `packages/extension` | **Chromium MV3 extension: an engineering test harness, not a user-facing wallet** (see [limits](#browser-extension-engineering-harness)) | No |
 | `packages/verifier` (`bunker-verify`) | **Independent** operation verifier (imports nothing from `@bunker/*`); also a single-file offline HTML page | Use it, do not depend on the wallet's own display |
 | `packages/recovery` (`bunker-recover`) | Emergency recovery tool (CLI) | Tool |
+| `packages/recovery-app`, `packages/recovery-core` | Independent static recovery application: one self-contained, stateless HTML file (`dist/recovery.html`), built with `npm run build:recovery`; guide and status in [`docs/recovery/`](docs/recovery/USER_GUIDE.md) | Tool |
 | `tests/` | Bundler (Rundler), wallet/CLI/recovery e2e, real-Chromium extension tests, hardware diagnostics | Tests |
 | `examples/` | A minimal external-wallet example ([`examples/external-wallet.mjs`](examples/external-wallet.mjs)) | Start here |
 | `docs/` | Specifications, threat model, decisions, evidence | Read |
@@ -64,6 +65,7 @@ npm test                               # unit tests of every package (no network
 bash scripts/check-native-removal.sh   # builds an isolated copy of the tracked files without any native/ directory (workspaces and package exports adjusted, lockfile reduced and checked against the original, clean `npm ci`, workspace resolution proven to stay inside the copy), then builds and tests it; needs network for the install and `pip install 'eth-hash[pycryptodome]==0.8.0' 'eth-keys==0.8.0'` for its last step
 (cd packages/extension && node build.mjs)       # production extension -> packages/extension/dist
 (cd packages/verifier && npm run build:html)    # single-file offline verifier page
+npm run build:recovery                 # standalone recovery page -> packages/recovery-app/dist/recovery.html (rebuilds its workspace dependencies first; do not build inside packages/recovery-app alone: stale dependency output would be bundled)
 ```
 
 Dev-chain suites (docker; geth `--dev` + Rundler v0.11.0, pinned by digest): [`docs/DEV_ENVIRONMENT.md`](docs/DEV_ENVIRONMENT.md). Toolchain used for the tests: Node 22.22, npm 10, Foundry (forge) 1.10.1, geth 1.17.11, Rundler v0.11.0.
@@ -109,9 +111,17 @@ Independent check of an operation (the export is unsigned by default and contain
 bunker keys list              # read-only: keys, states, local path/address records
 bunker keys prederive --count 4   # derive public addresses in advance (needs the signer)
 bunker keys add --key next    # authorize an additional normal key (an operation like any other)
+bunker keys add --address 0x…  # authorise an EXTERNALLY supplied authority (public address only; typed confirmation; never asked to sign)
+bunker deploy --emergency-address 0x…   # create the account with an external emergency authority instead of the derived emergency key
+bunker recovery-key create --out FILE   # an INDEPENDENT recovery key: encrypted Web3 keystore backup, verified from the saved file before it may be authorised
+bunker keys export --role emergency --key 0 --out FILE   # SOFTWARE test signer on a dev chain only: encrypted keystore of the derived emergency key (hardware refuses)
+bunker recovery-descriptor export --out FILE   # public descriptor of the account (no secrets)
+bunker send --to … --signer-address 0x… --export-unsigned FILE  # explicit external signing; then: bunker import-signature HASH --signature 0x…
 bunker submit HASH --via direct   # retransmit the SAME signed operation without a bundler (needs the submission EOA)
 bunker-recover --help         # emergency recovery without the original wallet database
 ```
+
+**State directory (`BUNKER_HOME`) and older binaries.** Every new wallet (`bunker init`) keeps its configuration in `config.v2.json`; the CLI migrates an older `config.json` that uses the newer recovery-preparation features automatically (verified, crash-safe) and refuses ambiguous directories and `init` over an existing wallet. **Use one version per wallet directory: never open it with an older `bunker` binary and never run `bunker init` in it again** (an older binary can still `init` and `deploy` a different account there). Details and the observed behaviour of the real old binary: [`docs/recovery/JOURNAL_COMPAT.md`](docs/recovery/JOURNAL_COMPAT.md).
 
 ## Using `@bunker/core` from another project (it is an unpublished workspace package)
 
@@ -133,6 +143,7 @@ Implementation, automated testing, physical testing, formal verification and aud
 | `NativeBunkerModeAccount` (optional) | yes (experimental) | Foundry + one native client at one draft revision | n/a | no | no |
 | Wallet core, CLI, recovery, verifier | yes | unit + dev-chain e2e (software signer, fault injection, scripted fake Trezor) | CLI on Trezor Model T fw 2.8.1 and Ledger Nano S+ (user-performed) | no | no |
 | Browser extension | yes (harness) | real Chromium with software signer and scripted fake Trezor | Trezor Model T and Ledger Nano S+ in the production extension (user-performed, see below) | no | no |
+| Standalone recovery page (`packages/recovery-app`, **experimental**) | yes | unit tests; headless Chromium with **mock** wallets and hardware-wallet test doubles; dev-chain runs with the real EntryPoint v0.9 and Rundler | Ledger Nano S+, Trezor Model T and MetaMask, on a development chain through a loopback server, user-performed ([`docs/recovery/PHYSICAL_EVIDENCE.md`](docs/recovery/PHYSICAL_EVIDENCE.md), runs 1 to 6); **not** `file://`, no other device or wallet | no | no (and no formal novice-usability study) |
 
 Hardware matrix, firmware/app versions and transports: [`docs/HARDWARE_COMPATIBILITY.md`](docs/HARDWARE_COMPATIBILITY.md). Models and firmware not listed there are **untested**, not "supported". Evidence index: [`docs/evidence/README.md`](docs/evidence/README.md). Physical results are **user-performed and reported**, not reproduced by the code's authors' automation.
 
@@ -147,12 +158,12 @@ Contract specification: [`PROJECT_SPEC.md`](PROJECT_SPEC.md) · Signature format
 * **Contract support is ahead of the tools.** The account supports standard ERC-4337 onboarding (fund the counterfactual address with ETH, deploy in the first UserOperation, pay gas from the account's own balance with a zero EntryPoint deposit; tested through the real EntryPoint and Rundler). **The CLI and the extension do not do this yet:** they deploy through the factory with a funded *submission EOA* and make an explicit EntryPoint deposit. See [`docs/ROADMAP.md`](docs/ROADMAP.md).
 * The extension is an engineering harness (above). Interactive testing covered the software signer end to end, and a physical Trezor Model T and Ledger Nano S+ through deployment and a rotation-only operation; the new WebUSB/WebHID **authorization workflow was physically verified** (revoke, reauthorize through the extension UI, then sign and execute a transaction, on both devices). **Not** interactively or physically exercised in the browser: the locked-Ledger retry, concurrency scenarios, missing-journal handling, outer-transaction retransmission, direct submission with hardware, hardware rejection/disconnection. **UX gap:** starting an operation without prior authorization does not guide the user to the separate Authorize controls (future wallet UX work). Automated coverage exists for several of these, with software signers and fakes.
 * Retransmission of deployment/deposit transactions is supported; a **higher-fee replacement of those auxiliary transactions is not implemented** (a documented limitation: an underpriced auxiliary transaction holds its nonce until it is retransmitted, replaced by hand, or mined).
-* No dapp integration, no ERC-20 UI, no account restoration into a new profile, no Firefox build, no OS-keychain storage, no independent static browser recovery app (the recovery tool is a CLI).
-* Dependency warnings: the Ledger JavaScript transport libraries are deprecated upstream in favour of the Device Management Kit and pull in some `elliptic`/`ethersproject` advisories (low); the test-only `puppeteer-core` has advisories. Nothing was upgraded or migrated solely to silence warnings. See [`docs/EXTENSION.md`](docs/EXTENSION.md) §14.
+* No dapp integration, no ERC-20 UI, no account restoration into a new profile, no Firefox build, no OS-keychain storage. An independent static browser recovery page exists but is **experimental** (see [`docs/recovery/RELEASE.md`](docs/recovery/RELEASE.md) for its status, evidence and limitations).
+* Dependency warnings: the Ledger JavaScript transport libraries are deprecated upstream in favour of the Device Management Kit and pull in some `elliptic`/`ethersproject` advisories (low); the test-only `puppeteer-core` has advisories. Nothing was upgraded or migrated solely to silence warnings. See [`docs/EXTENSION.md`](docs/EXTENSION.md) §14. For the recovery page, a per-advisory review of what is bundled and reachable is in [`docs/recovery/DEPENDENCY_REVIEW.md`](docs/recovery/DEPENDENCY_REVIEW.md); the CLI and extension dependency risks have **not** received that application-specific assessment.
 
 ## Contributing and security
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) (good first areas: an independent static recovery app, counterfactual onboarding in the wallet, a user-intent wallet UI, more hardware models, formal verification of the minimal account, a second bundler and a second native client). Please read [`SECURITY.md`](SECURITY.md) before reporting a vulnerability. Roadmap: [`docs/ROADMAP.md`](docs/ROADMAP.md).
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) (good first areas: usability work on the experimental static recovery app (`docs/recovery/UX_PLAN.md`), counterfactual onboarding in the wallet, a user-intent wallet UI, more hardware models, formal verification of the minimal account, a second bundler and a second native client). Please read [`SECURITY.md`](SECURITY.md) before reporting a vulnerability. Roadmap: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Licence
 

@@ -9,7 +9,7 @@ import puppeteer from 'puppeteer-core';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const EXT_DIR = join(here, '..', '..', 'packages', 'extension');
-export const PORT = 9333;
+export const PORT = Number(process.env.BUNKER_TEST_CHROME_PORT ?? 9333);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export { sleep };
 

@@ -1,0 +1,64 @@
+{
+  "format": "bunker-recovery-descriptor/1",
+  "createdAt": "2026-12-10T02:03:43.781Z",
+  "origin": {
+    "tool": "bunker-extension",
+    "version": "0.1.0"
+  },
+  "chain": {
+    "chainId": 1337,
+    "genesisHash": "0xe7842268d5ac0f1b896e672a634909c16183c24d3ac1eb72c329a908d4cfad31"
+  },
+  "entryPoint": "0x433709009B8330FDa32311DF1C2AFA402eD8D009",
+  "factory": "0x99bbA657f2BbC93c02D617f8bA121cB8Fc104Acf",
+  "account": "0x8D55f27213694088277Fd5EDc265445125B5e594",
+  "implementation": {
+    "address": "0x4826533B4897376654Bb4d4AD88B7faFD0C98528",
+    "codeHash": "0x7010865fc9c8ad87192373ecc8bd6535ee271aac2c5ddd23c84107edf3612e6c"
+  },
+  "counterfactual": {
+    "salt": "0x6b435dfeb97d536ace77a23c27aa5328a89689f08a2031a05b5af7ae565abc3e",
+    "initialKeys": [
+      "0xb3Be13E1610843bB2584F74435e0a5C55186c70d",
+      "0x3dDaD89a9704bd81360D12630105dF897dceb614"
+    ]
+  },
+  "derivation": {
+    "spec": 2,
+    "family": 0,
+    "index": 0
+  },
+  "authorities": [
+    {
+      "address": "0xb3Be13E1610843bB2584F74435e0a5C55186c70d",
+      "kind": "derived",
+      "role": "rotating",
+      "path": "m/44'/60'/0'/9999'/1337'/0'/1'/0'"
+    },
+    {
+      "address": "0xe6b382518FD4B7356d0755263DFc36988B7422BF",
+      "kind": "derived",
+      "role": "rotating",
+      "path": "m/44'/60'/0'/9999'/1337'/0'/1'/1'"
+    },
+    {
+      "address": "0x05c25499e91eF4959DD489fFcD1B1588Dcc4D015",
+      "kind": "derived",
+      "role": "rotating",
+      "path": "m/44'/60'/0'/9999'/1337'/0'/1'/2'"
+    },
+    {
+      "address": "0x3dDaD89a9704bd81360D12630105dF897dceb614",
+      "kind": "external",
+      "label": "cold storage"
+    }
+  ],
+  "hints": {
+    "highWater": {
+      "rotating": 2
+    },
+    "observedAtBlock": 509,
+    "complete": false
+  },
+  "extensions": {}
+}

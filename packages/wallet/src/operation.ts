@@ -3,10 +3,10 @@
 // the shells decide how to warn, confirm and display. No signature is requested here.
 import type { Address } from 'viem';
 import { Role, bunkerPathString, type BunkerKeyId, type Call, type GasSchedule } from '@bunker/core';
-import type { Client } from './chain.ts';
+import { readKeyState, type Client } from './chain.ts';
 import { discoverKeys, nextKeyIndex, type Discovery } from './discovery.ts';
 import { AddressMismatch, type AddressBook } from './addressbook.ts';
-import { prepare, type PreparedOperation } from './prepare.ts';
+import { prepare, PrepareError, type PreparedOperation } from './prepare.ts';
 import type { ExposureJournal, KeyExposure } from './exposure.ts';
 import type { ImplementationPolicy } from './implementation.ts';
 import type { FeePolicy } from './estimate/index.ts';
@@ -47,14 +47,21 @@ export interface PlanInput {
   account: Address; chainId: number; family: number; index: number; entryPoint?: Address; schedule: GasSchedule; implementations: ImplementationPolicy; fees?: FeePolicy;
   bundlerUrl?: string; lane?: bigint; gas?: { callGasLimit?: bigint; preVerificationGas?: bigint };
   role: number; signerKey?: number;
+  /**
+   * EXTERNAL SIGNING: the user names the authority that will authenticate this operation (it must be ACTIVE on chain). It need not be derivable by this wallet; the replacement is still derived
+   * live through `derive`. The Signer is never asked to sign for it (signPrepared refuses a plan whose signer has no path); the plan is exported and the signature imported instead.
+   */
+  signerAddress?: Address;
+  /** known external authorities (lower-case address → label) for labelling */
+  knownExternal?: Readonly<Record<string, string | undefined>>;
   /** the application calls; may derive more keys through `derive` (e.g. `keys add`) */
   calls: (ctx: { nextIdx: number; derive: Derive; discovery: Discovery }) => Promise<Call[]>;
   /** the chosen signing key, BEFORE the replacement is derived: the shell may warn or refuse (e.g. an unresolved exposed key) by throwing */
-  onChosen?: (info: { chosen: { id: BunkerKeyId; address: Address }; exposure: KeyExposure | undefined; ledger: ReturnType<ExposureJournal['ledger']> }) => void | Promise<void>;
+  onChosen?: (info: { chosen: { id?: BunkerKeyId; address: Address }; exposure: KeyExposure | undefined; ledger: ReturnType<ExposureJournal['ledger']> }) => void | Promise<void>;
   /** the calls, BEFORE prepare (e.g. refuse a transfer to the submission EOA) */
   onCalls?: (calls: Call[]) => void | Promise<void>;
 }
-export interface Plan { prepared: PreparedOperation; chosen: { id: BunkerKeyId; address: Address }; nextId: BunkerKeyId; nextAddr: Address; discovery: Discovery }
+export interface Plan { prepared: PreparedOperation; chosen: { id?: BunkerKeyId; address: Address }; nextId: BunkerKeyId; nextAddr: Address; discovery: Discovery }
 
 export async function prepareNextOperation(i: PlanInput): Promise<Plan> {
   await i.journal.sync();
@@ -64,9 +71,18 @@ export async function prepareNextOperation(i: PlanInput): Promise<Plan> {
   await i.onRecord?.();
   const active = d.keys.filter((k) => k.id.role === i.role && k.state === 1).sort((a, b) => a.id.key - b.id.key);
   const led = i.journal.ledger();
-  const chosenKey = i.signerKey !== undefined ? active.find((k) => k.id.key === i.signerKey) : active[0];
-  if (!chosenKey) throw new NoActiveKeyError(i.role);
-  const chosen = { id: chosenKey.id, address: chosenKey.address };
+  let chosen: { id?: BunkerKeyId; address: Address };
+  if (i.signerAddress) {
+    // an explicitly named authority: derived keys of this wallet keep their path, anything else is path-less; its state is the authoritative keys() answer
+    const want = i.signerAddress.toLowerCase(); const dk = d.keys.find((k) => k.address.toLowerCase() === want);
+    const st = dk ? dk.state : await readKeyState(i.client, i.account, i.signerAddress);
+    if (st !== 1) throw new PrepareError([`the named signing authority ${i.signerAddress} is not active on this account (on-chain state ${String(st)})`]);
+    chosen = dk ? { id: dk.id, address: dk.address } : { address: i.signerAddress };
+  } else {
+    const chosenKey = i.signerKey !== undefined ? active.find((k) => k.id.key === i.signerKey) : active[0];
+    if (!chosenKey) throw new NoActiveKeyError(i.role);
+    chosen = { id: chosenKey.id, address: chosenKey.address };
+  }
   await i.onChosen?.({ chosen, exposure: led.keys.get(chosen.address.toLowerCase()), ledger: led });
   const idx = nextKeyIndex(d, i.role, led);
   const nextId: BunkerKeyId = { family: i.family, chainId: i.chainId, index: i.index, role: i.role as 0 | 1, key: idx };
@@ -78,7 +94,7 @@ export async function prepareNextOperation(i: PlanInput): Promise<Plan> {
   const prepared = await prepare({
     client: i.client, journal: i.journal, account: i.account, chainId: i.chainId, entryPoint: i.entryPoint, schedule: i.schedule, implementations: i.implementations,
     signer: chosen, next: { id: nextId, address: nextAddr }, controlled, calls, lane: i.lane ?? 0n, fees: i.fees, gas: i.gas, bundlerUrl: i.bundlerUrl,
-    knownKeys: i.book.all(), provenanceOf: (a) => i.book.ofAddress(a)?.provenance,
+    knownKeys: i.book.all(), provenanceOf: (a) => i.book.ofAddress(a)?.provenance, knownExternal: { ...i.book.externals(), ...i.knownExternal },
   });
   return { prepared, chosen, nextId, nextAddr, discovery: d };
 }

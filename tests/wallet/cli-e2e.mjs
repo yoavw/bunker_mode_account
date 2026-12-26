@@ -83,7 +83,7 @@ check('C18', 'a settled operation is no longer replaceable', r.code !== 0 && /no
   // bundler-only operation while the fallback is unavailable: not blocked, and the output says so
   const home3 = mkdtempSync(join(tmpdir(), 'bunker-cli-e2e3-'));
   const { copyFileSync } = await import('node:fs');
-  copyFileSync(join(home2, 'config.json'), join(home3, 'config.json'));
+  copyFileSync(join(home2, 'config.v2.json'), join(home3, 'config.v2.json'));
   const run3 = (args, input = '') => { const r = spawnSync('node', [MAIN, ...args], { env: { ...env, BUNKER_HOME: home3 }, input, encoding: 'utf8', timeout: 150_000 }); return { out: r.stdout + r.stderr, code: r.status }; };
   r = run3(['send', '--to', SINK, '--value', '0.0001', '--yes', '--via', 'bundler', ...SW]);
   check('C21', 'bundler-only operation proceeds when the direct fallback is unavailable (no submission EOA) and says so', /fallback UNAVAILABLE|no submission EOA/.test(r.out) && /ACCEPTED by the bundler/.test(r.out) && /INCLUDED/.test(r.out), r.out);

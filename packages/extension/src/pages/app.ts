@@ -11,6 +11,7 @@ import { reconcileTick } from '../common/tick.ts';
 import { acknowledgeMarker, INTERRUPTED_GUIDANCE, readMarker } from '../common/hwsession.ts';
 import { depositData, describeFactory, initializeWallet, parseExport, restoreJournal, retransmitAux, saveDraft, saveOperational, resumeDeployment } from '../common/wallet.ts';
 import { download, signedJson, unsignedJson, VERIFY_HELP } from '../common/exports.ts';
+import { checkExternalAuthority, createRecoveryKey, descriptorText, verifyRecoveryBackup } from '../common/recovery.ts';
 import { TEST } from '../common/test-hooks.ts';
 import { authorizeLedger, authorizeTrezor, listAuthorized, revoke } from '../common/hwauth.ts';
 
@@ -115,11 +116,14 @@ async function render() {
         const book = bookOf(cfg, journal);
         const dsc = await W.discoverWithBook({ client, account: cfg.account, chainId: id.chainId, family: id.family, index: id.index, book, derive: null }).catch(() => undefined);
         for (const k of dsc?.keys.filter((x) => x.state !== 0) ?? []) lines.push(`key ${bunkerPathString(k.id)} ${k.address} ${k.state === 1 ? 'ACTIVE' : 'retired'}${led.keys.get(k.address.toLowerCase()) ? `  [exposure: ${led.keys.get(k.address.toLowerCase())!.status}]` : ''}`);
-        for (const a of dsc?.foreignActive ?? []) lines.push(`ACTIVE key with no derivation path known locally: ${a}`);
+        for (const a of dsc?.foreignActive ?? []) { const x = book.externalOf(a); lines.push(x ? `EXTERNAL authority ${a}${x.label ? ` "${x.label}"` : ''} ACTIVE (no derivation path; never selected for routine operations)` : `ACTIVE key with no derivation path known locally: ${a}`); }
+        for (const r of led.authorities.values()) { if ((dsc?.foreignActive ?? []).some((a) => a.toLowerCase() === r.address.toLowerCase())) continue; let st = 'state unreadable'; try { const n = await W.readKeyState(client, cfg.account, r.address); st = n === 1 ? 'ACTIVE' : n === 2 ? 'retired' : 'not authorised (state 0)'; } catch { /* keep */ } lines.push(`EXTERNAL authority ${r.address}${r.label ? ` "${r.label}"` : ''} ${st} (${r.origin}; no derivation path)`); }
       }
     } else if (cfg.pendingDeploy) {
       try { const client = await verifiedClient(cfg); const r = await resumeDeployment(client, journal, cfg); if (r) lines.push(r); } catch (e) { lines.push(`pending deployment: ${errText(e)}`); }
     }
+    for (const k of cfg.recoveryKeys ?? []) lines.push(`recovery key ${k.address}${k.label ? ` "${k.label}"` : ''}: backup ${k.backupVerified ? 'VERIFIED' : 'NOT verified (cannot be authorised)'}`);
+    for (const x of led.exports) lines.push(`key export: ${x.kind} of ${x.address} (${x.source}${x.role ? `, ${x.role}` : ''}) ${x.verified ? 'verified' : 'NOT verified'} at ${new Date(x.at).toISOString()}`);
     const r = W.exposureReport(led);
     lines.push(`exposure: ${r.possiblyExposed.length} possibly exposed, ${r.exposedActive.length} exposed, ${r.retirementObserved.length} retirement observed only, ${r.retirementFinal.length} retirement confirmed (depth heuristic)`);
     for (const o of led.ops.values()) {
@@ -165,11 +169,48 @@ $('hw-revoke-trezor').onclick = guard('revoke', async () => { const n = await re
 $('hw-revoke-ledger').onclick = guard('revoke', async () => { const n = await revoke('ledger'); await hwLines(`${n} Ledger permission(s) revoked`); });
 for (const api of ['usb', 'hid'] as const) { const t = (navigator as unknown as Record<string, EventTarget | undefined>)[api]; t?.addEventListener('connect', () => void hwLines()); t?.addEventListener('disconnect', () => void hwLines('a device was disconnected: reconnect it, then connect again in the signing window')); }
 void hwLines();
-$('new-deploy').onclick = guard('request', () => openRequest('deploy', {}));
-$('new-op').onclick = guard('request', async () => {
-  const type = val('op-type'); const to = val('op-to');
-  await openRequest(type, type === 'send' ? { to, valueWei: parseEther(val('op-value') || '0').toString() } : type === 'retire' ? { address: to } : type === 'addKey' ? { key: 'next' } : {});
+const EXTERNAL_PHRASE = W.EXTERNAL_AUTHORITY_CONFIRMATION;
+$('new-deploy').onclick = guard('request', async () => {
+  const ext = val('dep-ext');
+  if (!ext) return openRequest('deploy', {});
+  // an EXTERNALLY supplied emergency authority: public address only. Validated here (format, checksum, non-zero, not the submission EOA, not a derived key, a recovery key only when its backup is verified) and confirmed by the exact typed text; the signing window validates again.
+  const cfg = (await loadConfig())!; if (val('dep-ext-confirm') !== EXTERNAL_PHRASE) throw new Error(`not confirmed: type exactly "${EXTERNAL_PHRASE}" to use an external emergency authority`);
+  const address = await checkExternalAuthority(cfg, ext); ($('dep-ext-confirm') as HTMLInputElement).value = '';
+  await openRequest('deploy', { emergencyAddress: address, label: val('dep-ext-label') || undefined, confirmed: true });
 });
+$('new-op').onclick = guard('request', async () => {
+  const type = val('op-type'); const to = val('op-to'); const signerAddress = val('op-signer') || undefined;
+  if (signerAddress && !isAddress(signerAddress)) throw new Error('the external signer address is not an address');
+  if (type === 'addExternal') {
+    const cfg = (await loadConfig())!; if (val('op-confirm') !== EXTERNAL_PHRASE) throw new Error(`not confirmed: type exactly "${EXTERNAL_PHRASE}" to authorise an externally supplied authority`);
+    const address = await checkExternalAuthority(cfg, to, [], await verifiedClient(cfg)); ($('op-confirm') as HTMLInputElement).value = '';
+    return openRequest('addExternal', { address, label: val('op-label') || undefined, confirmed: true, ...(signerAddress ? { signerAddress } : {}) });
+  }
+  if (type === 'exportKey') {
+    const raw = ($('op-export-raw') as HTMLInputElement).checked; const unauth = ($('op-export-unauth') as HTMLInputElement).checked; ($('op-export-raw') as HTMLInputElement).checked = false; ($('op-export-unauth') as HTMLInputElement).checked = false; // each request is explicit: never remembered
+    return openRequest('exportKey', { role: val('op-role'), key: Number(to), ...(raw ? { raw: true } : {}), ...(unauth ? { allowUnauthorized: true } : {}) });
+  }
+  await openRequest(type, { ...(type === 'send' ? { to, valueWei: parseEther(val('op-value') || '0').toString() } : type === 'retire' ? { address: to } : type === 'addKey' ? { key: 'next' } : {}), ...(signerAddress ? { signerAddress } : {}) });
+});
+// ---- 7. recovery preparation: an independent recovery key with a VERIFIED backup (nothing secret is stored), the public descriptor
+let rawHeld: Uint8Array | undefined; // the raw key, only between generation and the user's "I have saved it" (page memory only)
+const clearRaw = () => { W.wipe(rawHeld); rawHeld = undefined; ($('rk-raw-out') as HTMLTextAreaElement).value = ''; ($('rk-raw-box') as HTMLElement).hidden = true; };
+$('rk-create').onclick = guard('recovery key', async () => {
+  const pw = takePw('rk-pw'); const pw2 = takePw('rk-pw2'); if (pw !== pw2) throw new Error('the two passwords differ: nothing was generated');
+  const wantRaw = ($('rk-raw') as HTMLInputElement).checked; if (wantRaw && val('rk-raw-confirm') !== 'show raw key') throw new Error('to display the raw key type exactly "show raw key"'); ($('rk-raw-confirm') as HTMLInputElement).value = '';
+  const r = await createRecoveryKey(pw, val('rk-label') || undefined, wantRaw);
+  ($('rk-keystore-out') as HTMLTextAreaElement).value = r.keystore; download(`bunker-recovery-key-${r.address.slice(2, 10)}.json`, r.keystore);
+  if (r.raw) { rawHeld = r.raw; ($('rk-raw-out') as HTMLTextAreaElement).value = W.formatRawKey(r.raw); ($('rk-raw-box') as HTMLElement).hidden = false; }
+  $('rk-status').textContent = `recovery key ${r.address} generated; the encrypted keystore was downloaded. The address is recorded as UNVERIFIED. Now select the DOWNLOADED file below and enter its password to verify the saved backup; until then the address cannot be authorised. Keep the file and its password separately from this browser and from your signer seed.`;
+  log(`recovery key ${r.address} generated (backup not verified yet)`); await render();
+});
+$('rk-raw-saved').onclick = () => { clearRaw(); log('the raw key was cleared from the page'); };
+$('rk-verify').onclick = guard('verify backup', async () => {
+  const f = ($('rk-file') as HTMLInputElement).files?.[0]; if (!f) throw new Error('select the downloaded keystore file first');
+  const a = await verifyRecoveryBackup(await f.text(), takePw('rk-verify-pw')); ($('rk-file') as HTMLInputElement).value = '';
+  $('rk-status').textContent = `verified: the file you saved decrypts to ${a}; the backup is recorded as verified, so the address may now be authorised (at account creation or with addExternal).`; log(`backup of ${a} verified`); await render();
+});
+$('descriptor-export').onclick = guard('descriptor', async () => { const t = await descriptorText(); ($('descriptor-out') as HTMLTextAreaElement).value = t; download(`bunker-recovery-descriptor-${Date.now()}.json`, t); log('recovery descriptor exported (public information only)'); });
 $('deposit').onclick = guard('deposit', async () => {
   const cfg = (await loadConfig())!; const id = needIdentity(cfg); if (!cfg.account) throw new Error('deploy the account first');
   const client = await verifiedClient(cfg); const journal = await openJournal(cfg);

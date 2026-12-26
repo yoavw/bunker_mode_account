@@ -11,11 +11,14 @@ import { buildEstimationOp, bundlerEstimate, computeFees, estimateCallGas, preVe
 import { decodeNonce, signedSet, type ExposureJournal } from './exposure.ts';
 import { asUnsigned, fieldsOf, type UnsignedUserOp } from './types.ts';
 import { opHash } from './userop.ts';
+import { appendV2 } from './authority.ts';
 
 export class PrepareError extends Error {
   constructor(readonly problems: string[]) { super(`operation not prepared:\n - ${problems.join('\n - ')}`); this.name = 'PrepareError'; }
 }
-export interface KeyRef { id: BunkerKeyId; address: Address }
+/** `id` is absent for an authority this wallet did not derive (an externally supplied address): it has no derivation path */
+export interface KeyRef { id?: BunkerKeyId; address: Address }
+export const NO_PATH = '(no derivation path: external authority)';
 export interface PrepareInput {
   client: Client;
   journal: ExposureJournal;
@@ -42,6 +45,8 @@ export interface PrepareInput {
   knownKeys?: Readonly<Record<string, Address>>;
   /** where each known association came from: 'live' = derived on the device in THIS command (acceptable for a new authorisation); anything else is a record that was NOT re-derived now */
   provenanceOf?: (a: Address) => Provenance | undefined;
+  /** addresses the wallet knows as EXTERNAL authorities (lower-case address → label), for labelling addKeys/retireKeys targets */
+  knownExternal?: Readonly<Record<string, string | undefined>>;
   /** extra addresses known (from outside this journal) to have signed */
   exposed?: readonly Address[];
   /** fee-only replacement of an unresolved operation: keep this nonce and these calls */
@@ -94,12 +99,13 @@ const PREPARED = new WeakSet<object>();
 export const isPrepared = (p: unknown): p is PreparedOperation => typeof p === 'object' && p !== null && PREPARED.has(p);
 
 const roleWord = (path: string): string => (/\/0'\/\d+'$/.test(path) ? 'role 0, emergency' : /\/1'\/\d+'$/.test(path) ? 'role 1, normal' : 'role ?');
-export function describeCall(account: Address, c: Call, known: Readonly<Record<string, Address>> = {}, provenanceOf?: (a: Address) => Provenance | undefined): string {
+export function describeCall(account: Address, c: Call, known: Readonly<Record<string, Address>> = {}, provenanceOf?: (a: Address) => Provenance | undefined, external: Readonly<Record<string, string | undefined>> = {}): string {
   const add = decodeAddKeys(c.data); const ret = decodeRetireKeys(c.data);
   const self = c.target.toLowerCase() === account.toLowerCase();
   const byAddr = new Map(Object.entries(known).map(([path, a]) => [a.toLowerCase(), path]));
   const label = (a: Address): string => {
     const path = byAddr.get(a.toLowerCase());
+    if (!path && Object.prototype.hasOwnProperty.call(external, a.toLowerCase())) { const l = external[a.toLowerCase()]; return `${a}  [KNOWN EXTERNAL AUTHORITY${l ? ` "${l}"` : ''}: not derived by this wallet, no derivation path; its origin and secrecy are NOT verified here]`; }
     if (!path) return `${a}  [EXTERNALLY SUPPLIED: not derived by this wallet, its origin is NOT verified here]`;
     const pv = provenanceOf?.(a) ?? 'recorded';
     const how = pv === 'live' ? 'derived live on the device in this command' : pv === 'prederived' ? 'prepared in advance by this wallet; NOT re-derived in this command and NOT verified' : 'locally recorded association; NOT re-derived in this command';
@@ -186,9 +192,9 @@ export async function prepare(i: PrepareInput): Promise<PreparedOperation> {
   const review: Review = {
     chainId: i.chainId, entryPoint, sender: i.account, nonce, lane: lanes.lane, sequence: lanes.seq,
     userOpHash, eip191Digest: digestToSign(userOpHash, 'personal'),
-    signer: { path: bunkerPathString(i.signer.id), address: i.signer.address, provenance: i.provenanceOf?.(i.signer.address) },
-    replacement: { path: bunkerPathString(i.next.id), address: i.next.address, provenance: i.provenanceOf?.(i.next.address) },
-    calls: i.calls.map((c) => describeCall(i.account, c, i.knownKeys, i.provenanceOf)),
+    signer: { path: i.signer.id ? bunkerPathString(i.signer.id) : NO_PATH, address: i.signer.address, provenance: i.provenanceOf?.(i.signer.address) },
+    replacement: { path: i.next.id ? bunkerPathString(i.next.id) : NO_PATH, address: i.next.address, provenance: i.provenanceOf?.(i.next.address) },
+    calls: i.calls.map((c) => describeCall(i.account, c, i.knownKeys, i.provenanceOf, i.knownExternal)),
     gas: { verificationGasLimit, callGasLimit, preVerificationGas, callGasBasis: cg.basis, callGasNote: cg.note },
     fees: { maxFeePerGas, maxPriorityFeePerGas, baseFee: f.baseFee },
     maxPossibleFee, estimatedFee, execution: cg.execution, funding: { deposit: funding.deposit, accountBalance: funding.balance, sufficient }, warnings,
@@ -204,7 +210,10 @@ export async function prepare(i: PrepareInput): Promise<PreparedOperation> {
     userOpHash, sender: i.account, nonce, chainId: i.chainId, signer: i.signer.address, signerId: i.signer.id, next: i.next.address, nextId: i.next.id,
     calls: i.calls, fields: fieldsOf(unsigned), blockNumber: block, variantOf: i.replaces?.userOpHash, schedule: i.schedule, entryPoint, controlled: i.controlled,
   }, { expectedLength: base });
-  if (!ledger.reservations.has(i.next.address.toLowerCase())) await i.journal.append('key.reserved', { address: i.next.address, ...i.next.id, forOp: userOpHash }, { expectedLength: base + 1 });
+  if (!ledger.reservations.has(i.next.address.toLowerCase())) {
+    if (i.next.id) await i.journal.append('key.reserved', { address: i.next.address, ...i.next.id, forOp: userOpHash }, { expectedLength: base + 1 });
+    else await appendV2(i.journal, 'key.reserved', { address: i.next.address, external: true, forOp: userOpHash }, { expectedLength: base + 1 }); // an id-less replacement: journal format 2
+  }
   return prepared;
 }
 

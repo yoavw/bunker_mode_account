@@ -1,0 +1,25 @@
+{
+  "name": "bunker-recovery-devchain-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dev-chain tests of @bunker/recovery-core on its OWN geth container (bunker-geth-rec, 127.0.0.1:8646; r3a.test.mjs additionally needs its OWN Rundler, env/up-bundler.sh, bunker-rundler-rec on 127.0.0.1:3046). The test harness may sign operations; the library under test may not.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@bunker/recovery-core": "0.0.1",
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@bunker/core": "0.0.1"
+  },
+  "scripts": {
+    "env:up": "bash env/up.sh",
+    "env:down": "bash env/down.sh",
+    "test": "node --test --test-concurrency=1 e2e/*.test.mjs",
+    "env:up:bundler": "bash env/up-bundler.sh",
+    "env:down:bundler": "bash env/down-bundler.sh"
+  }
+}

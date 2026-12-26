@@ -1,0 +1,119 @@
+{
+  "_comment": "R2b/R3b: the artifact CONTAINS signing code and (R3b) submission code. What it is for: the user's chosen authority signs the 32-byte hash of a reviewed recovery operation (recovery-core src/sign/*: local key, EIP-1193 personal_sign, Ledger signPersonalMessage, Trezor ethereumSignMessage, offline export/import). In R3b the reviewed submission modules of recovery-core (`coreSubmit`) also send: the signed UserOperation to the bundler the user typed and the outer transaction to the submission RPC the user typed. 'packages' lists every bundled input (by owner) that carries a signing or submission identifier in its SOURCE with the reason; 'bundleCounts' fixes the exact number of occurrences of each signing identifier in the FINAL minified bundle (a new occurrence fails the build); 'coreSubmit' lists, per reviewed recovery-core submission module, the only identifiers it may carry (and every other submission module must carry none). The names eth_sendTransaction, sendTransaction, sendRawTransaction (bare), eth_signTransaction, eth_signTypedData and signTypedData must occur ZERO times and are not allowlisted. eth_sendUserOperation and eth_sendRawTransaction are counted in bundleCounts and must equal the number of literal occurrences in their own reviewed module (the gate recounts them from that module's code). R4b: 'coreSign' gives the reason for EVERY designated recovery-core signing module (the list in scripts/gates.mjs CORE_SIGN_NAMES must equal its keys); the new module `resume` carries no signing identifier, so bundleCounts is unchanged.",
+  "packages": {
+    "viem": {
+      "identifiers": [
+        "privateKeyToAccount",
+        "signAuthorization",
+        "signMessage",
+        "signTransaction",
+        "signTypedData"
+      ],
+      "reason": "viem is bundled for hashing, ABI and secp256k1 (viem/accounts sign, privateKeyToAddress). The identifiers appear in viem's accounts index re-export list and as part of constant names (presignMessagePrefix); the account-signing, transaction-signing and typed-data functions are tree-shaken out of the output (verified: signTypedData, signTransaction as functions and signMessage occur 0 times in the bundle)."
+    },
+    "ox": {
+      "identifiers": [
+        "eth_sendRawTransaction",
+        "eth_sendTransaction"
+      ],
+      "reason": "ox is bundled for the keystore (Keystore.scrypt/encrypt). The names exist only in ox's RPC schema type tables inside its index module; tree shaking removes them (verified: both names occur 0 times in the final bundle)."
+    },
+    "@bunker/signer-trezor": {
+      "identifiers": [
+        "ethereumSignMessage"
+      ],
+      "reason": "Reviewed Trezor transport. TrezorSession.ethereumSignMessage is a class method (not removable by tree shaking); it is called ONLY from recovery-core src/sign/hardware.ts (TrezorSigner). The app never touches a session object (gate: no .session in app sources)."
+    },
+    "@ledgerhq/hw-app-eth": {
+      "identifiers": [
+        "eth_sign",
+        "signPersonalMessage",
+        "signTransaction",
+        "signTypedData"
+      ],
+      "reason": "Vendor Ledger library, class Eth with its signing methods (not removable by tree shaking). Called ONLY through recovery-core src/sign/hardware.ts (signPersonalMessage); the app calls getAddress(path, false, false) for derivation and passes the object to LedgerSigner."
+    },
+    "@ethersproject/transactions": {
+      "identifiers": [
+        "signTransaction"
+      ],
+      "reason": "Dependency of @ledgerhq/hw-app-eth (transaction serialisation for Eth.signTransaction). Never called."
+    }
+  },
+  "bundleCounts": {
+    "personal_sign": {
+      "count": 2,
+      "reason": "recovery-core src/sign/eip1193.ts: the method allowlist entry and the single request (EIP-1193 wallet signing of the 32-byte hash)."
+    },
+    "signPersonalMessage": {
+      "count": 3,
+      "reason": "@ledgerhq/hw-app-eth: the method list and the method itself (2); recovery-core src/sign/hardware.ts LedgerSigner call (1)."
+    },
+    "ethereumSignMessage": {
+      "count": 2,
+      "reason": "@bunker/signer-trezor TrezorSession method (1); recovery-core src/sign/hardware.ts TrezorSigner call (1)."
+    },
+    "signTransaction": {
+      "count": 4,
+      "reason": "@ledgerhq/hw-app-eth method list and method (2) and @ethersproject/transactions (2). Never called."
+    },
+    "eth_sendUserOperation": {
+      "count": 1,
+      "reason": "recovery-core src/submit/bundler.ts: the single request method name of the bundler send (the reviewed module; the gate recounts it from that module's code)."
+    },
+    "eth_sendRawTransaction": {
+      "count": 1,
+      "reason": "recovery-core src/submit/direct.ts: the single request method name of the outer-transaction broadcast (the reviewed module; the gate recounts it from that module's code)."
+    },
+    "eth_sendTransaction": {
+      "count": 2,
+      "reason": "R5b: recovery-core src/submit/external.ts (R5a, reviewed): the label constant EXTERNAL_WALLET_LABEL (1) and the ONE request that hands the verified handleOps transaction to the user's own EIP-1193 wallet (1); submission option 'Pay with my existing wallet', wired through src/submission.ts. The gate recounts the literals of that module (comments stripped)."
+    }
+  },
+  "coreSubmit": {
+    "bundler": {
+      "identifiers": [
+        "eth_sendUserOperation"
+      ],
+      "reason": "recovery-core src/submit/bundler.ts (reviewed): the ONE place a real signature is sent to a bundler, as the exact verified UserOperation, to the bundler endpoint the user typed (never for estimation or simulation). Only a ReadyOperation (signature, binding, fresh chain state and session exposure verified moments before) is accepted; the returned hash is compared with the locally computed hash."
+    },
+    "direct": {
+      "identifiers": [
+        "eth_sendRawTransaction"
+      ],
+      "reason": "recovery-core src/submit/direct.ts (reviewed): the ONE place the outer transaction (EntryPoint.handleOps carrying the signed operation) is broadcast, to the submission RPC the user typed. The exact verified bytes are held in the in-memory ledger before the send; no answer releases a nonce."
+    },
+    "external": {
+      "identifiers": [
+        "eth_sendTransaction"
+      ],
+      "reason": "recovery-core src/submit/external.ts (R5a, reviewed): the ONE place the verified handleOps transaction request (to the EntryPoint, value 0, calldata re-encoded and compared byte for byte with the signed operation) is handed to the user's own EIP-1193 wallet, which signs and broadcasts it. The real signature appears only in that request; the disclosure is recorded in the ledger before it and the wallet may forward it to its own RPC or simulation service (EXTERNAL_WALLET_DISCLOSURE_TEXT, shown before the choice). The preflight asks the wallet only eth_accounts and eth_chainId, never switches account or network, and the module imports no signing module and signs nothing. While the app does not import it no occurrence reaches the bundle (documented bundle count 0; it must be raised to 1 with the import)."
+    }
+  },
+  "coreSign": {
+    "dummy": {
+      "reason": "dummy signature for bundler gas estimation only: signs with a fresh ephemeral key per call whose address is registered as a dummy; a real signature is refused for estimation."
+    },
+    "eip1193": {
+      "reason": "EIP-1193 wallet signing: the ONE personal_sign request (the 32 bytes of the userOpHash) to the wallet the user connected; the chain, accounts and no other method are used (a method allowlist)."
+    },
+    "flow": {
+      "reason": "signPlan: the single path to any signer (fresh verification, session exposure/reservation gates, backup gate, intent recorded BEFORE the signer is invoked, independent verification of the returned signature)."
+    },
+    "hardware": {
+      "reason": "Ledger signPersonalMessage and Trezor ethereumSignMessage calls for the 32-byte hash, after a derived-address check; Trezor safety handling."
+    },
+    "index": {
+      "reason": "re-exports of the designated signing modules."
+    },
+    "local": {
+      "reason": "LocalSigner: signs the EIP-191 digest of the 32 userOpHash bytes with a key, keystore or mnemonic-derived key the user supplied, lent to the one signing call only (no network)."
+    },
+    "offline": {
+      "reason": "offline export (records intent and exposure first) and import of an externally made signature or signed file; invokes no signer."
+    },
+    "resume": {
+      "reason": "R4b: resumeUnsignedOperation verifies an UNSIGNED operation artifact in a new session and signResumedOperation requires the exact authorization statement (and the exact current risk bindings) BEFORE delegating to flow.signPlan. It contains NO signing primitive and no identifier of ANY_SIGNING_RE (checked by the gate text scan: it adds no entry to bundleCounts); it is listed because src/sign/ may hold only designated modules."
+    }
+  }
+}

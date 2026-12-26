@@ -1,0 +1,238 @@
+{
+  "npm": {
+    "@adraffy/ens-normalize": {
+      "version": "1.11.1",
+      "license": "MIT"
+    },
+    "@bufbuild/protobuf": {
+      "version": "2.17.0",
+      "license": "(Apache-2.0 AND BSD-3-Clause)"
+    },
+    "@ethersproject/abi": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/address": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/base64": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/bignumber": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/bytes": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/constants": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/hash": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/keccak256": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/logger": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/properties": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/rlp": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/signing-key": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/strings": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ethersproject/transactions": {
+      "version": "5.8.0",
+      "license": "MIT"
+    },
+    "@ledgerhq/devices": {
+      "version": "8.16.0",
+      "license": "Apache-2.0"
+    },
+    "@ledgerhq/domain-service": {
+      "version": "1.10.1",
+      "license": "Apache-2.0"
+    },
+    "@ledgerhq/errors": {
+      "version": "6.37.0",
+      "license": "Apache-2.0"
+    },
+    "@ledgerhq/evm-tools": {
+      "version": "2.1.1",
+      "license": "Apache-2.0"
+    },
+    "@ledgerhq/hw-app-eth": {
+      "version": "7.14.1",
+      "license": "Apache-2.0"
+    },
+    "@ledgerhq/hw-transport": {
+      "version": "6.35.5",
+      "license": "Apache-2.0"
+    },
+    "@ledgerhq/hw-transport-webhid": {
+      "version": "6.36.0",
+      "license": "Apache-2.0"
+    },
+    "@ledgerhq/live-env": {
+      "version": "4.2.0",
+      "license": "Apache-2.0"
+    },
+    "@ledgerhq/logs": {
+      "version": "6.20.0",
+      "license": "Apache-2.0"
+    },
+    "@noble/ciphers": {
+      "version": "1.3.0",
+      "license": "MIT"
+    },
+    "@noble/curves": {
+      "version": "1.9.1",
+      "license": "MIT"
+    },
+    "@noble/hashes": {
+      "version": "1.8.0",
+      "license": "MIT"
+    },
+    "@scure/base": {
+      "version": "1.2.6",
+      "license": "MIT"
+    },
+    "@scure/bip32": {
+      "version": "1.7.0",
+      "license": "MIT"
+    },
+    "@scure/bip39": {
+      "version": "1.6.0",
+      "license": "MIT"
+    },
+    "@sinclair/typebox": {
+      "version": "0.34.52",
+      "license": "MIT"
+    },
+    "@trezor/protobuf": {
+      "version": "10.0.1",
+      "license": "MIT"
+    },
+    "@trezor/protocol": {
+      "version": "10.0.1",
+      "license": "MIT"
+    },
+    "@trezor/schema-utils": {
+      "version": "10.0.1",
+      "license": "MIT"
+    },
+    "@trezor/transport-common": {
+      "version": "10.0.1",
+      "license": "MIT"
+    },
+    "@trezor/type-utils": {
+      "version": "10.0.1",
+      "license": "MIT"
+    },
+    "@trezor/utils": {
+      "version": "10.0.1",
+      "license": "MIT"
+    },
+    "abitype": {
+      "version": "1.2.3",
+      "license": "MIT"
+    },
+    "base64-js": {
+      "version": "1.5.1",
+      "license": "MIT"
+    },
+    "bignumber.js": {
+      "version": "11.1.5",
+      "license": "MIT"
+    },
+    "bn.js": {
+      "version": "5.2.5",
+      "license": "MIT"
+    },
+    "buffer": {
+      "version": "6.0.3",
+      "license": "MIT"
+    },
+    "cross-fetch": {
+      "version": "4.1.0",
+      "license": "MIT"
+    },
+    "eventemitter3": {
+      "version": "5.0.1",
+      "license": "MIT"
+    },
+    "events": {
+      "version": "3.3.0",
+      "license": "MIT"
+    },
+    "hash.js": {
+      "version": "1.1.7",
+      "license": "MIT"
+    },
+    "ieee754": {
+      "version": "1.2.1",
+      "license": "BSD-3-Clause"
+    },
+    "inherits": {
+      "version": "2.0.4",
+      "license": "ISC"
+    },
+    "isows": {
+      "version": "1.0.7",
+      "license": "MIT"
+    },
+    "js-sha3": {
+      "version": "0.8.0",
+      "license": "MIT"
+    },
+    "minimalistic-assert": {
+      "version": "1.0.1",
+      "license": "ISC"
+    },
+    "ox": {
+      "version": "0.14.67",
+      "license": "MIT"
+    },
+    "semver": {
+      "version": "7.7.3",
+      "license": "ISC"
+    },
+    "ts-mixer": {
+      "version": "6.0.4",
+      "license": "MIT"
+    },
+    "viem": {
+      "version": "2.58.10",
+      "license": "MIT"
+    }
+  },
+  "workspace": {
+    "@bunker/recovery-core": "0.0.1",
+    "@bunker/signer-trezor": "0.0.1"
+  },
+  "stubbed": [
+    "disabled-by-browser-field:buffer/index.js",
+    "stub:axios",
+    "stub:crypto",
+    "virtual:virtual:kdf-worker-source"
+  ]
+}

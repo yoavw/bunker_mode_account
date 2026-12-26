@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><body><script>
+window.__cors = (async () => {
+  const out = {};
+  const call = async (name, url) => { try { const x = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_chainId', params: [] }) }); out[name] = 'status ' + x.status + ' ' + (await x.text()).slice(0, 50); } catch (e) { out[name] = 'ERROR ' + e.message; } };
+  await call('loopback-with-CORS(*)', 'http://127.0.0.1:8100/');
+  await call('loopback-no-CORS(geth)', 'http://127.0.0.1:8545/');
+  await call('public-https-rpc', 'https://ethereum-rpc.publicnode.com');
+  return out;
+})();
+</script>

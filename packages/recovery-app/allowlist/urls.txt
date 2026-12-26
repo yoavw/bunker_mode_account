@@ -1,0 +1,23 @@
+# URL strings that may appear in the executable bundle. Each is a documentation constant, a UI placeholder or an error-message link inside a vendor library.
+# NONE of them is ever requested: the only network code is recovery-core/rpc.ts, which calls only endpoints the user typed. Any new URL fails the build.
+http://127.0.0.1                      # UI placeholder/help text (local node example)
+http://127.0.0.1:8545                 # UI placeholder (local node example)
+http://YOUR-NODE                      # help text: tools/serve.mjs --rpc / tools/serve.py --rpc example
+https://                              # UI placeholder prefix
+https://abitype.dev                   # viem/abitype error-message documentation link
+https://oxlib.sh                      # ox error-message documentation link
+https://viem.sh                       # viem error-message documentation link
+https://docs.soliditylang.org/en/latest/cheatsheet.html   # abitype documentation link
+https://links.ethers.org/v5-errors-   # @ethersproject/logger error-message documentation link
+https://github.com/LedgerHQ/ledgerjs/blob/master/packages/hw-app-eth/README.md   # @ledgerhq/hw-app-eth error-message link
+# @ledgerhq/hw-app-eth ships transaction-resolution services (token/NFT/ENS lookups). They are reachable only through axios, which this build REPLACES with a throwing stub
+# (scripts/build.mjs); address derivation never calls them. Listed here so that any change is visible.
+https://cdn.live.ledger.com
+https://cdn.live.ledger.com/cryptoassets
+https://crypto-assets-service.api.ledger.com
+https://explorers.api.live.ledger.com/blockchain/v4/eth/ens/resolve/
+https://explorers.api.live.ledger.com/blockchain/v4/eth/ens/reverse-resolve/
+https://nft.api.live.ledger.com/v1/ethereum
+https://nft.api.live.ledger.com/v1/names/ens/forward/
+https://nft.api.live.ledger.com/v1/names/ens/reverse/
+https://4byte.sourcify.dev/?q=         # viem error-message documentation link (decoding errors of the handleOps/outer-transaction check); never requested

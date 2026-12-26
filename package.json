@@ -8,15 +8,21 @@
     "tests/bundler",
     "tests/native",
     "tests/wallet",
-    "tests/extension"
+    "tests/extension",
+    "tests/recovery"
   ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "npm run build -w @bunker/core && npm run build -w @bunker/signer-trezor && npm run build -w @bunker/wallet && npm run build -w @bunker/signers-hw && npm run build -w @bunker/verifier && npm run build -w @bunker/cli && npm run build -w @bunker/recovery",
+    "build": "npm run build -w @bunker/core && npm run build -w @bunker/signer-trezor && npm run build -w @bunker/wallet && npm run build -w @bunker/signers-hw && npm run build -w @bunker/verifier && npm run build -w @bunker/recovery-core && npm run build:self -w @bunker/recovery-app && npm run build -w @bunker/cli && npm run build -w @bunker/recovery",
     "typecheck": "npm run build",
-    "test": "npm run build && npm test -w @bunker/core && npm test -w @bunker/signer-trezor && npm test -w @bunker/wallet && npm test -w @bunker/signers-hw && npm test -w @bunker/verifier && npm test -w @bunker/cli && npm test -w @bunker/recovery && npm run build:browser -w tests/hardware && npm test -w tests/hardware"
+    "test": "npm run build && npm test -w @bunker/core && npm test -w @bunker/signer-trezor && npm test -w @bunker/wallet && npm test -w @bunker/signers-hw && npm test -w @bunker/verifier && npm test -w @bunker/recovery-core && npm run test:self -w @bunker/recovery-app && npm test -w @bunker/cli && npm test -w @bunker/recovery && npm run build:browser -w tests/hardware && npm test -w tests/hardware",
+    "test:recovery-app-browser": "bash packages/recovery-app/test/env/up.sh && bash packages/recovery-app/test/env/up-bundler.sh && npm run build:test -w @bunker/recovery-app && npm run test:browser -w @bunker/recovery-app; s=$?; bash packages/recovery-app/test/env/down-bundler.sh; bash packages/recovery-app/test/env/down.sh; exit $s",
+    "test:recovery-chain": "bash tests/recovery/env/up.sh && npm test -w bunker-recovery-devchain-tests; s=$?; bash tests/recovery/env/down.sh; exit $s",
+    "build:recovery-deps": "npm run build -w @bunker/core && npm run build -w @bunker/signer-trezor && npm run build -w @bunker/wallet && npm run build -w @bunker/verifier && npm run build -w @bunker/recovery-core",
+    "build:recovery": "npm run build -w @bunker/recovery-app",
+    "test:rehearsals": "bash tests/recovery-rehearsal/run.sh"
   },
   "overrides": {
     "node-fetch": {

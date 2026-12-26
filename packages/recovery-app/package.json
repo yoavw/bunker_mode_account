@@ -1,0 +1,37 @@
+{
+  "name": "@bunker/recovery-app",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Independent static single-file recovery application, R3b: identify an account, verify chain/implementation, discover authorities, plan, review, sign, SUBMIT (bundler or direct handleOps), verify completion and resume a saved signed operation. Stateless (no persistent storage), explicit sends only. Imports only @bunker/recovery-core (+ vendor hardware libraries for address derivation) and browser APIs; checked by scripts/gates.mjs.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@bunker/recovery-core": "0.0.1",
+    "@ledgerhq/hw-app-eth": "7.14.1",
+    "@ledgerhq/hw-transport-webhid": "6.36.0",
+    "buffer": "6.0.3",
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@bunker/signer-trezor": "0.0.1",
+    "@types/node": "22.15.0",
+    "esbuild": "0.25.0",
+    "puppeteer-core": "24.1.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "npm run build:recovery-deps --prefix ../.. && npm run build:self",
+    "build:test": "npm run build:recovery-deps --prefix ../.. && node scripts/build.mjs --test",
+    "typecheck": "tsc -p . --noEmit",
+    "gates": "node scripts/gates.mjs",
+    "update-allowlist": "node scripts/build.mjs --update-allowlist",
+    "serve": "node tools/serve.mjs",
+    "test": "npm run build:recovery-deps --prefix ../.. && npm run test:self",
+    "test:browser": "node scripts/build.mjs --test && node scripts/build.mjs --no-double && node --test --test-concurrency=1 test/browser/*.test.mjs",
+    "build:self": "tsc -p . && node scripts/build.mjs",
+    "test:self": "tsc -p . && node scripts/gates.mjs && node --test dist-ts/test/*.test.js test/*.test.mjs"
+  }
+}

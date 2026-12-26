@@ -1,0 +1,326 @@
+{
+  "description": "THROW-AWAY recovery fixtures (public test data, worthless keys). See tests/recovery-portability/make-fixtures.mjs and docs/recovery/FORMATS.md.",
+  "generatedBy": "make-fixtures.mjs",
+  "keystores": [
+    {
+      "file": "keystore-ts-scrypt-n17.json",
+      "password": "testpassword",
+      "address": "0x008AeEda4D805471dF9b2A5B0f38A0C3bCBA786b",
+      "writer": "typescript (ox)",
+      "expectScrypt": {
+        "n": 131072,
+        "r": 8,
+        "p": 1,
+        "dklen": 32
+      }
+    },
+    {
+      "file": "keystore-ts-scrypt-n14-unicode-password.json",
+      "password": "pässwörd ✓ with spaces",
+      "address": "0x008AeEda4D805471dF9b2A5B0f38A0C3bCBA786b",
+      "writer": "typescript (ox), lowest accepted cost"
+    },
+    {
+      "file": "keystore-python-scrypt_16384.json",
+      "password": "testpassword",
+      "address": "0x008AeEda4D805471dF9b2A5B0f38A0C3bCBA786b",
+      "writer": "python (hashlib + pycryptodome), fixed salt/IV"
+    },
+    {
+      "file": "keystore-python-scrypt_131072.json",
+      "password": "testpassword",
+      "address": "0x008AeEda4D805471dF9b2A5B0f38A0C3bCBA786b",
+      "writer": "python (hashlib + pycryptodome), fixed salt/IV"
+    },
+    {
+      "file": "keystore-python-pbkdf2_262144.json",
+      "password": "testpassword",
+      "address": "0x008AeEda4D805471dF9b2A5B0f38A0C3bCBA786b",
+      "writer": "python (hashlib + pycryptodome), fixed salt/IV"
+    },
+    {
+      "file": "keystore-ts-scrypt-n17.json",
+      "password": "testpassword",
+      "address": "0x008AeEda4D805471dF9b2A5B0f38A0C3bCBA786b",
+      "note": "unknown extra top-level fields are ignored but never trusted",
+      "variant": "extra-fields"
+    },
+    {
+      "file": "keystore-extra-fields.json",
+      "password": "testpassword",
+      "address": "0x008AeEda4D805471dF9b2A5B0f38A0C3bCBA786b",
+      "writer": "typescript + unknown top-level fields and a foreign x-bunker format string (ignored)"
+    },
+    {
+      "file": "from-wallets/keystore-cli-recovery-key.json",
+      "password": "correct horse battery staple ✓",
+      "address": "0x34490dFe9583da8A9e0730dD21a0B1A203D1BE22",
+      "writer": "cli: recovery-key create",
+      "expectScrypt": {
+        "n": 131072,
+        "r": 8,
+        "p": 1,
+        "dklen": 32
+      }
+    },
+    {
+      "file": "from-wallets/keystore-cli-emergency-export.json",
+      "password": "export-password-1",
+      "address": "0xa62B4804f781b5b39b3Ed9d42c7b55b8cd536c95",
+      "writer": "cli: keys export (software test signer)",
+      "expectScrypt": {
+        "n": 131072,
+        "r": 8,
+        "p": 1,
+        "dklen": 32
+      }
+    },
+    {
+      "file": "from-wallets/keystore-extension-recovery-key.json",
+      "password": "recovery-backup-pw ✓ 1",
+      "address": "0x552B0DABF578464C67A03ca62aF1945943Eb6578",
+      "writer": "extension: generated recovery key",
+      "expectScrypt": {
+        "n": 131072,
+        "r": 8,
+        "p": 1,
+        "dklen": 32
+      }
+    },
+    {
+      "file": "from-wallets/keystore-extension.json",
+      "password": "export-pw-1",
+      "address": "0x1f8f4FAeDD0BFaf6b1EF5EF1c3dEF32fD22a9805",
+      "writer": "extension: software emergency-key export (throw-away test mnemonic)",
+      "expectScrypt": {
+        "n": 131072,
+        "r": 8,
+        "p": 1,
+        "dklen": 32
+      }
+    }
+  ],
+  "rawKeys": [
+    {
+      "file": "rawkey-0x.txt",
+      "address": "0x008AeEda4D805471dF9b2A5B0f38A0C3bCBA786b",
+      "format": "0x + 64 hex"
+    },
+    {
+      "file": "rawkey-bare.txt",
+      "address": "0x008AeEda4D805471dF9b2A5B0f38A0C3bCBA786b",
+      "format": "64 hex without prefix, surrounding whitespace"
+    },
+    {
+      "file": "from-wallets/rawkey-cli-emergency-export.txt",
+      "address": "0xa62B4804f781b5b39b3Ed9d42c7b55b8cd536c95",
+      "format": "cli: keys export --raw"
+    },
+    {
+      "file": "from-wallets/rawkey-cli-recovery-key.txt",
+      "address": "0x304b5AeCDCb0f2A4e78e61705f5b3431fEAa6E05",
+      "format": "cli: recovery-key create --raw-out"
+    }
+  ],
+  "negativeKeystores": [
+    {
+      "file": "negative/rawkey-bad-short.txt",
+      "kind": "raw",
+      "expect": "reject",
+      "why": "too short"
+    },
+    {
+      "file": "negative/rawkey-bad-two-values.txt",
+      "kind": "raw",
+      "expect": "reject",
+      "why": "two values"
+    },
+    {
+      "file": "negative/rawkey-bad-zero.txt",
+      "kind": "raw",
+      "expect": "reject",
+      "why": "zero is not a valid scalar"
+    },
+    {
+      "file": "negative/rawkey-bad-mnemonic.txt",
+      "kind": "raw",
+      "expect": "reject",
+      "why": "a mnemonic is not a raw key (no mnemonic export in this milestone)"
+    },
+    {
+      "file": "keystore-ts-scrypt-n17.json",
+      "password": "testpassword-wrong",
+      "expect": "wrong-password",
+      "why": "a wrong password must fail with no partial output"
+    },
+    {
+      "file": "negative/tampered-mac.json",
+      "password": "testpassword",
+      "expect": "wrong-password",
+      "why": "MAC mismatch"
+    },
+    {
+      "file": "negative/tampered-ciphertext.json",
+      "password": "testpassword",
+      "expect": "wrong-password",
+      "why": "ciphertext modified: MAC mismatch"
+    },
+    {
+      "file": "negative/address-mismatch.json",
+      "password": "testpassword",
+      "expect": "address-mismatch",
+      "why": "the file address differs from the address derived from the key: the derived address is authoritative, the import is refused"
+    },
+    {
+      "file": "negative/kdf-too-expensive-n2e21.json",
+      "password": "testpassword",
+      "expect": "kdf-bounds",
+      "why": "scrypt n above 2^20: refused BEFORE any key derivation"
+    },
+    {
+      "file": "negative/kdf-memory-over-1gib.json",
+      "password": "testpassword",
+      "expect": "kdf-bounds",
+      "why": "128*n*r*p above 1 GiB: refused before work"
+    },
+    {
+      "file": "negative/kdf-too-cheap-n2e13.json",
+      "password": "testpassword",
+      "expect": "kdf-bounds",
+      "why": "scrypt n below 2^14: refused (lower bound)"
+    },
+    {
+      "file": "negative/kdf-p-too-high.json",
+      "password": "testpassword",
+      "expect": "kdf-bounds",
+      "why": "scrypt p above 4"
+    },
+    {
+      "file": "negative/kdf-dklen-64.json",
+      "password": "testpassword",
+      "expect": "kdf-bounds",
+      "why": "dklen must be 32"
+    },
+    {
+      "file": "negative/kdf-argon2.json",
+      "password": "testpassword",
+      "expect": "unsupported-kdf",
+      "why": "only scrypt and pbkdf2 (hmac-sha256)"
+    },
+    {
+      "file": "negative/pbkdf2-c-too-low.json",
+      "password": "testpassword",
+      "expect": "kdf-bounds",
+      "why": "pbkdf2 c below 100000"
+    },
+    {
+      "file": "negative/pbkdf2-c-too-high.json",
+      "password": "testpassword",
+      "expect": "kdf-bounds",
+      "why": "pbkdf2 c above 10,000,000"
+    },
+    {
+      "file": "negative/bad-cipher.json",
+      "password": "testpassword",
+      "expect": "invalid",
+      "why": "cipher must be aes-128-ctr"
+    },
+    {
+      "file": "negative/wrong-version.json",
+      "password": "testpassword",
+      "expect": "invalid",
+      "why": "only version 3"
+    },
+    {
+      "file": "negative/short-iv.json",
+      "password": "testpassword",
+      "expect": "invalid",
+      "why": "IV must be 16 bytes"
+    },
+    {
+      "file": "negative/oversized.json",
+      "password": "testpassword",
+      "expect": "too-large",
+      "why": "larger than 64 KiB: refused before parsing work"
+    },
+    {
+      "file": "negative/xbunker-oversized.json",
+      "password": "testpassword",
+      "expect": "invalid",
+      "why": "x-bunker above 4 KiB"
+    }
+  ],
+  "descriptors": [
+    {
+      "file": "descriptors/valid-external-emergency.json",
+      "account": "0x00000000000000000000000000000000000000AC",
+      "note": "account with an external emergency authority: no derivation metadata for it"
+    },
+    {
+      "file": "descriptors/valid-minimal.json",
+      "account": "0x00000000000000000000000000000000000000AC",
+      "note": "only account and chain id: a known account plus an externally controlled active signing address suffices"
+    },
+    {
+      "file": "descriptors/valid-derived-only.json",
+      "account": "0x00000000000000000000000000000000000000AC",
+      "note": "ordinary derived account"
+    },
+    {
+      "file": "from-wallets/descriptor-cli.json",
+      "account": "0xf257Ab9F84A8bcE4bb504E4841D8CA76e1cDCA65",
+      "note": "cli: recovery-descriptor export (account with an external emergency authority)"
+    }
+  ],
+  "invalidDescriptors": [
+    {
+      "file": "descriptors/invalid-unknown-top-level.json",
+      "reason": "unknown top-level field"
+    },
+    {
+      "file": "descriptors/invalid-no-account.json",
+      "reason": "account is required"
+    },
+    {
+      "file": "descriptors/invalid-bad-checksum.json",
+      "reason": "mixed-case address with an invalid EIP-55 checksum"
+    },
+    {
+      "file": "descriptors/invalid-external-with-path.json",
+      "reason": "an external authority must carry no derivation metadata"
+    },
+    {
+      "file": "descriptors/invalid-too-many-keys.json",
+      "reason": "more than 32 initial keys"
+    },
+    {
+      "file": "descriptors/invalid-too-many-authorities.json",
+      "reason": "more than 256 authorities"
+    },
+    {
+      "file": "descriptors/invalid-deep-nesting.json",
+      "reason": "JSON nesting deeper than 6"
+    },
+    {
+      "file": "descriptors/invalid-long-string.json",
+      "reason": "string longer than 1024"
+    },
+    {
+      "file": "descriptors/invalid-wrong-format.json",
+      "reason": "unknown format version"
+    },
+    {
+      "file": "descriptors/invalid-secret-field.json",
+      "reason": "a descriptor must never carry key material"
+    }
+  ],
+  "fromWallets": [
+    "from-wallets/descriptor-cli.json",
+    "from-wallets/keystore-cli-recovery-key.json",
+    "from-wallets/keystore-cli-emergency-export.json",
+    "from-wallets/keystore-extension-recovery-key.json",
+    "from-wallets/keystore-extension.json",
+    "from-wallets/rawkey-cli-emergency-export.txt",
+    "from-wallets/rawkey-cli-recovery-key.txt"
+  ]
+}

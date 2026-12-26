@@ -1,0 +1,6 @@
+{
+  "file": "descriptor-cli.json",
+  "account": "0xf257Ab9F84A8bcE4bb504E4841D8CA76e1cDCA65",
+  "externalAuthority": "0xE52A9B0302F04740C25d354f491CE28b11e45211",
+  "source": "cli: recovery-descriptor export (account with an external emergency authority)"
+}

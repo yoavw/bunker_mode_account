@@ -1,0 +1,5 @@
+{
+  "file": "rawkey-cli-recovery-key.txt",
+  "address": "0x304b5AeCDCb0f2A4e78e61705f5b3431fEAa6E05",
+  "source": "cli: recovery-key create --raw-out"
+}

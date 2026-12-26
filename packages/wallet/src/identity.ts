@@ -4,6 +4,7 @@ import { sha256, toBytes, isAddress, isHex, type Address, type Hex } from 'viem'
 import type { Client } from './chain.ts';
 import { canonical, type JournalEntry } from './journal.ts';
 import { opHash } from './userop.ts';
+import { JOURNAL_FORMAT } from './exposure.ts';
 
 /**
  * What a wallet installation IS (immutable once the wallet is initialised). The chain is identified by its id AND its genesis hash (two development chains, or a chain reset, can share a chain id).
@@ -47,7 +48,8 @@ const opt = (f: (x: unknown) => boolean) => (x: unknown) => x === undefined || f
 const SCHEMA: Record<string, Check> = {
   'journal.init': need(['journalId', (x) => typeof x === 'string' && x.length >= 16], ['walletId', (x) => hex(`0x${x as string}`, 32)], ['identity', obj]),
   'account.bound': need(['account', addr]),
-  'key.reserved': need(['address', addr], ['role', int], ['family', int], ['index', int], ['key', int], ['chainId', int], ['forOp', opt((x) => hex(x, 32))]),
+  // an id-less reservation (`external: true`, journal format 2) carries no derivation fields; a derived one must carry all of them
+  'key.reserved': (d) => (d.external === true ? need(['address', addr], ['forOp', opt((x) => hex(x, 32))])(d) : need(['address', addr], ['role', int], ['family', int], ['index', int], ['key', int], ['chainId', int], ['forOp', opt((x) => hex(x, 32))])(d)),
   'key.released': need(['address', addr]),
   'op.prepared': need(['userOpHash', (x) => hex(x, 32)], ['sender', addr], ['nonce', big], ['chainId', int], ['signer', addr], ['next', addr], ['fields', fieldsOk], ['entryPoint', addr]),
   'sign.intent': need(['userOpHash', (x) => hex(x, 32)], ['signer', addr]),
@@ -68,25 +70,35 @@ const SCHEMA: Record<string, Check> = {
   'key.retired_final': need(['address', addr]),
   'key.retirement_reverted': need(['address', addr], ['block', opt(big)]),
   'account.implementation': need(['account', opt(addr)], ['recognized', bool]),
+  // ---- journal format 2 (additive; see JOURNAL_FORMAT in exposure.ts)
+  'journal.format': need(['v', (x) => int(x) && (x as number) >= 2]),
+  'authority.registered': need(['address', addr], ['origin', (x) => x === 'external' || x === 'recovery-key' || x === 'discovered'], ['label', opt((x) => typeof x === 'string' && x.length <= 64)], ['account', opt(addr)], ['forOp', opt((x) => hex(x, 32))], ['backupVerified', opt(bool)], ['note', opt((x) => typeof x === 'string' && x.length <= 256)]),
+  'export.recorded': need(['kind', (x) => x === 'keystore' || x === 'raw'], ['source', (x) => x === 'software-derived' || x === 'recovery-key'], ['address', addr], ['account', opt(addr)], ['role', opt((x) => typeof x === 'string')], ['path', opt((x) => typeof x === 'string')], ['verified', bool]),
 };
+/** every entry type of journal FORMAT 1 (the set an implementation from before the recovery-preparation work understands); format-2 additions are listed in `FORMAT2_TYPES` */
+export const FORMAT2_TYPES: ReadonlySet<string> = new Set(['journal.format', 'authority.registered', 'export.recorded']);
+export const JOURNAL_V1_TYPES: readonly string[] = Object.keys(SCHEMA).filter((t) => !FORMAT2_TYPES.has(t));
 
 /**
  * Validate the CONTENT of a journal (the hash chain is checked separately by verifyChain): every entry type must be one this version understands with well-formed fields, every operation's
  * hash must be the EntryPoint hash of its own fields, and everything that names a chain, EntryPoint or account must match this wallet. Unknown entry types are refused (an importer must
  * not carry events it cannot interpret). A journal that fails is refused entirely; nothing is partially imported.
  */
-export function validateJournalContent(entries: readonly JournalEntry[], expect: { identity?: WalletBinding; journalId?: string; account?: Address; requireInit?: boolean }): void {
+export function validateJournalContent(entries: readonly JournalEntry[], expect: { identity?: WalletBinding; journalId?: string; account?: Address; requireInit?: boolean; /** simulate an OLDER implementation (compatibility tests, downgrade tooling): only these record types are understood */ acceptTypes?: ReadonlySet<string> }): void {
   const bad: string[] = [];
   const walletId = expect.identity ? walletIdOf(expect.identity) : undefined;
   let account = expect.account?.toLowerCase();
   const opHashes = new Set<string>();
+  let fmt = 1;
   entries.forEach((e, i) => {
     const at = `entry ${i} (${e.type})`;
     const check = SCHEMA[e.type];
-    if (!check) { bad.push(`${at}: unknown entry type`); return; }
+    if (!check || (expect.acceptTypes && !expect.acceptTypes.has(e.type))) { bad.push(`${at}: unknown entry type`); return; }
     const d = e.data;
     if (!obj(d)) { bad.push(`${at}: no data`); return; }
     const m = check(d); if (m) { bad.push(`${at}: ${m}`); return; }
+    if (e.type === 'journal.format') { if ((d.v as number) > JOURNAL_FORMAT) { bad.push(`${at}: journal format ${String(d.v)} is newer than this implementation understands (${JOURNAL_FORMAT})`); return; } fmt = Math.max(fmt, d.v as number); }
+    else if (FORMAT2_TYPES.has(e.type) || (e.type === 'key.reserved' && d.external === true)) { if (fmt < 2) bad.push(`${at}: a format-2 record without a preceding journal.format marker`); }
     if (e.type === 'journal.init') {
       if (i !== 0) bad.push(`${at}: an init entry that is not the first entry`);
       if (expect.journalId && d.journalId !== expect.journalId) bad.push(`${at}: journal identity ${String(d.journalId)} is not this wallet's journal (${expect.journalId})`);
@@ -103,7 +115,7 @@ export function validateJournalContent(entries: readonly JournalEntry[], expect:
         try { if (opHash(d.fields as never, id.chainId, id.entryPoint).toLowerCase() !== String(d.userOpHash).toLowerCase()) bad.push(`${at}: the operation hash is not the hash of its own fields`); } catch { bad.push(`${at}: the operation fields cannot be hashed`); }
         opHashes.add(String(d.userOpHash).toLowerCase());
       }
-      if (e.type === 'key.reserved' && (d.chainId !== id.chainId || d.family !== id.family || d.index !== id.index)) bad.push(`${at}: reservation for chain ${String(d.chainId)} family ${String(d.family)} index ${String(d.index)}, this wallet is chain ${id.chainId} family ${id.family} index ${id.index}`);
+      if (e.type === 'key.reserved' && d.external !== true && (d.chainId !== id.chainId || d.family !== id.family || d.index !== id.index)) bad.push(`${at}: reservation for chain ${String(d.chainId)} family ${String(d.family)} index ${String(d.index)}, this wallet is chain ${id.chainId} family ${id.family} index ${id.index}`);
       if (e.type === 'submit.attempt' && d.chainId !== undefined && d.chainId !== id.chainId) bad.push(`${at}: outer transaction for chain ${String(d.chainId)}`);
       if (e.type === 'eoa.tx.attempt' && d.chainId !== id.chainId) bad.push(`${at}: transaction for chain ${String(d.chainId)}`);
     }
