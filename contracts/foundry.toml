@@ -1,4 +1,7 @@
 [profile.default]
+# The compiler AST goes into every artifact (out/**.json). packages/recovery-core/scripts/immutable-kinds.mjs identifies each immutable by its declaration in this AST,
+# because the numeric AST ids that key `immutableReferences` differ between compilation contexts. The AST does not change any bytecode.
+ast = true
 src = "src"
 test = "test"
 script = "script"

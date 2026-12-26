@@ -1,5 +1,6 @@
 // Shared test helpers: vector/fixture loaders (paths relative to the COMPILED test directory dist/test) and an in-memory fake JSON-RPC chain.
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { concat, hexToBigInt, keccak256, pad, toHex } from 'viem';
 import type { Address, Hex } from 'viem';
 import type { FetchLike } from '../src/rpc.ts';
@@ -70,13 +71,19 @@ export const REPO = new URL('../../../../', import.meta.url);   // dist/test/ ->
 export const artifactPath = (file: string) => new URL(`contracts/out/${file}`, REPO);
 export const haveArtifacts = existsSync(artifactPath('SimpleBunkerModeAccount.sol/SimpleBunkerModeAccount.json'));
 export const artifact = (file: string): any => JSON.parse(readFileSync(artifactPath(file), 'utf8'));
+// immutables are identified by their DECLARATION (scripts/immutable-kinds.mjs), never by a numeric AST id: ids differ between compilation contexts
+const { outReader, resolveImmutableKinds } = (await import(new URL('packages/recovery-core/scripts/immutable-kinds.mjs', REPO).href)) as typeof import('../scripts/immutable-kinds.mjs');
+const kindsCache = new Map<string, Record<string, string>>();
 /** runtime code of a compiled contract with its 32-byte immutable regions filled with the given address per kind */
 export function filledRuntime(file: string, fill: (kind: string) => Address): Hex {
   const a = artifact(file);
-  const kinds: Record<string, Record<string, string>> = { 'SimpleBunkerModeAccount.sol/SimpleBunkerModeAccount.json': { 48429: 'self', 59930: 'entryPoint' }, 'BunkerAccountFactory.sol/BunkerAccountFactory.json': { 59741: 'implementation' } };
+  let kinds = kindsCache.get(file);
+  if (!kinds) { kinds = resolveImmutableKinds(outReader(fileURLToPath(new URL('contracts/out', REPO))), file); kindsCache.set(file, kinds); }
   let hex: string = a.deployedBytecode.object.slice(2);
   for (const [id, refs] of Object.entries<any[]>(a.deployedBytecode.immutableReferences ?? {})) for (const r of refs) {
-    const v = fill(kinds[file]![id]!).slice(2).toLowerCase().padStart(64, '0');
+    const kind = kinds[id];
+    if (!kind) throw new Error(`${file}: immutable AST id ${id} has no resolved kind`);
+    const v = fill(kind).slice(2).toLowerCase().padStart(64, '0');
     hex = hex.slice(0, r.start * 2) + v + hex.slice((r.start + r.length) * 2);
   }
   return `0x${hex}`;

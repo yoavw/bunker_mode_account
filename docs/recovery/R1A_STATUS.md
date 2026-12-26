@@ -35,7 +35,7 @@ Branch `recovery/r1-readonly-app`. Evidence levels: `[auto]` automated test in t
 * Hardware: Trezor and Ledger paths are tested with fakes/mocks only (`[auto]`); no physical device was used `[none]`. EIP-1193 is tested with mocks; no real wallet `[none]`. No browser was used `[none]`.
 * The keystore KDF inline mode blocks the thread; the worker path is tested with a fake worker (no real Web Worker). JavaScript gives no zeroization guarantee.
 * Duplicate JSON keys in descriptors are not detected (last wins); all-uppercase addresses are accepted (FORMATS.md requires a checksum only for mixed case).
-* Immutable kinds of the contracts are pinned by AST id in the generator (artifacts carry no AST).
+* Immutable kinds are identified by their declaration in the compiler AST (`scripts/immutable-kinds.mjs`; `ast = true` in `contracts/foundry.toml`), not by numeric AST id, which differs between compilation contexts (see `IMPLEMENTATION_TRUST.md`).
 * Implementation-history completeness is only as good as the logs; a prior implementation could have changed state without events.
 
 ## Known limitations and findings

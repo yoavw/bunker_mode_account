@@ -7,23 +7,20 @@
 //   * the ERC1967Proxy CREATION code (needed to recompute counterfactual addresses offline),
 //   * the code hash of the canonical EntryPoint v0.9.0 runtime from tests/bundler/env/genesis.json (canonical deployment at 0x4337...D009).
 // Usage: node scripts/gen-implementation-hashes.mjs [--check]   (--check regenerates and fails if src/known-implementations.json differs)
-// Immutable kinds: forge artifacts here carry no AST, so the AST ids of the immutables are pinned in IMMUTABLE_KINDS below. They were established ONCE from a
-// `forge build --ast` build (ENTRY_POINT: SimpleBunkerModeAccount.sol, __self: OpenZeppelin UUPSUpgradeable, ACCOUNT_IMPLEMENTATION: BunkerAccountFactory.sol).
-// If a rebuild changes the ids this script FAILS rather than guessing.
+// Immutable kinds: solc keys immutableReferences by AST id, and AST ids differ between compilation contexts (source set, Foundry version), so no id is pinned here.
+// scripts/immutable-kinds.mjs identifies each immutable by its DECLARATION in the AST that contracts/foundry.toml (`ast = true`) puts into the artifacts
+// (ENTRY_POINT: SimpleBunkerModeAccount.sol, __self: OpenZeppelin UUPSUpgradeable, ACCOUNT_IMPLEMENTATION: BunkerAccountFactory.sol) and FAILS on any unknown, missing,
+// ambiguous or inconsistent mapping.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { keccak256 } from 'viem';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { outReader, resolveImmutableKinds } from './immutable-kinds.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..', '..');
 const out = (f) => JSON.parse(readFileSync(join(root, 'contracts', 'out', f), 'utf8'));
 export const ENTRYPOINT_V09 = '0x433709009B8330FDa32311DF1C2AFA402eD8D009';
-export const IMMUTABLE_KINDS = {
-  SimpleBunkerModeAccount: { 48429: 'self', 59930: 'entryPoint' },
-  BunkerAccountFactory: { 59741: 'implementation' },
-  ERC1967Proxy: {},
-};
 
 function describe(name, file) {
   const a = out(file);
@@ -31,14 +28,14 @@ function describe(name, file) {
   if (!/^0x([0-9a-f]{2})+$/.test(hex)) throw new Error(`${name}: runtime bytecode is not plain hex (unlinked library?)`);
   const bytes = Buffer.from(hex.slice(2), 'hex');
   const refs = a.deployedBytecode.immutableReferences ?? {};
-  const kinds = IMMUTABLE_KINDS[name];
+  const kinds = resolveImmutableKinds(outReader(join(root, 'contracts', 'out')), file);
   const immutables = [];
   for (const [id, list] of Object.entries(refs)) {
     const kind = kinds[id];
-    if (!kind) throw new Error(`${name}: unexpected immutable AST id ${id}; the pinned table is out of date (rebuild with --ast and review)`);
+    if (!kind) throw new Error(`${name}: immutable AST id ${id} has no resolved kind`);
     for (const r of list) { if (r.length !== 32) throw new Error(`${name}: immutable ${id} is not 32 bytes`); immutables.push({ kind, start: r.start, length: r.length }); }
   }
-  for (const id of Object.keys(kinds)) if (!(id in refs)) throw new Error(`${name}: pinned immutable id ${id} not found in the artifact`);
+  for (const id of Object.keys(kinds)) if (!(id in refs)) throw new Error(`${name}: expected immutable id ${id} not found in the artifact`);
   immutables.sort((x, y) => x.start - y.start);
   const masked = Buffer.from(bytes);
   for (const im of immutables) { if (!masked.subarray(im.start, im.start + im.length).every((b) => b === 0)) throw new Error(`${name}: artifact immutable region is not zero`); masked.fill(0, im.start, im.start + im.length); }
